@@ -1,16 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
-import ForgeReconciler, { Box, Button, ButtonGroup, Heading, Label, RadioGroup, SectionMessage, Stack, Text, TextArea, Textfield, useProductContext, xcss } from '@forge/react';
-import { view as bridgeView } from '@forge/bridge';
+import ForgeReconciler, { Box, Button, ButtonGroup, Heading, Label, Modal, ModalBody, ModalHeader, ModalTitle, ModalTransition, RadioGroup, SectionMessage, Stack, Text, TextArea, Textfield, useProductContext, xcss } from '@forge/react';
+import { router, view as bridgeView } from '@forge/bridge';
 import type { ComposerView } from '../../service/create';
 import { SAVED_ANCHORED, SAVED_UNANCHORED, UNSUPPORTED_COPY } from '../../shared/copy';
 import { APP_NAME } from '../../shared/brand';
-import { clipEnd, clipStart, wordDiff } from '../../shared/diff';
+import { wordDiff } from '../../shared/diff';
+import { placeLabel } from '../../shared/place';
+import { FLAGS } from '../../shared/flags';
 import { validateReplacement, validateReason, validateEvidenceUrl } from '../../shared/validate';
 import { call, uuid, type Failure } from '../api';
 import { ErrorBox, Loading } from '../components/Feedback';
 import { ChangeLine } from '../components/Diff';
 
-const quoteBox = xcss({ backgroundColor: 'color.background.neutral.subtle', padding: 'space.100', borderRadius: 'border.radius', maxHeight: '120px', overflowY: 'auto' });
+/** Load failures worth retrying as they are; the rest need a different selection or page. */
+const RETRYABLE = new Set(['BRIDGE_ERROR', 'UPSTREAM_ERROR', 'RATE_LIMITED', 'INTERNAL']);
+
+function close() { void bridgeView.close(); }
+
+const quoteBox = xcss({ backgroundColor: 'color.background.neutral.subtle', padding: 'space.100', borderRadius: 'border.radius', maxHeight: '72px', overflowY: 'auto' });
 
 function App() {
   const context = useProductContext();
@@ -25,6 +32,7 @@ function App() {
   const [forcePicker, setForcePicker] = useState(false);
   const [retry, setRetry] = useState(0);
   const [saved, setSaved] = useState<string>();
+  const [showEvidence, setShowEvidence] = useState(false);
   const [clientRequestId] = useState(uuid);
   const lock = useRef(false);
   useEffect(() => {
@@ -69,26 +77,29 @@ function App() {
   }
 
   if (saved) {
-    return <Stack space="space.200">
-      <SectionMessage appearance={saved === SAVED_ANCHORED ? 'success' : 'information'} title="Suggestion saved"><Text>{saved}</Text></SectionMessage>
+    return frame(<Stack space="space.200">
+      <SectionMessage appearance={saved === SAVED_ANCHORED ? 'success' : 'information'}><Text>{saved}</Text></SectionMessage>
       <Text>A page editor reviews it from “{APP_NAME}” at the top of the page. You can withdraw it there until it’s decided.</Text>
-      <Button appearance="primary" onClick={() => void bridgeView.close()}>Done</Button>
-    </Stack>;
+      {/* Reload: Confluence's live view can show the newly highlighted paragraph twice until the page is reloaded. */}
+      <Button appearance="primary" onClick={() => { void router.reload(); close(); }}>Done</Button>
+    </Stack>);
   }
 
   const diff = view && replacement !== view.quote ? wordDiff(view.quote, replacement) : undefined;
-  return <Stack space="space.200">
-    <Heading size="medium">Suggest an edit</Heading>
-    <Text size="small" color="color.text.subtle">A page editor reviews your suggestion before anything on the page changes.</Text>
-    <Text size="small" weight="bold">Selected text</Text>
+  return frame(<Stack space="space.150">
+    {FLAGS.composerModal ? null : <Heading size="small">Suggest an edit</Heading>}
+    <Text size="small" color="color.text.subtle">A page editor reviews it before the page changes.</Text>
     <Box xcss={quoteBox}><Text>{view?.quote ?? selectedText}</Text></Box>
     {error ? <ErrorBox error={error} /> : null}
-    {!view && error ? <Button isDisabled={busy} onClick={() => setRetry((n) => n + 1)}>Try again</Button> : null}
+    {!view && error ? <ButtonGroup>
+      {RETRYABLE.has(error.error) ? <Button isDisabled={busy} onClick={() => setRetry((n) => n + 1)}>Try again</Button> : null}
+      <Button appearance={RETRYABLE.has(error.error) ? 'subtle' : 'primary'} onClick={close}>Close</Button>
+    </ButtonGroup> : null}
     {!view && !error ? <Loading label="Finding the selected text on the page…" /> : null}
     {view ? <>
       {(view.occurrences.length > 1 || forcePicker) ? <Stack space="space.100">
         <Label id="occurrence-label" labelFor="occurrence">This text appears {view.occurrences.length} times. Which one?</Label>
-        <RadioGroup name="occurrence" aria-labelledby="occurrence-label" value={occurrence === undefined ? null : String(occurrence)} options={view.occurrences.map((o) => ({ name: 'occurrence', value: String(o.index), label: `${o.index + 1}. …${clipStart(o.before, 40)}[${o.match}]${clipEnd(o.after, 40)}…${o.unsupported ? ` (can’t be used: ${UNSUPPORTED_COPY[o.unsupported]})` : ''}`, isDisabled: !!o.unsupported || busy }))} onChange={(e) => setOccurrence(Number(e.target.value))} />
+        <RadioGroup name="occurrence" aria-labelledby="occurrence-label" value={occurrence === undefined ? null : String(occurrence)} options={view.occurrences.map((o) => ({ name: 'occurrence', value: String(o.index), label: placeLabel(o, o.unsupported ? UNSUPPORTED_COPY[o.unsupported] : undefined), isDisabled: !!o.unsupported || busy }))} onChange={(e) => setOccurrence(Number(e.target.value))} />
       </Stack> : null}
       {error?.fields?.occurrence ? <Text color="color.text.danger">{error.fields.occurrence}</Text> : null}
       {error?.fields?.quote ? <Text color="color.text.danger">{error.fields.quote}</Text> : null}
@@ -97,17 +108,29 @@ function App() {
       {error?.fields?.replacement ? <Text color="color.text.danger">{error.fields.replacement}</Text> : replacementError && replacement !== view.quote ? <Text color="color.text.danger">{replacementError}</Text> : null}
       {diff ? <Stack space="space.050"><Text size="small" color="color.text.subtle">Change</Text><ChangeLine change={{ contextBefore: diff.before, removed: diff.removed, inserted: diff.inserted, contextAfter: diff.after }} /></Stack> : null}
       <Label labelFor="reason">Reason (required)</Label>
-      <TextArea id="reason" isRequired maxLength={500} value={reason} isDisabled={busy} isInvalid={!!(error?.fields?.reason || reasonError)} placeholder="Why is this change needed?" onChange={(e) => setReason(e.target.value)} />
+      <TextArea id="reason" isRequired maxLength={500} minimumRows={2} resize="vertical" value={reason} isDisabled={busy} isInvalid={!!(error?.fields?.reason || reasonError)} placeholder="Why is this change needed?" onChange={(e) => setReason(e.target.value)} />
       {error?.fields?.reason ? <Text color="color.text.danger">{error.fields.reason}</Text> : reasonError ? <Text color="color.text.danger">{reasonError}</Text> : null}
-      <Label labelFor="evidence">Evidence link (optional)</Label>
-      <Textfield id="evidence" maxLength={2048} value={evidenceUrl} isDisabled={busy} isInvalid={!!(error?.fields?.evidenceUrl || evidenceError)} placeholder="https://… ticket, pull request or decision page" onChange={(e) => setEvidenceUrl(e.target.value)} />
-      {error?.fields?.evidenceUrl ? <Text color="color.text.danger">{error.fields.evidenceUrl}</Text> : evidenceError ? <Text color="color.text.danger">{evidenceError}</Text> : null}
+      {showEvidence || evidenceUrl || error?.fields?.evidenceUrl ? <>
+        <Label labelFor="evidence">Evidence link (optional)</Label>
+        <Textfield id="evidence" maxLength={2048} value={evidenceUrl} isDisabled={busy} isInvalid={!!(error?.fields?.evidenceUrl || evidenceError)} placeholder="https://… ticket, pull request or decision page" onChange={(e) => setEvidenceUrl(e.target.value)} />
+        {error?.fields?.evidenceUrl ? <Text color="color.text.danger">{error.fields.evidenceUrl}</Text> : evidenceError ? <Text color="color.text.danger">{evidenceError}</Text> : null}
+      </> : null}
+      {busy ? <Loading label="Saving suggestion…" /> : null}
       <ButtonGroup>
         <Button type="button" appearance="primary" isDisabled={!valid || busy} onClick={submit}>Suggest edit</Button>
-        <Button type="button" appearance="subtle" isDisabled={busy} onClick={() => void bridgeView.close()}>Cancel</Button>
+        {showEvidence || evidenceUrl ? null : <Button type="button" appearance="subtle" isDisabled={busy} onClick={() => setShowEvidence(true)}>Add evidence link</Button>}
+        <Button type="button" appearance="subtle" isDisabled={busy} onClick={close}>Cancel</Button>
       </ButtonGroup>
     </> : null}
-    {busy ? <Loading label="Saving suggestion…" /> : null}
-  </Stack>;
+  </Stack>);
+}
+
+/** The composer either fills the context-menu popup or, with FLAGS.composerModal, opens as a modal so Confluence's sidebar can't cover it. */
+function frame(content: React.ReactElement) {
+  if (!FLAGS.composerModal) return content;
+  return <ModalTransition><Modal onClose={close}>
+    <ModalHeader><ModalTitle>Suggest an edit</ModalTitle></ModalHeader>
+    <ModalBody>{content}</ModalBody>
+  </Modal></ModalTransition>;
 }
 ForgeReconciler.render(<React.StrictMode><App /></React.StrictMode>);

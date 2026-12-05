@@ -298,6 +298,17 @@ describe('composer and agent helpers', () => {
       expect(r.occurrences[1]).toMatchObject({ index: 1, before: 'FAQ: ', match: 'refund window is 14 days', blockTag: 'li' });
     }
   });
+  it('gives the neighbouring block text so identical list items can be told apart', () => {
+    const src = '<p>Steps for refunds:</p><ul><li>Check.</li><li>Check.</li></ul><p>Then close the ticket.</p>';
+    const r = findForComposer(src, 'Check.');
+    expect(r.ok).toBe(true);
+    if (r.ok) {
+      expect(r.occurrences.map((o) => [o.prevText, o.nextText])).toEqual([
+        ['Steps for refunds:', 'Check.'],
+        ['Check.', 'Then close the ticket.'],
+      ]);
+    }
+  });
   it('reports not found with a reason', () => {
     expect(findForComposer('<p>a <a href="x">b</a></p>', 'zzz')).toMatchObject({ ok: false, error: 'NOT_FOUND' });
   });

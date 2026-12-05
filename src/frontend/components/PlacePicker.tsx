@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Box, Button, ButtonGroup, Heading, RadioGroup, Stack, Text, xcss } from '@forge/react';
 import type { PlacesOk } from '../../service/anchor-tools';
 import { UNSUPPORTED_COPY } from '../../shared/copy';
-import { clipEnd, clipStart } from '../../shared/diff';
+import { placeLabel } from '../../shared/place';
 
 const panel = xcss({ backgroundColor: 'color.background.neutral.subtle', padding: 'space.150', borderRadius: 'border.radius' });
 
@@ -12,7 +12,7 @@ export function PlacePicker(props: { title: string; places: PlacesOk; busy: bool
   const options = props.places.occurrences.map((o) => ({
     name: 'place',
     value: String(o.index),
-    label: `${o.index + 1}. …${clipStart(o.before, 40)}[${o.match}]${clipEnd(o.after, 40)}…${o.unsupported ? ` (can’t be used: ${UNSUPPORTED_COPY[o.unsupported]})` : ''}`,
+    label: placeLabel(o, o.unsupported ? UNSUPPORTED_COPY[o.unsupported] : undefined),
     isDisabled: !!o.unsupported || props.busy,
   }));
   return <Box xcss={panel}><Stack space="space.100">

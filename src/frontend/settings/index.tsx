@@ -46,7 +46,7 @@ function App() {
     lock.current = false; setBusy(false);
   }
   return <Stack space="space.300">
-    <Heading size="large">{APP_NAME} settings</Heading>
+    {/* No page title here: Confluence already shows the app name above the settings page. */}
     {error ? <ErrorBox error={error} /> : null}
     {message ? <SectionMessage appearance="success"><Text>{message}</Text></SectionMessage> : null}
     {busy || (!settings && !error) ? <Loading label="Loading settings…" /> : null}

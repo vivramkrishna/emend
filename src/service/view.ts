@@ -27,6 +27,8 @@ export interface SuggestionView {
   appliedVersion?: number;
   commentResolveState: Suggestion['commentResolveState'];
   isDemo: boolean;
+  /** Set when the quote occurred more than once on the page when it was suggested (1-based), so reviewers know which copy. */
+  copy?: { n: number; of: number };
   preview?: {
     before: string;
     after: string;
@@ -84,6 +86,7 @@ export function toView(s: Suggestion, viewerAccountId: string, live?: PlanItem):
     anchorState: s.anchor.anchorState,
     commentResolveState: s.commentResolveState,
     isDemo: s.isDemo,
+    ...(s.anchor.occurrenceCount > 1 ? { copy: { n: s.anchor.occurrenceIndex + 1, of: s.anchor.occurrenceCount } } : {}),
   };
   if (s.author.agentLabel) v.agentLabel = s.author.agentLabel;
   if (s.evidence.url) {

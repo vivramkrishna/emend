@@ -10,4 +10,6 @@ export const FLAGS = {
   postWriteVerify: true,
   /** Reply on the highlight thread when a suggestion is accepted, rejected or withdrawn (author gets notified). */
   decisionReplies: true,
+  /** Open the composer in a modal instead of the context-menu popup, which Confluence can place under the sidebar (glitch 1). Verified live: V-036. */
+  composerModal: true,
 } as const;

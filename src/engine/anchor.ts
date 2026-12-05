@@ -18,7 +18,18 @@ export interface OccurrenceView {
   after: string;
   /** The block's element (p, li, td, h2…), to help the author choose. */
   blockTag: string;
+  /** Text of the nearest non-empty block before / after, for places whose own block gives no context (list items, cells). */
+  prevText?: string;
+  nextText?: string;
   unsupported?: UnsupportedReason;
+}
+
+function neighbourText(blocks: readonly { text: string }[], from: number, step: -1 | 1): string | undefined {
+  for (let i = from + step; i >= 0 && i < blocks.length; i += step) {
+    const t = blocks[i]!.text.split(OBJECT_CHAR).join(' ').replace(/\s+/g, ' ').trim();
+    if (t) return step < 0 ? t.slice(-PICKER_CONTEXT) : t.slice(0, PICKER_CONTEXT);
+  }
+  return undefined;
 }
 
 export type FindResult =
@@ -54,6 +65,8 @@ export function findForComposer(src: string, selectedText: string): FindResult {
       match: block.text.slice(o.dStart, o.dEnd),
       after: block.text.slice(o.dEnd, o.dEnd + PICKER_CONTEXT),
       blockTag: block.tag,
+      prevText: neighbourText(doc.flat.blocks, o.block, -1),
+      nextText: neighbourText(doc.flat.blocks, o.block, 1),
       unsupported,
     };
   });

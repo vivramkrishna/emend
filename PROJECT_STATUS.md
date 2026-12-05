@@ -1,5 +1,117 @@
 # PROJECT_STATUS — Redline
 
+## Update — Sat 5 Dec 2026 (late afternoon): glitch fixes deployed and verified live
+
+**State:** the Forge CLI is now logged in as the owner, abcd z (<site owner Gmail>), so `forge lint`, `forge deploy` and `forge logs` work. Development is at **2.12.0**. `forge lint` is clean, tsc and eslint are clean, and vitest passes 194/194. **Nothing is committed yet.**
+
+**Live results (VERIFY-LOG V-036…V-042), all PASS:**
+- glitch 1: the composer opens as a modal, clear of the sidebar;
+- glitches 2 and 3: the buttons fit, and identical list items have different labels;
+- glitch 4: the revert message appears on the card;
+- glitch 5: correct busy labels;
+- glitch 6: an out-of-date preview hides Apply;
+- glitch 7: a code-block refusal shows Close;
+- glitch 8: copy fixes and the header version;
+- glitch 9: Done reloads the page.
+
+**Changes during the live check:**
+- The popup alone did not fix glitch 1: in one run the popup still opened at the top left under the sidebar. So `FLAGS.composerModal` is now **true** (`src/shared/flags.ts`).
+- Withdraw, reject, re-anchor and revert now have their own busy labels ('Withdrawing…', 'Rejecting…', 'Checking the page…') instead of 'Working…' (2.12.0). This change is deployed, but its labels were not watched live.
+
+**Known cosmetic leftover:** with the modal, Confluence still draws a small empty context-menu box beside the selection. This is the platform's container, and closing the modal removes it.
+
+**Test data:** test page 11042830 is at v9, with two identical "Check the ticket." list items and "Then close it today." added, and nothing pending (one withdrawn test suggestion). The demo page is unchanged (v8, 3 pending). Its two hand-resolved comments still need reopening before the video.
+
+**Next action:**
+- The human decides whether to commit these fixes.
+- Then:
+  - reopen demo comments 10420225 and 10420241;
+  - try uncommenting `app.rovo` now that CLI 16 is logged in as the owner;
+  - choose the name;
+  - video, public repo, Devpost (each needs approval).
+
+## Update — Sat 5 Dec 2026 (afternoon): glitch fixes in code, deployed as 2.10–2.12 (see above)
+
+**State:** glitches 1–9 below are fixed in code (uncommitted). `npx tsc --noEmit` and `npx eslint src test` are clean, and `npx vitest run` passes 194/194. **None of this is checked live yet.** `forge lint` and `forge deploy` fail with "Principal has insufficient permissions", because the CLI is logged in as <personal Gmail> instead of the owner, <site owner Gmail>.
+
+**Fixes by glitch:**
+- **1 and 2, composer size:**
+  - The form is shorter: smaller heading, one-line help text, no "Selected text" label, quote box capped at 72px, reason box 2 rows.
+  - The evidence field is hidden behind an "Add evidence link" button.
+  - The buttons now sit last, after the saving indicator.
+  - A modal version exists behind `FLAGS.composerModal` (off) in `src/shared/flags.ts`. It is meant for the sidebar-covering case. Turn it on only after checking live that a Modal opened from `confluence:contextMenu` stays open.
+- **3, place labels:**
+  - The engine adds `prevText` / `nextText` to each `OccurrenceView` (`src/engine/anchor.ts`, `neighbourText`).
+  - The new `src/shared/place.ts` `placeLabel()` builds the label. It names the block kind (List item, Table cell…), and when the block's own context is under 12 characters it adds `— after “…”` (or `before`).
+  - The composer and `PlacePicker` use it.
+  - Queue cards show "Copy N of M of this text on the page (when suggested)" (from `SuggestionView.copy` in `src/service/view.ts`).
+- **4, messages out of view:** withdraw, re-anchor and revert errors and notices now show on the card that was clicked (`cardFeedback` in `src/frontend/queue/index.tsx`). The duplicate top-of-popup notice was removed.
+- **5, busy labels:** the label passed to `run()` is now 'Loading suggestions…', 'Checking the page…' or 'Applying…', as fits.
+- **6, stale preview:** once apply returns "page changed", the preview shows an "Out of date" lozenge, hides Apply and makes "Preview again" the primary button.
+- **7, code-block refusal:** the composer shows Close, and shows "Try again" only for BRIDGE_ERROR, UPSTREAM_ERROR, RATE_LIMITED or INTERNAL.
+- **8, copy:**
+  - the duplicate "Suggestion saved" title is gone;
+  - a preview with 0 applicable changes reads "Nothing can be applied";
+  - the queue header shows the newer of the queue and preview page versions;
+  - the settings page's own large heading is removed, since Confluence already shows the app name.
+- **9, duplicate render:** the composer's Done calls `router.reload()` before closing.
+
+**Tests added:** `test/shared-place.test.ts` (4 tests) and an engine test for neighbour text in `test/engine/engine.test.ts`.
+
+**Next action:**
+1. The human runs `forge login` as the owner (create an API token at id.atlassian.com as the site owner, then `forge logout`, `forge login`, `forge whoami`).
+2. Run `forge lint` and `forge deploy -e development`.
+3. Recheck live:
+   - composer near the left edge, with the sidebar open, for buttons inside the box;
+   - list-item labels;
+   - card messages;
+   - the stale preview;
+   - Close on a code block;
+   - Done reloads the page.
+4. Add V-036 and later rows to VERIFY-LOG.
+5. If the sidebar still covers the composer, try `composerModal: true`, deploy, and check again.
+
+## Update — Sat 5 Dec 2026 (midday): full live check, glitch list
+
+**Live check passed (V-014, V-030…V-035):**
+- editor queue and Recent tab;
+- composer validation, place picker and code-block refusal;
+- accept with a double-click (one version);
+- an edit between preview and apply (refused);
+- **bulk reject** (first live run);
+- revert of a superseded change (refused);
+- settings overview and the demo-removal confirmation;
+- the Rovo agent read path;
+- the viewer test (LT-07) earlier.
+
+Storage after apply changed only the edited words. The one other difference is an attribute order change on the code macro, which comes from Confluence's read serialization and has no effect.
+
+**Glitches to fix (none lose or corrupt data):**
+1. **Composer off-screen (most serious UX).** For selections near the left edge, for example list items, the context-menu popup opens to the left. It is clipped and covered by the Confluence sidebar, so it can't be used until the sidebar is collapsed, and its top is cut off. The popup is placed by Confluence. Options: a smaller composer; a hint to collapse the sidebar; or open the composer in a modal (`view` modal / the Custom UI dialog pattern) from the context menu.
+2. **Composer buttons overflow.** Suggest edit and Cancel render below the popup's white box, over page text. Make the form more compact: shorter help text, or a smaller reason box.
+3. **Place picker labels can be identical.** For repeated list items or table cells the context is empty, giving "1. …[X].…" and "2. …[X].…". Fall back to the neighbouring block text, or to "item 1 of 2 in a list". The queue card also gives no sign of which copy it is.
+4. **Messages out of view.** Results like the revert message appear at the top of the queue popup while the user is scrolled down. Show them next to the card, or scroll to the top.
+5. **Wrong busy label.** "Applying…" shows while re-previewing and on Back. Use "Checking…" or "Loading…".
+6. **Stale preview still looks applicable.** After "The page changed since your preview" the Ready badge and the Apply button stay. Hide Apply until "Preview again".
+7. **Code-block refusal offers only "Try again".** Offer Cancel or Close instead.
+8. **Small copy issues:**
+   - "Suggestion saved" is repeated in the heading and the body;
+   - "Preview 0 changes";
+   - the header shows the old page version after an outside edit;
+   - the settings page title "Redline (Development)" sits above "Redline settings".
+9. **Confluence display issue, not Redline:** after a highlight is added, Confluence's live view shows the paragraph twice ("9 to 5 on weekdays.9 to 5 on weekdays.") until reload; storage is correct. Option: call `router.reload()` from the composer's Done.
+
+**Found on the demo page (not caused by Redline code):**
+- The highlight comments for two **pending** suggestions ("refund window is 21 days", 10420225, and "Returns: …", 10420241) were **resolved** at 05:33Z today under the owner account.
+- Comment 10747905 ("five times") was **reopened** at 05:34Z.
+- Redline never reopens comments, and it skips pending suggestions when resolving, so this was most likely a manual click in Confluence's comment panel.
+- **Gap:** Redline does not notice when a highlight is resolved by hand. The suggestion stays pending with no highlight on the page.
+- **Before the video:** reopen those two comments so the highlights come back.
+
+**Blocked:** `forge logs` fails ("Principal has insufficient permissions"), because the CLI is logged in as <personal Gmail> instead of the app owner. The human must run `forge login` as the owner account.
+
+**Test data left:** test page 11042830 is at v7 with nothing pending (safe to delete). The demo page is unchanged: v8, 3 pending.
+
 ## Update — Sat 5 Dec 2026 (morning): first commit, second user invited, name ideas
 
 - **Git:** first local commit `d1094b3` on `main` (97 files, nothing pushed, no remote). The private research and rival notes (`REDLINE-RESEARCH-AND-BUILD-PLAN.md`, `REDLINE.md`) are kept out of git through `.git/info/exclude`, so a later public repo cannot leak them through history. They are still on disk, untracked. Before committing: tsc clean, 189 tests pass, no personal emails or tokens in the committed files.
@@ -52,8 +164,8 @@
 - **Also live (V-028, PASS):** composer from the context menu, then **re-anchor** end to end on test page 11042830 (created for the test, safe to delete): Ambiguous → choose place → Ready → accepted as v3, changing only the chosen copy. A label bug in the composer was found and fixed (deployed as **2.9.0**).
 - **Hourly maintenance ran live** (V-029, PARTIAL): `maintenance: pages=0 failed=0` at 18:46Z, and retention ran without error. A repair of real open work has not been seen live yet.
 - **Not verified live yet:**
-  - a maintenance repair of real open work;
-  - bulk reject.
+  - a maintenance repair of real open work.
+  - (Bulk reject was verified on 5 Dec, V-032.)
 - **CLI 16 (D-37):** upgrading dropped the Forge login, because credentials moved from the keychain to a file. Rolled back to 14.2.0. `app.rovo` stays commented out until the human runs `forge login` on CLI 16 (deadline 5 Jan 2027).
 - **Skipped (D-36):** blog posts (new scopes would mean new consent) and Teamwork Graph hints.
 - **Demo page state:** v8, with 3 pending: the Conflict one, the agent's Returns capitalisation, and Claude Code's "three times".

@@ -50,7 +50,10 @@ function App() {
   const [error, setError] = useState<Failure>();
   const [notice, setNotice] = useState<string>();
   const [busy, setBusy] = useState(false);
+  const [busyLabel, setBusyLabel] = useState('Working…');
   const lock = useRef(false);
+  /** Feedback shown inside the card that was acted on, so it is seen even when the list is scrolled. */
+  const [cardFeedback, setCardFeedback] = useState<{ id: string; error?: Failure; notice?: string }>();
   const [selected, setSelected] = useState<string[]>([]);
   const [rejecting, setRejecting] = useState<string[]>();
   const [note, setNote] = useState('');
@@ -58,9 +61,10 @@ function App() {
   const [now, setNow] = useState(Date.now());
 
   /** Runs one request at a time; the UI stays disabled while it runs. */
-  const run = useCallback(async (fn: () => Promise<void>) => {
+  const run = useCallback(async (fn: () => Promise<void>, label = 'Working…') => {
     if (lock.current) return;
     lock.current = true;
+    setBusyLabel(label);
     setBusy(true);
     try {
       await fn();
@@ -88,15 +92,16 @@ function App() {
   }, []);
 
   useEffect(() => {
-    void run(() => fetchQueue());
+    void run(() => fetchQueue(), 'Loading suggestions…');
   }, [run, fetchQueue]);
 
   const reload = (msg?: string) =>
     run(async () => {
       setError(undefined);
       setNotice(msg);
+      setCardFeedback(undefined);
       await fetchQueue();
-    });
+    }, 'Loading suggestions…');
 
   const showPreview = (ids: string[]) =>
     run(async () => {
@@ -106,7 +111,7 @@ function App() {
       const r = await call('review.preview', { suggestionIds: ids });
       if (r.ok) setMode({ kind: 'preview', preview: r, ids, key: uuid() });
       else setError(r);
-    });
+    }, 'Checking the page…');
 
   const apply = (m: Extract<Mode, { kind: 'preview' }>) =>
     run(async () => {
@@ -120,7 +125,7 @@ function App() {
       setMode({ kind: 'result', result: r, preview: m.preview, key: m.key });
       // Refresh counts behind the result so the header is right when the reviewer goes back.
       await fetchQueue({ reset: false });
-    });
+    }, 'Applying…');
 
   const rejectNow = (ids: string[]) =>
     run(async () => {
@@ -138,34 +143,39 @@ function App() {
         setNotice(`Rejected ${r.rejected.length} suggestion${r.rejected.length === 1 ? '' : 's'}.${r.skipped.length ? ` ${r.skipped.length} skipped (already decided).` : ''}`);
       }
       await fetchQueue();
-    });
+    }, 'Rejecting…');
 
   const withdrawNow = (id: string) =>
     run(async () => {
       setError(undefined);
+      setCardFeedback(undefined);
       const r = await call('suggestion.withdraw', { suggestionId: id });
-      if (!r.ok) return setError(r);
+      if (!r.ok) return setCardFeedback({ id, error: r });
       setNotice('Your suggestion was withdrawn.');
       await fetchQueue();
-    });
+    }, 'Withdrawing…');
 
   /** Re-anchor or revert: the first call lists places (or finishes at once when there is only one). */
   const placeAction = (kind: Places['kind'], id: string, occurrence?: number, pageVersion?: number) =>
     run(async () => {
       setError(undefined);
       setNotice(undefined);
+      setCardFeedback(undefined);
       const payload = { suggestionId: id, ...(occurrence !== undefined ? { occurrence, pageVersion } : {}) };
       const r = kind === 'reanchor' ? await call('suggestion.reanchor', payload) : await call('suggestion.revert', payload);
-      if (!r.ok) return setError(r);
+      if (!r.ok) return setCardFeedback({ id, error: r });
       if ('occurrences' in r) {
         setPlaces({ id, kind, places: r });
         return;
       }
       setPlaces(undefined);
-      if (kind === 'reanchor') setNotice('Place updated. The suggestion points at the place you chose.');
-      else setNotice('existing' in r && r.existing ? 'A revert was already suggested. It is in the pending list.' : 'Revert suggested. It is now pending review like any other suggestion.');
+      const msg = kind === 'reanchor'
+        ? 'Place updated. The suggestion points at the place you chose.'
+        : 'existing' in r && r.existing ? 'A revert was already suggested. It is in the Pending tab.' : 'Revert suggested. It is in the Pending tab, waiting for review like any other suggestion.';
       await fetchQueue();
-    });
+      // fetchQueue clears per-card state; keep the confirmation next to the card that was used.
+      setCardFeedback({ id, notice: msg });
+    }, 'Checking the page…');
 
   if (!queue) {
     return <Stack space="space.200">
@@ -177,6 +187,7 @@ function App() {
   const pending = queue.items.filter((i) => i.state === 'PENDING' || i.state === 'APPLYING');
   const ready = pending.filter((i) => i.state === 'PENDING' && i.verdict === 'APPLY');
   const stale = pending.filter((i) => i.state === 'PENDING' && i.verdict !== 'APPLY');
+  const shownVersion = mode.kind === 'list' ? queue.pageVersion : Math.max(queue.pageVersion, mode.preview.pageVersion);
   const header = <Stack space="space.100">
     <Inline space="space.100" alignBlock="center">
       <Heading size="large">Suggested edits</Heading>
@@ -184,7 +195,7 @@ function App() {
       {queue.nextCursor ? <Text size="small">(more below)</Text> : null}
     </Inline>
     <Text size="small" color="color.text.subtle">
-      {queue.policy === 'EDITORS' ? 'Page editors decide' : 'The page owner decides'} · page version {queue.pageVersion} · every change is previewed and applied as you, in one new version
+      {queue.policy === 'EDITORS' ? 'Page editors decide' : 'The page owner decides'} · page version {shownVersion} · every change is previewed and applied as you, in one new version
     </Text>
   </Stack>;
 
@@ -211,19 +222,21 @@ function App() {
   if (mode.kind === 'preview') {
     const { preview } = mode;
     const n = preview.applyCount;
+    // After a refused apply (page changed, expired preview…) this preview is out of date: only "Preview again" makes sense.
+    const outdated = !!error && error.error !== 'BRIDGE_ERROR';
     return <Stack space="space.200">
       {header}
-      <Heading size="medium">Preview {n === 1 ? 'the change' : `${n} changes`}</Heading>
-      <Text>This is exactly what will be written. Nothing else on the page changes.</Text>
+      <Heading size="medium">{n === 0 ? 'Nothing can be applied' : `Preview ${n === 1 ? 'the change' : `${n} changes`}`}</Heading>
+      <Text>{n === 0 ? 'The page changed under these suggestions. Go back to reject them or choose the place again.' : 'This is exactly what will be written. Nothing else on the page changes.'}</Text>
       {error ? <ErrorBox error={error} /> : null}
       {preview.items.map((item) => <Box key={item.id} xcss={card}><Stack space="space.150">
-        <Inline space="space.100" alignBlock="center"><VerdictLozenge item={item} /><AuthorLine item={item} now={now} /></Inline>
+        <Inline space="space.100" alignBlock="center">{outdated ? <Lozenge appearance="moved">Out of date</Lozenge> : <VerdictLozenge item={item} />}<AuthorLine item={item} now={now} /></Inline>
         {item.verdict === 'APPLY' && item.preview ? <Diff preview={item.preview} /> : <><ChangeLine change={changeOf(item)} /><Text>Will be skipped: {item.verdictMessage ?? item.verdictLabel}</Text></>}
       </Stack></Box>)}
-      {busy ? <Loading label="Applying…" /> : null}
+      {busy ? <Loading label={busyLabel} /> : null}
       <ButtonGroup>
-        {preview.token && n > 0 ? <Button appearance="primary" isDisabled={busy || (!!error && error.error !== 'BRIDGE_ERROR')} onClick={() => apply(mode)}>{error?.error === 'BRIDGE_ERROR' ? 'Retry apply' : `Apply ${n === 1 ? 'change' : `${n} changes`} as you`}</Button> : null}
-        {error ? <Button isDisabled={busy} onClick={() => showPreview(mode.ids)}>Preview again</Button> : null}
+        {preview.token && n > 0 && !outdated ? <Button appearance="primary" isDisabled={busy} onClick={() => apply(mode)}>{error?.error === 'BRIDGE_ERROR' ? 'Retry apply' : `Apply ${n === 1 ? 'change' : `${n} changes`} as you`}</Button> : null}
+        {error ? <Button appearance={outdated ? 'primary' : 'default'} isDisabled={busy} onClick={() => showPreview(mode.ids)}>Preview again</Button> : null}
         <Button isDisabled={busy} onClick={() => reload()}>Back</Button>
       </ButtonGroup>
     </Stack>;
@@ -248,6 +261,7 @@ function App() {
         /> : null}
       </Inline>
       <ChangeLine change={changeOf(item)} />
+      {item.copy ? <Text size="small" color="color.text.subtle">{`Copy ${item.copy.n} of ${item.copy.of} of this text on the page (when suggested)`}</Text> : null}
       <AuthorLine item={item} now={now} />
       <Text><Strong>Reason:</Strong> {item.reason}</Text>
       {item.evidenceUrl && /^https?:\/\//i.test(item.evidenceUrl) ? <Text><Strong>Evidence:</Strong> <Link href={item.evidenceUrl} openNewTab>{item.evidenceHost ?? 'link'} ↗</Link></Text> : null}
@@ -265,6 +279,7 @@ function App() {
         onConfirm={(occ) => placeAction(places.kind, item.id, occ, places.places.pageVersion)}
       /> : null}
       {rejecting?.length === 1 && rejecting[0] === item.id ? rejectForm([item.id]) : null}
+      {feedbackFor(item.id)}
       <ButtonGroup>
         {isReady ? <Button appearance="primary" isDisabled={busy} onClick={() => showPreview([item.id])}>Preview &amp; accept</Button> : null}
         {item.canReanchor && (item.isMine || queue.canReview) && places?.id !== item.id ? <Button isDisabled={busy} onClick={() => placeAction('reanchor', item.id)}>Choose the place</Button> : null}
@@ -273,6 +288,12 @@ function App() {
       </ButtonGroup>
     </Stack></Box>;
   };
+
+  function feedbackFor(id: string) {
+    if (cardFeedback?.id !== id) return null;
+    if (cardFeedback.error) return <ErrorBox error={cardFeedback.error} />;
+    return cardFeedback.notice ? <SectionMessage appearance="success"><Text>{cardFeedback.notice}</Text></SectionMessage> : null;
+  }
 
   function rejectForm(ids: string[]) {
     return <Stack space="space.100">
@@ -294,6 +315,7 @@ function App() {
     </Inline>
     {item.quote || item.replacement ? <ChangeLine change={changeOf(item)} /> : <Text size="small">Text removed by the retention policy.</Text>}
     {item.decisionNote ? <Text><Strong>Note:</Strong> {item.decisionNote}</Text> : null}
+    {feedbackFor(item.id)}
     {places?.id === item.id ? <PlacePicker title="Which place should be reverted?" places={places.places} busy={busy} confirmLabel="Suggest revert here" onCancel={() => setPlaces(undefined)} onConfirm={(occ) => placeAction('revert', item.id, occ, places.places.pageVersion)} /> : null}
     {item.canRevert && places?.id !== item.id ? <ButtonGroup><Button appearance="subtle" isDisabled={busy} onClick={() => placeAction('revert', item.id)}>Suggest a revert</Button></ButtonGroup> : null}
   </Stack></Box>;
@@ -302,7 +324,7 @@ function App() {
     {header}
     {notice ? <SectionMessage appearance="success"><Text>{notice}</Text></SectionMessage> : null}
     {error ? <ErrorBox error={error} /> : null}
-    {busy ? <Loading label="Working…" /> : null}
+    {busy ? <Loading label={busyLabel} /> : null}
     <Tabs id="redline-queue">
       <TabList>
         <Tab>{`Pending (${pending.length}${queue.nextCursor ? '+' : ''})`}</Tab>
