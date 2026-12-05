@@ -1,5 +1,25 @@
 # PROJECT_STATUS — Redline
 
+## Update — Sat 5 Dec 2026 (night): deployed to production
+
+**State:** **Production is live** on one-atlas-xqoh.atlassian.net. The human approved the deploy and install in chat.
+- Production environment `51d8b325-8ac7-4b25-9327-6581f3252afb`, installation `75109e65-f3a2-4a6e-b456-5b2c24f3c05b`.
+- Production app version **2.0.0**. Production numbers its versions separately; the code is the same as development 2.13.0 (commit `7d9d285`).
+- Development stays installed too, so pages show both "Redline" and "Redline (Development)", and the selection menu shows both "Suggest edit" and "Suggest edit (Development)".
+- Production has its **own empty database**: no demo suggestions and no history. To demo on production, seed from its settings page (production settings URL: replace the environment id in the settings URL with `51d8b325-8ac7-4b25-9327-6581f3252afb`). Otherwise keep using Development for the video.
+
+**Smoke test (V-044) PASS:** queue load (created the schema), composer modal, save with highlight, byline count, card, and withdraw (which closes the highlight). The page stayed at v9, and the production logs have no errors.
+
+**Commands:**
+- `forge deploy -e production --non-interactive`
+- `forge install --upgrade --site one-atlas-xqoh.atlassian.net --product confluence -e production` (only when scopes change)
+- `forge logs -e production --since 1h`
+
+**Next action:** the human decides:
+- whether to uninstall Development from the site (to avoid the duplicate entries);
+- whether to seed demo data in production;
+- the name, the video, the public repo and Devpost.
+
 ## Update — Sat 5 Dec 2026 (evening): production-readiness pass
 
 **State:** development is at **2.13.0**. tsc and eslint are clean, vitest passes 198/198, and `forge lint` is clean. The glitch fixes were committed as `5804f99`; this pass is committed on top of it. Nothing has been pushed, and there has been **no production deploy** (that still needs an explicit go-ahead).
