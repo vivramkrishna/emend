@@ -5,12 +5,11 @@ app:
   id: ari:cloud:ecosystem::app/1f3d684d-4616-4adb-a9f4-2ef170ae1c52
   runtime:
     name: nodejs22.x
-  # Required for rovo:mcp apps from 5 Jan 2027 (D-23). Forge CLI 14.2 rejects it; CLI 16 needs a fresh `forge login`
-  # (it moved credentials from the keychain to a file). Uncomment after upgrading and logging in.
-  # rovo:
-  #   tag: redline
-  #   description: Propose Confluence text edits that a page editor reviews and accepts
-  #   keywords: [suggest-edits, review, confluence]
+  # Required for rovo:mcp apps from 5 Jan 2027 (D-23); accepted by Forge CLI 16.
+  rovo:
+    tag: redline
+    description: Propose Confluence text edits that a page editor reviews and accepts
+    keywords: [suggest-edits, review, confluence]
 modules:
   confluence:contextMenu:
     - key: redline-suggest

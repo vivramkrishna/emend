@@ -94,6 +94,55 @@ export async function replyToInlineComment(req: Requester, parentCommentId: stri
   }
 }
 
+/**
+ * Ids of the page's highlight comments that are resolved in Confluence (for example by hand in the comment panel),
+ * which hides their highlight. Null when the list can't be read; callers then show nothing rather than guess.
+ */
+export async function resolvedInlineCommentIds(req: Requester, pageId: string, maxPages = 4): Promise<Set<string> | null> {
+  const ids = new Set<string>();
+  let path: string | undefined = `/wiki/api/v2/pages/${enc(pageId)}/inline-comments?resolution-status=resolved&limit=250`;
+  try {
+    for (let i = 0; path && i < maxPages; i++) {
+      const res = await getWithRetry(req, path);
+      if (!res.ok) return null;
+      const j = (await res.json()) as { results?: { id?: unknown }[]; _links?: { next?: unknown } };
+      for (const c of j.results ?? []) if (typeof c.id === 'string' || typeof c.id === 'number') ids.add(String(c.id));
+      const next = j._links?.next;
+      path = typeof next !== 'string' ? undefined : next.startsWith('/wiki/') ? next : next.startsWith('/api/') ? `/wiki${next}` : undefined;
+    }
+    return ids;
+  } catch {
+    return null;
+  }
+}
+
+export type ReopenResult = 'DONE' | 'GONE' | 'FAILED';
+
+/** Reopen a resolved highlight comment so the highlight shows again. Tries as the user, then as the app. */
+export async function reopenInlineComment(asUser: Requester, asApp: Requester, commentId: string): Promise<ReopenResult> {
+  for (const req of [asUser, asApp]) {
+    try {
+      const get = await getWithRetry(req, `/wiki/api/v2/inline-comments/${enc(commentId)}?body-format=storage`);
+      if (get.status === 404) return 'GONE';
+      if (!get.ok) continue;
+      const j = (await get.json()) as { version?: { number?: unknown }; body?: { storage?: { value?: unknown } }; resolutionStatus?: unknown };
+      if (j.resolutionStatus === 'dangling') return 'GONE';
+      if (j.resolutionStatus !== 'resolved') return 'DONE';
+      const version = Number(j.version?.number);
+      const body = typeof j.body?.storage?.value === 'string' ? j.body.storage.value : '';
+      const put = await req(
+        `/wiki/api/v2/inline-comments/${enc(commentId)}`,
+        jsonInit('PUT', { version: { number: version + 1 }, body: { representation: 'storage', value: body }, resolved: false }),
+      );
+      if (put.ok) return 'DONE';
+      if ((await errorText(put)).toLowerCase().includes('dangling')) return 'GONE';
+    } catch {
+      // try the next requester
+    }
+  }
+  return 'FAILED';
+}
+
 export type ResolveResult = 'DONE' | 'FAILED';
 
 /** Resolve the highlight comment. Tries as the user, then as the app. A dangling or deleted comment counts as done. */

@@ -6,7 +6,8 @@ import { createSuggestion } from '../../src/service/create';
 import { listQueue } from '../../src/service/queue';
 import { accept, preview } from '../../src/service/review';
 import { reject, rejectMany, withdraw } from '../../src/service/decide';
-import { proposeRevert, reanchor, revertRequestId } from '../../src/service/anchor-tools';
+import { proposeRevert, reanchor, revertRequestId, showHighlight } from '../../src/service/anchor-tools';
+import { resolvedInlineCommentIds } from '../../src/confluence/comments';
 import { runMaintenance } from '../../src/service/maintenance';
 import { getOverview, totalsOf } from '../../src/service/overview';
 import { decisionReplyBody } from '../../src/confluence/comments';
@@ -201,6 +202,60 @@ describe('propose a revert (plan §G.10)', () => {
     expect(a).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
     expect(revertRequestId('x', 'S1')).toBe(a);
     expect(revertRequestId('y', 'S1')).not.toBe(a);
+  });
+});
+
+describe('highlights resolved by hand in Confluence', () => {
+  async function hidden() {
+    const id = await propose('timeout is 30 seconds', 'timeout is 45 seconds');
+    const s = (await w.store.getSuggestion(id))!;
+    w.confluence.comments.get(s.anchor.commentId!)!.resolved = true;
+    return { id, commentId: s.anchor.commentId! };
+  }
+
+  it('the queue flags the suggestion, and the author can show the highlight again', async () => {
+    const other = await propose('Returns', 'Store returns');
+    const { id, commentId } = await hidden();
+    const q = await listQueue(w.deps('author'), AUTHOR, pageId);
+    if (!q.ok) throw new Error(JSON.stringify(q));
+    expect(q.items.find((i) => i.id === id)!.highlightHidden).toBe(true);
+    expect(q.items.find((i) => i.id === other)!.highlightHidden).toBeUndefined();
+
+    expect(await showHighlight(w.deps('author'), AUTHOR, pageId, id)).toEqual({ ok: true, suggestionId: id });
+    expect(w.confluence.comments.get(commentId)!.resolved).toBe(false);
+    expect((await w.store.listAudit({ suggestionId: id })).some((e) => e.type === 'COMMENT_REOPEN')).toBe(true);
+    const q2 = await listQueue(w.deps('author'), AUTHOR, pageId);
+    expect(q2.ok && q2.items.find((i) => i.id === id)!.highlightHidden).toBeUndefined();
+    // Restoring the highlight never touches the page body.
+    expect(w.confluence.current(pageId).number).toBe(1);
+  });
+
+  it('reviewers may restore it; viewers, agents and decided suggestions may not', async () => {
+    const { id } = await hidden();
+    expect(await showHighlight(w.deps('viewer'), VIEWER, pageId, id)).toMatchObject({ ok: false, error: 'FORBIDDEN' });
+    expect(await showHighlight(w.deps('author'), { ...AUTHOR, channel: 'agent-action' }, pageId, id)).toMatchObject({ ok: false, error: 'FORBIDDEN' });
+    expect(await showHighlight(w.deps('reviewer'), REVIEWER, pageId, id)).toMatchObject({ ok: true });
+    expect(await showHighlight(w.deps('author'), AUTHOR, 'other-page', id)).toMatchObject({ ok: false, error: 'NOT_FOUND' });
+    await withdraw(w.deps('author'), AUTHOR, pageId, id);
+    expect(await showHighlight(w.deps('author'), AUTHOR, pageId, id)).toMatchObject({ ok: false, error: 'ALREADY_DECIDED' });
+  });
+
+  it('a deleted comment is reported, and a failed list hides nothing', async () => {
+    const { id, commentId } = await hidden();
+    w.confluence.failCommentList = true;
+    const q = await listQueue(w.deps('author'), AUTHOR, pageId);
+    expect(q.ok && q.items[0]!.highlightHidden).toBeUndefined();
+    w.confluence.failCommentList = false;
+    w.confluence.comments.delete(commentId);
+    expect(await showHighlight(w.deps('author'), AUTHOR, pageId, id)).toMatchObject({ ok: false, error: 'HIGHLIGHT_GONE' });
+  });
+
+  it('follows the cursor across pages of resolved comments', async () => {
+    const ids: string[] = [];
+    for (const [q, r] of [['Returns', 'Store returns'], ['Online orders', 'Web orders'], ['gateway', 'proxy'], ['Refunds', 'Money back']] as const) ids.push(await propose(q, r));
+    for (const id of ids) w.confluence.comments.get((await w.store.getSuggestion(id))!.anchor.commentId!)!.resolved = true;
+    const got = await resolvedInlineCommentIds(w.deps('author').platform.asUser, pageId);
+    expect(got?.size).toBe(4);
   });
 });
 

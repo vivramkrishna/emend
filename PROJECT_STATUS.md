@@ -1,5 +1,25 @@
 # PROJECT_STATUS — Redline
 
+## Update — Sat 5 Dec 2026 (evening): production-readiness pass
+
+**State:** development is at **2.13.0**. tsc and eslint are clean, vitest passes 198/198, and `forge lint` is clean. The glitch fixes were committed as `5804f99`; this pass is committed on top of it. Nothing has been pushed, and there has been **no production deploy** (that still needs an explicit go-ahead).
+
+**Done in this pass:**
+- **Highlights resolved by hand (D-40, V-043 PASS live).**
+  - `queue.list` flags pending suggestions whose highlight comment was resolved in Confluence (`SuggestionView.highlightHidden`).
+  - The card explains it and offers **Show highlight again** to the author or reviewers. This calls the new op `suggestion.showHighlight` → `showHighlight()` in `src/service/anchor-tools.ts`, which reopens the comment and never changes the page.
+  - New helpers in `src/confluence/comments.ts`: `resolvedInlineCommentIds` (pages through results with the cursor; returns null on failure) and `reopenInlineComment`.
+  - The fake Confluence models listing and reopening. There are 4 new tests in `test/service/features.test.ts`.
+  - New audit type `COMMENT_REOPEN`.
+- **Demo page restored for the video:** comments 10420225 and 10420241 were reopened using the new button. All 3 pending highlights now show, and the page is still v8.
+- **`app.rovo` enabled** in `manifest.yml` (D-23 done). Lint is clean and it is deployed. The Rovo agent and MCP were not rechecked live after this change.
+- **Logs:** no ERROR or WARN entries since the Dec 4 SQL fixes (D-28).
+
+**Next action:**
+1. The human decides about a production deploy (`forge deploy -e production`, then install on the production site). This needs explicit approval.
+2. Optional: recheck the Rovo agent or MCP once after the `app.rovo` change.
+3. The name, video, public repo and Devpost.
+
 ## Update — Sat 5 Dec 2026 (late afternoon): glitch fixes deployed and verified live
 
 **State:** the Forge CLI is now logged in as the owner, abcd z (<site owner Gmail>), so `forge lint`, `forge deploy` and `forge logs` work. Development is at **2.12.0**. `forge lint` is clean, tsc and eslint are clean, and vitest passes 194/194. **Nothing is committed yet.**

@@ -4,7 +4,8 @@
 import type { Suggestion, TrustedCaller } from '../shared/types';
 import { buildAnchor, findForComposer, plan, type OccurrenceView } from '../engine';
 import { normalizeText } from '../engine/normalize';
-import { resolveInlineComment } from '../confluence/comments';
+import { reopenInlineComment, resolveInlineComment } from '../confluence/comments';
+import { readPage } from '../confluence/read';
 import { sha256Hex } from '../shared/hash';
 import { ERROR_COPY, UNSUPPORTED_COPY } from '../shared/copy';
 import { LIMITS } from '../shared/validate';
@@ -12,6 +13,32 @@ import { canReview } from './authz';
 import { createSuggestion, highlight, loadEditablePage, type CreateResult } from './create';
 import { audit, fail, type Deps, type Fail } from './deps';
 import { toPlanInput } from './review';
+
+export type ShowHighlightError = 'VALIDATION' | 'NOT_FOUND' | 'FORBIDDEN' | 'ALREADY_DECIDED' | 'NO_HIGHLIGHT' | 'HIGHLIGHT_GONE' | 'UPSTREAM_ERROR';
+
+/**
+ * Show a pending suggestion's highlight again after someone resolved its comment in Confluence (which hides it).
+ * Reopens the comment; never touches the page body. Allowed for the author and reviewers.
+ */
+export async function showHighlight(d: Deps, caller: TrustedCaller, pageId: string, suggestionId: unknown): Promise<{ ok: true; suggestionId: string } | Fail<ShowHighlightError>> {
+  if (typeof suggestionId !== 'string') return fail('VALIDATION', 'Missing suggestion id.');
+  const s = await d.store.getSuggestion(suggestionId);
+  if (!s || s.pageId !== pageId) return fail('NOT_FOUND', ERROR_COPY.NOT_FOUND);
+  if (s.state !== 'PENDING') return fail('ALREADY_DECIDED', 'This suggestion was already decided.');
+  if (caller.channel !== 'human-ui') return fail('FORBIDDEN', 'Only people can restore a highlight.');
+  if (!s.anchor.commentId) return fail('NO_HIGHLIGHT', 'This suggestion has no highlight on the page.');
+  const read = await readPage(d.platform.asUser, pageId);
+  if (!read.ok) return read.error === 'UPSTREAM_ERROR' || read.error === 'RATE_LIMITED' ? fail('UPSTREAM_ERROR', ERROR_COPY.UPSTREAM_ERROR) : fail('NOT_FOUND', ERROR_COPY.NOT_FOUND);
+  if (s.author.accountId !== caller.accountId) {
+    const r = await canReview(d, caller, read.page);
+    if (!r.ok) return fail('FORBIDDEN', 'Only the person who suggested it, or someone who can review it, can restore its highlight.');
+  }
+  const result = await reopenInlineComment(d.platform.asUser, d.platform.asApp, s.anchor.commentId);
+  await audit(d, caller, 'COMMENT_REOPEN', { suggestionId: s.id, pageId, detail: { result } });
+  if (result === 'GONE') return fail('HIGHLIGHT_GONE', 'The highlight comment was deleted in Confluence, so it can’t be shown again. The suggestion can still be reviewed here.');
+  if (result === 'FAILED') return fail('UPSTREAM_ERROR', ERROR_COPY.UPSTREAM_ERROR);
+  return { ok: true, suggestionId: s.id };
+}
 
 export interface PlacesOk {
   ok: true;

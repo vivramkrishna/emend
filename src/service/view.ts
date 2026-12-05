@@ -42,6 +42,8 @@ export interface SuggestionView {
   currentText?: string;
   /** The quote is still on the page but its place can't be confirmed: the author or a reviewer can choose it again. */
   canReanchor?: boolean;
+  /** PENDING, but its highlight comment was resolved in Confluence, so nothing shows on the page. */
+  highlightHidden?: boolean;
   /** APPLIED and its text is still stored: anyone can propose undoing it as a new suggestion. */
   canRevert?: boolean;
   decisionNote?: string;

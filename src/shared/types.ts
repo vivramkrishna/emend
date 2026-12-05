@@ -132,6 +132,7 @@ export type AuditType =
   | 'WITHDRAW'
   | 'COMMENT_RESOLVE'
   | 'COMMENT_REPLY'
+  | 'COMMENT_REOPEN'
   | 'REANCHOR'
   | 'REVERT_PROPOSED'
   | 'SETTINGS'

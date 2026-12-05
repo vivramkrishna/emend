@@ -78,6 +78,7 @@ export class FakeConfluence {
   nextPutFailure?: PutFailure;
   nextCommentFailure?: number;
   failResolve = false;
+  failCommentList = false;
   failReply = false;
   /** Put the highlight on a different occurrence than requested (S4 risk). */
   misplaceHighlight = false;
@@ -187,6 +188,19 @@ export class FakeConfluence {
 
     if (url.pathname === '/wiki/api/v2/spaces') return respond(200, { results: [{ id: '42', key: 'DEMO', name: 'Demo space' }] });
 
+    if ((m = url.pathname.match(/^\/wiki\/api\/v2\/pages\/(\d+)\/inline-comments$/)) && method === 'GET') {
+      if (this.failCommentList) return respond(500, { message: 'boom' });
+      const page = this.pages.get(m[1]!);
+      if (!page || !this.canView(user, page)) return respond(404);
+      const want = url.searchParams.get('resolution-status');
+      const all = [...this.comments.values()].filter((c) => c.pageId === m![1] && (!want || (want === 'resolved') === c.resolved));
+      // Two per page, to exercise the cursor.
+      const start = Number(url.searchParams.get('cursor') ?? 0);
+      const slice = all.slice(start, start + 2);
+      const next = start + 2 < all.length ? `/wiki/api/v2/pages/${m[1]}/inline-comments?resolution-status=${want ?? ''}&cursor=${start + 2}` : undefined;
+      return respond(200, { results: slice.map((c) => ({ id: c.id, resolutionStatus: c.resolved ? 'resolved' : 'open' })), _links: next ? { next } : {} });
+    }
+
     if (url.pathname === '/wiki/api/v2/inline-comments' && method === 'POST') {
       if (body.parentCommentId !== undefined) {
         if (this.failReply) return respond(500, { message: 'Cannot create reply' });
@@ -242,7 +256,7 @@ export class FakeConfluence {
       if (method === 'PUT') {
         if (this.failResolve) return respond(500, { message: 'boom' });
         c.version++;
-        c.resolved = true;
+        c.resolved = body.resolved !== false;
         return respond(200, { id: c.id });
       }
     }

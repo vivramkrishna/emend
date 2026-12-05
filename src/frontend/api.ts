@@ -27,6 +27,7 @@ type Operations = {
   'suggestion.withdraw': [{ suggestionId: string }, DecideOk];
   'review.rejectMany': [{ suggestionIds: string[]; note?: string }, RejectManyOk];
   'suggestion.reanchor': [{ suggestionId: string; occurrence?: number; pageVersion?: number }, PlacesOk | ReanchorOk];
+  'suggestion.showHighlight': [{ suggestionId: string }, { ok: true; suggestionId: string }];
   'suggestion.revert': [{ suggestionId: string; occurrence?: number; pageVersion?: number }, PlacesOk | Extract<CreateResult, { ok: true }>];
   'overview.get': [Record<string, never>, OverviewOk];
   'settings.get': [Record<string, never>, SettingsView];

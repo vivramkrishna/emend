@@ -1,8 +1,9 @@
 // The review queue: pending suggestions with live verdicts, plus recent decisions. Read-only except lazy repair.
 
 import type { Cursor } from '../store/store';
-import type { TrustedCaller } from '../shared/types';
+import type { Suggestion, TrustedCaller } from '../shared/types';
 import { readPage } from '../confluence/read';
+import { resolvedInlineCommentIds } from '../confluence/comments';
 import { ERROR_COPY, NOT_OWNER, NOT_REVIEWER } from '../shared/copy';
 import { canReview } from './authz';
 import { fail, type Deps, type Fail } from './deps';
@@ -53,6 +54,7 @@ export async function listQueue(d: Deps, caller: TrustedCaller, pageId: string, 
   const pageRows = rows.slice(0, PAGE_SIZE);
   const live = planEach(page.body, page.version, pageRows.filter((s) => s.state === 'PENDING'));
   const items = pageRows.map((s) => toView(s, caller.accountId, live.get(s.id)));
+  await markHiddenHighlights(d, pageId, pageRows, items);
 
   const decided = await d.store.listByPage(pageId, ['APPLIED', 'REJECTED', 'WITHDRAWN'], 100);
   const recent = decided
@@ -75,6 +77,19 @@ export async function listQueue(d: Deps, caller: TrustedCaller, pageId: string, 
     ...(review.ok ? {} : { reviewNote: review.why === 'NOT_OWNER' ? NOT_OWNER : NOT_REVIEWER }),
     policy: settings.policy,
   };
+}
+
+/** Flag pending suggestions whose highlight comment was resolved in Confluence (one list call; best effort). */
+async function markHiddenHighlights(d: Deps, pageId: string, rows: readonly Suggestion[], items: SuggestionView[]): Promise<void> {
+  const withComment = rows.filter((s) => s.state === 'PENDING' && s.anchor.commentId);
+  if (withComment.length === 0) return;
+  const resolved = await resolvedInlineCommentIds(d.platform.asUser, pageId);
+  if (!resolved) return;
+  for (const s of withComment) {
+    if (!resolved.has(s.anchor.commentId!)) continue;
+    const v = items.find((i) => i.id === s.id);
+    if (v) v.highlightHidden = true;
+  }
 }
 
 /** Byline title (REQ-006). Never throws. */

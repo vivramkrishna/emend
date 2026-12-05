@@ -155,6 +155,18 @@ function App() {
       await fetchQueue();
     }, 'Withdrawing…');
 
+  /** Reopen a highlight comment someone resolved in Confluence, so the suggestion shows on the page again. */
+  const showHighlightNow = (id: string) =>
+    run(async () => {
+      setError(undefined);
+      setNotice(undefined);
+      setCardFeedback(undefined);
+      const r = await call('suggestion.showHighlight', { suggestionId: id });
+      if (!r.ok) return setCardFeedback({ id, error: r });
+      await fetchQueue();
+      setCardFeedback({ id, notice: 'Highlight restored. Reload the page to see it.' });
+    }, 'Restoring the highlight…');
+
   /** Re-anchor or revert: the first call lists places (or finishes at once when there is only one). */
   const placeAction = (kind: Places['kind'], id: string, occurrence?: number, pageVersion?: number) =>
     run(async () => {
@@ -270,6 +282,9 @@ function App() {
         {item.currentText !== undefined ? <Text>Now on the page: “{item.currentText || '(nothing)'}”. To apply it by hand, the suggested text is: “{item.replacement}”.</Text> : null}
         {item.canReanchor ? <Text>{item.isMine || queue.canReview ? 'Choose the right place to keep it.' : 'The author or a page editor can choose the right place.'}</Text> : null}
       </SectionMessage> : null}
+      {item.highlightHidden ? <SectionMessage appearance="information">
+        <Text>{`Its highlight was resolved in Confluence, so it doesn’t show on the page. The suggestion is still pending.${item.isMine || queue.canReview ? '' : ' The author or a page editor can show it again.'}`}</Text>
+      </SectionMessage> : null}
       {places?.id === item.id ? <PlacePicker
         title={places.kind === 'reanchor' ? 'Where should this suggestion apply?' : 'Which place should be reverted?'}
         places={places.places}
@@ -283,6 +298,7 @@ function App() {
       <ButtonGroup>
         {isReady ? <Button appearance="primary" isDisabled={busy} onClick={() => showPreview([item.id])}>Preview &amp; accept</Button> : null}
         {item.canReanchor && (item.isMine || queue.canReview) && places?.id !== item.id ? <Button isDisabled={busy} onClick={() => placeAction('reanchor', item.id)}>Choose the place</Button> : null}
+        {item.highlightHidden && (item.isMine || queue.canReview) ? <Button isDisabled={busy} onClick={() => showHighlightNow(item.id)}>Show highlight again</Button> : null}
         {canDecide && !rejecting ? <Button isDisabled={busy} onClick={() => { setRejecting([item.id]); setNote(''); }}>Reject</Button> : null}
         {item.isMine && item.state === 'PENDING' ? <Button appearance="subtle" isDisabled={busy} onClick={() => withdrawNow(item.id)}>Withdraw</Button> : null}
       </ButtonGroup>

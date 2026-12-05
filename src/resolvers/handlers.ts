@@ -6,7 +6,7 @@ import { composerInit, createSuggestion } from '../service/create';
 import { listQueue } from '../service/queue';
 import { accept, preview } from '../service/review';
 import { reject, rejectMany, withdraw } from '../service/decide';
-import { proposeRevert, reanchor } from '../service/anchor-tools';
+import { proposeRevert, reanchor, showHighlight } from '../service/anchor-tools';
 import { getOverview } from '../service/overview';
 import { getSettingsView, removeDemo, seedDemo, setPolicy } from '../service/demo';
 import { ERROR_COPY } from '../shared/copy';
@@ -77,6 +77,11 @@ export const UI_HANDLERS: Record<string, Handler> = {
     const pageId = trustedPageId(ctx);
     if (!pageId) return noPage;
     return proposeRevert(d, trustedCaller(ctx), pageId, p.suggestionId, p.occurrence, p.pageVersion);
+  },
+  'suggestion.showHighlight': async (d, ctx, p) => {
+    const pageId = trustedPageId(ctx);
+    if (!pageId) return noPage;
+    return showHighlight(d, trustedCaller(ctx), pageId, p.suggestionId);
   },
 };
 
