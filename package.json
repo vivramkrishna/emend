@@ -1,0 +1,39 @@
+{
+  "name": "redline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reviewed text edits for Confluence Cloud: people and AI agents propose, page editors decide.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "bench": "node scripts/ts-run.mjs bench/run.ts --split dev",
+    "bench:holdout": "node scripts/ts-run.mjs bench/run.ts --split holdout --check",
+    "bench:generate": "node scripts/ts-run.mjs bench/generate.ts",
+    "forge:lint": "forge lint",
+    "deploy:dev": "forge deploy -e development --non-interactive",
+    "deploy:prod": "forge deploy -e production --non-interactive"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.0",
+    "@forge/bridge": "^7.3.0",
+    "@forge/react": "^12.5.0",
+    "@forge/resolver": "^2.0.2",
+    "@forge/sql": "^4.0.10",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.5",
+    "@types/react": "^18.3.12",
+    "eslint": "^10.15.0",
+    "fast-check": "^4.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.73.0",
+    "vitest": "^5.1.1",
+    "yaml": "^2.9.1"
+  }
+}
