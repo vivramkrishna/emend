@@ -47,5 +47,5 @@ Q-1 is already answered by the agreed project order. It does not need another de
 
 - [ ] **Forge CLI 16 login** (D-37): run `npm i -g @forge/cli@16`, then `forge login` (enter your own API token; never paste it in chat). Then uncomment `app.rovo` in `manifest.yml`, run `forge lint` and `npm run deploy:dev`. Required for `rovo:mcp` apps from 5 Jan 2027.
 - [ ] Choose the product name (D-18) before the video and any public repo. _2026-12-05: Codex's top 3 are Amendlet, LineAssent and PassagePatch (see PROJECT_STATUS)._
-- [ ] Accept the Confluence invite sent to `<viewer Gmail alias of the site owner>` and finish sign-up (password and email code are yours), so the viewer-only test LT-07 can run.
+- [x] Accept the Confluence invite sent to `<viewer Gmail alias of the site owner>` and finish sign-up (password and email code are yours), so the viewer-only test LT-07 can run.
 - [ ] Decide on the public repo, licence and Devpost submission (not done on your behalf: they are public and hard to undo).

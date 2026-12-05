@@ -8,16 +8,20 @@
   - The invite email ("abcd z invited you to join your team in Confluence") reached the owner's Gmail at 09:22.
   - **Blocked on the human:** accept the invite and finish sign-up (name, password, email code). Claude must not set passwords or enter codes.
   - **View-only setup:** demo page 10387457 now has an **edit restriction allowing only the owner** (abcd z, `712020:6da39466-…`). Anyone with space access can still view it. Redline's `canReview` uses `authorize().onConfluenceContent().canUpdate`, which respects page restrictions, so the viewer can suggest but not accept on that page. **Cleanup after the tests:** remove the restriction (page → Restrictions → "Anyone can view and edit", or `DELETE /wiki/rest/api/content/10387457/restriction/byOperation/update/user?accountId=…`).
+- **LT-07 PASS (live, 5 Dec, V-015):**
+  - the human signed up "Vera Viewer";
+  - with an owner-only edit restriction on page 10387457, Vera saw the queue and the "only people who can edit…" banner, with no accept or reject controls;
+  - she suggested "for older rules" → "for rules before 2026" (saved and highlighted, page stayed v8);
+  - she withdrew it; the thread got the withdraw reply and is resolved;
+  - **the edit restriction has been removed**, and the pane is back on the owner account;
+  - the Vera account still exists, for S2 (second-user conflict) if wanted.
 - **Name ideas (Codex; raw notes in the session scratchpad, nothing renamed):**
   - Top 3: **Amendlet** (`amendlet`), **LineAssent** (`lnassent`), **PassagePatch** (its tag `passpatch` is 9 characters, so it would need e.g. `ppatch`).
   - Others: Suggesture, WordWarrant, PhraseGate, EditPetition, ReviewInk (medium risk).
   - High clash risk according to Codex: QuoteMend, EditRelay, PatchQuill, and Redline itself (D-18).
   - Clash checks are Codex's quick view only, not trademark clearance. The human chooses.
 - **Recommended next action:**
-  - the human signs up the viewer account;
-  - run LT-07: as the viewer, the queue shows suggestions without Accept, and the composer works;
-  - optionally S2: a second-user conflict;
-  - remove the page restriction afterwards;
+  - optionally S2: a second-user conflict (Vera edits a page outside Redline while a suggestion is pending);
   - the human picks the name, then rename through `src/shared/brand.ts` and the docs.
 
 ## Update — Fri 4 Dec 2026 (evening), post-MVP features built, deployed (2.8.0) and checked live
