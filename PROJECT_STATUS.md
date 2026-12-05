@@ -1,5 +1,25 @@
 # PROJECT_STATUS — Redline
 
+## Update — Sat 5 Dec 2026 (morning): first commit, second user invited, name ideas
+
+- **Git:** first local commit `d1094b3` on `main` (97 files, nothing pushed, no remote). The private research and rival notes (`REDLINE-RESEARCH-AND-BUILD-PLAN.md`, `REDLINE.md`) are kept out of git through `.git/info/exclude`, so a later public repo cannot leak them through history. They are still on disk, untracked. Before committing: tsc clean, 189 tests pass, no personal emails or tokens in the committed files.
+- **Second user (for LT-07 and S2):**
+  - Invited `<viewer Gmail alias of the site owner>` (a Gmail alias of the site owner, at the human's request) through admin.atlassian.com, org one-atlas-xqoh: Confluence role **User**, group `confluence-users-one-atlas-xqoh`, no admin role. Admin showed "1 user is successfully added to your org" (18 users). The site is an Enterprise demo/dev site with no billing subscriptions, and no cost notice was shown.
+  - The invite email ("abcd z invited you to join your team in Confluence") reached the owner's Gmail at 09:22.
+  - **Blocked on the human:** accept the invite and finish sign-up (name, password, email code). Claude must not set passwords or enter codes.
+  - **View-only setup:** demo page 10387457 now has an **edit restriction allowing only the owner** (abcd z, `712020:6da39466-…`). Anyone with space access can still view it. Redline's `canReview` uses `authorize().onConfluenceContent().canUpdate`, which respects page restrictions, so the viewer can suggest but not accept on that page. **Cleanup after the tests:** remove the restriction (page → Restrictions → "Anyone can view and edit", or `DELETE /wiki/rest/api/content/10387457/restriction/byOperation/update/user?accountId=…`).
+- **Name ideas (Codex; raw notes in the session scratchpad, nothing renamed):**
+  - Top 3: **Amendlet** (`amendlet`), **LineAssent** (`lnassent`), **PassagePatch** (its tag `passpatch` is 9 characters, so it would need e.g. `ppatch`).
+  - Others: Suggesture, WordWarrant, PhraseGate, EditPetition, ReviewInk (medium risk).
+  - High clash risk according to Codex: QuoteMend, EditRelay, PatchQuill, and Redline itself (D-18).
+  - Clash checks are Codex's quick view only, not trademark clearance. The human chooses.
+- **Recommended next action:**
+  - the human signs up the viewer account;
+  - run LT-07: as the viewer, the queue shows suggestions without Accept, and the composer works;
+  - optionally S2: a second-user conflict;
+  - remove the page restriction afterwards;
+  - the human picks the name, then rename through `src/shared/brand.ts` and the docs.
+
 ## Update — Fri 4 Dec 2026 (evening), post-MVP features built, deployed (2.8.0) and checked live
 
 - **Ask:** the human asked for everything to be built end to end while they were away, with blanket approval. Kept back as theirs: public repo, Devpost or Marketplace submission, rename (D-18), and anything needing their credentials.
