@@ -1,18 +1,18 @@
 ---
-name: redline
-description: Use when a user wants to propose wording changes to a Confluence Cloud page through Redline, inspect pending suggestions, or check suggestion status with Rovo or external MCP tools.
+name: emend
+description: Use when a user wants to propose wording changes to a Confluence Cloud page through Emend, inspect pending suggestions, or check suggestion status with Rovo or external MCP tools.
 ---
 
-# Redline
+# Emend
 
 Propose only the changes the user requested. **Never claim an edit was applied; only a human reviewer can apply it.** There is no agent accept, reject or page-write tool. Do not bypass review with another tool.
 
 ## Connection
 
-A site admin must enable external tools under Atlassian Administration → Apps → Sites → site → Connected apps → Redline → tools. For Claude Code:
+A site admin must enable external tools under Atlassian Administration → Apps → Sites → site → Connected apps → Emend → tools. For Claude Code:
 
 ```bash
-claude mcp add --transport http redline https://mcp.atlassian.com/forge/<APP_UUID>
+claude mcp add --transport http emend https://mcp.atlassian.com/forge/<APP_UUID>
 ```
 
 Then use `/mcp` to authorize. Development installs add `_development` to tool names, for example `suggest-page-edit_development`. Use the names exposed by the connection. Interactive Rovo can also invoke these actions; automation-rule agents cannot invoke the CREATE action.
@@ -36,7 +36,7 @@ Reads require permission to view the page. Caller identity comes from trusted in
 2. Copy `exactQuote` exactly from one returned block. Use the smallest useful unique phrase. Do not span blocks or target unsupported regions.
 3. Supply a single-line replacement and a short reason. Use the user's ticket, PR or page URL as evidence when provided. Do not invent evidence.
 4. Call `suggest-page-edit`. On `AMBIGUOUS`, compare each candidate's `before` and `after` with the user's intent. Retry with the returned zero-based `occurrence` only when it is clear. Otherwise ask the user which occurrence they mean. Never guess or retry blindly.
-5. Make at most 10 suggestions per request. Report each saved ID and status. Say “Suggested; a human reviewer must review it in the page's Redline byline.” An unanchored suggestion is still saved; do not resubmit it just to obtain a highlight.
+5. Make at most 10 suggestions per request. Report each saved ID and status. Say “Suggested; a human reviewer must review it in the page's Emend byline.” An unanchored suggestion is still saved; do not resubmit it just to obtain a highlight.
 
 Quotes are 1–2,000 characters after normalization. Under §F.4, replacements are 0–2,000 characters; empty means deletion. Reasons are 1–500 characters. Evidence URLs must be HTTP(S), at most 2,048 characters and contain no credentials. Agent labels are at most 80 characters. Respect validation failures and rate limits.
 

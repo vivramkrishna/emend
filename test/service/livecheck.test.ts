@@ -2,6 +2,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { caller, world } from '../fakes/confluence';
 import { liveCheckFinish, liveCheckStart, LIVE_CHECK_TITLE } from '../../src/service/livecheck';
+import { seedDemo } from '../../src/service/demo';
 
 let w: ReturnType<typeof world>;
 const ADMIN = caller('reviewer');
@@ -43,6 +44,17 @@ describe('live check', () => {
     const r = await liveCheckFinish(w.deps('reviewer'), ADMIN, { pageId: other, winnerId: 'x', loserId: 'y' });
     expect(r.ok).toBe(false);
     expect(w.confluence.pages.get(other)!.trashed).toBeUndefined();
+  });
+
+  it('never finishes on the demo page, even though its seeded suggestions are throwaway too', async () => {
+    const seed = await seedDemo(w.deps('reviewer'), ADMIN, '42');
+    if (!seed.ok) throw new Error(JSON.stringify(seed));
+    const rows = await w.store.listByPage(seed.pageId, ['PENDING'], 10);
+    const before = w.confluence.current(seed.pageId).number;
+    const r = await liveCheckFinish(w.deps('reviewer'), ADMIN, { pageId: seed.pageId, winnerId: rows[0]!.id, loserId: rows[1]!.id });
+    expect(r.ok).toBe(false);
+    expect(w.confluence.pages.get(seed.pageId)!.trashed).toBeUndefined();
+    expect(w.confluence.current(seed.pageId).number).toBe(before);
   });
 
   it('needs a licensed user and a space', async () => {

@@ -100,8 +100,6 @@ Confusion matrices (rows expected, columns actual):
 
 ## Current state and next action
 
-The generator, runner, corpus, frozen digest and benchmark contract checks are complete. Both benchmark commands, the benchmark contract checks, and `npx eslint bench` passed. The repository test suite also passed: 72 tests across 3 files (`npm test`). No suspected engine bugs were found in either split, so there is no engine-bug minimal reproduction from this run.
+The generator, runner, corpus, frozen digest and contract checks are complete. The holdout gate runs in CI on every push (`.github/workflows/ci.yml`) and passed again on 11 Dec 2026. The repository's own suite has 235 tests (`npm test`).
 
-`npx tsc --noEmit -p tsconfig.json` exited 2 with four diagnostics outside this task: `src/frontend/api.ts` line 34 has TS2339 for `ok` and `error`, plus TS2322; line 35 has TS2322. They concern the Forge bridge `InvokeResponseWithMetadata` union. There were no diagnostics in `bench/`. Source and test files were not modified.
-
-Recommended next action: have the frontend owner resolve those bridge response typing errors, then rerun the repository typecheck while retaining this frozen holdout for subsequent engine evaluation.
+Next: none required. Re-run `npm run bench:holdout` after any engine change; never regenerate the holdout.

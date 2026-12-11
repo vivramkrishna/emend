@@ -91,12 +91,15 @@ export async function liveCheckFinish(d: Deps, caller: TrustedCaller, state: unk
   if (!s || typeof s.pageId !== 'string' || typeof s.winnerId !== 'string' || typeof s.loserId !== 'string' || !s.winnerId) {
     return fail('VALIDATION', 'Start the live check first.');
   }
-  // Only a page this check created (its suggestions are flagged as throwaway) may be finished and trashed.
+  // Only a page this check created may be finished and trashed: its suggestions are flagged as throwaway AND the page
+  // carries the live-check title (the demo page's seeded suggestions are throwaway too, so the flag alone isn't enough).
   const winnerRow = await d.store.getSuggestion(s.winnerId);
-  if (!winnerRow || winnerRow.pageId !== s.pageId || !winnerRow.isDemo) return fail('VALIDATION', 'That is not a live-check page.');
+  const before = await readPage(d.platform.asUser, s.pageId);
+  if (!winnerRow || winnerRow.pageId !== s.pageId || !winnerRow.isDemo || !before.ok || !before.page.title.startsWith(LIVE_CHECK_TITLE)) {
+    return fail('VALIDATION', 'That is not a live-check page.');
+  }
 
   const checks: CheckResult[] = [];
-  const before = await readPage(d.platform.asUser, s.pageId);
   const p = await preview(d, caller, s.pageId, [s.winnerId]);
   checks.push(check('preview', 'Preview showed the exact change', p.ok && p.applyCount === 1 && !!p.token, !p.ok ? p.message : undefined));
 
@@ -108,7 +111,7 @@ export async function liveCheckFinish(d: Deps, caller: TrustedCaller, state: unk
   } else checks.push(check('apply', 'Applied it as a new page version, as you', false, 'no preview token'));
 
   const after = await readPage(d.platform.asUser, s.pageId);
-  if (after.ok && before.ok) {
+  if (after.ok) {
     const body = after.page.body;
     const kept = body.includes(KEEP_BOLD.replace('<p>', '').replace('</p>', '')) && body.includes('gateway.timeout=30s') && body.includes('<li>Check the ticket.</li><li>Check the ticket.</li>');
     checks.push(check('bytes', 'Left everything else on the page unchanged', kept && body.includes('45 seconds') && !body.includes('30 seconds.'), `page v${before.page.version} → v${after.page.version}${appliedVersion ? ` (applied v${appliedVersion})` : ''}`));

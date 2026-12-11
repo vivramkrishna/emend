@@ -160,7 +160,7 @@ export async function accept(d: Deps, caller: TrustedCaller, pageId: string, tok
     return fail('PREVIEW_REQUIRED', ERROR_COPY.PREVIEW_REQUIRED);
   }
 
-  // 4. Serialize Redline's own writers on this page.
+  // 4. Serialize Emend's own writers on this page.
   const attemptId = ulid(d.platform.clock.now());
   if (!(await d.store.acquireLease(pageId, attemptId, d.platform.clock.now(), LIMITS.leaseTtlMs))) {
     return fail('IN_PROGRESS', ERROR_COPY.IN_PROGRESS);

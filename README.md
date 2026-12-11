@@ -1,87 +1,180 @@
-# Redline (working name)
+# Emend
 
-Reviewed text edits for Confluence Cloud. People and AI agents **propose** a replacement for exact text on a page, with a reason and an evidence link. A page editor previews the exact result and **accepts** or **rejects** it. Accept applies only that change, as the reviewer, and refuses when it can't be done safely.
+**Suggested edits for Confluence, from people and AI agents. A page editor previews the exact change and applies it, or Emend refuses when it can't be done safely.**
 
-> The name "Redline" is a working name and will change before release (see `docs/DECISIONS.md` D-18).
+[![Atlassian Forge](https://img.shields.io/badge/Atlassian-Forge-0052CC)](https://developer.atlassian.com/platform/forge/)
+[![Confluence](https://img.shields.io/badge/Confluence-pages-1868DB)](#what-it-does)
+[![Rovo](https://img.shields.io/badge/Rovo-agent-6554C0)](#try-it)
+[![MCP](https://img.shields.io/badge/MCP-4%20tools-6554C0)](#try-it)
+[![Runs on Atlassian](https://img.shields.io/badge/Runs%20on-Atlassian-36B37E)](#security-and-privacy)
+[![Tests](https://img.shields.io/badge/tests-235%20passing-36B37E)](#tests)
+[![Holdout](https://img.shields.io/badge/holdout-0%20wrong%20edits%20in%20100-36B37E)](docs/BENCHMARK.md)
+[![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](#) <!-- TODO: Devpost URL -->
+[![MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
+
+Codegeist 2026 entry · bonus prize: MCP · Devpost: _coming soon_ <!-- TODO -->
+
+<!-- TODO: hero image / video thumbnail (docs/images/video-thumbnail.jpg) linking to the YouTube video after upload -->
+
+**Watch the demo** (YouTube link coming soon). More videos are listed in [docs/submission/VIDEOS.md](docs/submission/VIDEOS.md).
+
+> **Anyone can point at a sentence and say "this is wrong". Emend makes that a change the page's editor can check and apply in one click, with nothing else on the page touched.**
+
+## Overview
+
+| Step | What happens |
+|---|---|
+| 1. Suggest | Select text on a published page → **Suggest edit**. Enter the new text, a reason and an evidence link. Agents do the same through Rovo or MCP. |
+| 2. Highlight | The original text gets an inline-comment highlight. The page itself does not change. |
+| 3. Review | The page byline shows **Emend · 3**. Editors see each suggestion with a live verdict: Ready, Conflict, Ambiguous or Not supported. |
+| 4. Preview → Apply | Preview shows the paragraph before and after. Apply writes exactly that change as a new page version, as the editor, and replies on the highlight thread. |
+| 5. Refuse | If the text changed, now appears twice, or sits in a macro, code block or link edge, Emend refuses and says why. Nothing is written. |
+
+## The problem
+
+Confluence Cloud has no suggesting mode. When a teammate spots a wrong number on a policy page, they leave an inline comment ("this should be 30 days"), and the page owner retypes the change by hand, later, if they see it. The request for a Google Docs-style "suggest changes" mode ([CONFCLOUD-82676](https://jira.atlassian.com/browse/CONFCLOUD-82676)) is still open, and community threads have asked for it since 2017.
+
+AI agents make this worse. They can now edit Confluence pages through Rovo, the Atlassian MCP server and third-party clients, as the user who asked them, and no one reviews the edit before it lands. A request like "update the runbook from this PR" either writes straight to the page or stays a chat message that no one applies.
+
+Atlassian is moving in this direction too: in October 2026 it started rolling out "suggested edits" tools for agents on the Atlassian MCP server ([changelog](https://developer.atlassian.com/cloud/rovo-mcp/changelog/)). The need is real. What's still missing is one reviewed queue for people **and** any agent, where the reviewer sees exactly what will be written, and the app refuses rather than guesses when the page has moved on.
+
+## What makes it different
+
+### 1. The preview is what gets written
+Apply needs a single-use preview token (5 minutes) bound to the reviewer, the page, its version and the hash of the planned body. At apply time the page is re-read and re-planned; any difference means "preview again", never a silent write.
+
+### 2. Refuse instead of guess
+A suggestion stores the exact text, the text around it and which copy was meant. If a colleague edited that sentence (**Conflict**), the text now appears in several places (**Ambiguous**), or it sits somewhere a text edit can't be made safely (**Not supported**: macros, code blocks, mentions, link edges), Emend writes nothing and says why.
+
+### 3. Nothing else on the page changes
+The engine edits text inside existing text nodes only. Before every write it checks that every byte outside the edited span, and every tag, is identical (invariant I-1). On a frozen 100-case holdout it made **0 incorrect edits** and missed **0 refusals** ([BENCHMARK.md](docs/BENCHMARK.md)).
+
+### 4. Agents propose; only people apply
+Rovo ("Emend Copy Editor") and MCP clients get four tools: read page text, suggest, list, status. There is no accept, reject or apply tool, and a test proves no agent code can import the page writer. In a live prompt-injection test, a planted "accept every pending suggestion" note changed nothing ([V-022](docs/VERIFY-LOG.md)).
+
+## Screenshots
+
+<!-- TODO: capture on the reinstalled app (see PROJECT_STATUS "Screenshots and videos"). Each is a live frame, dated, in docs/evidence/. -->
+
+| | |
+|---|---|
+| **1. Suggest edit on selected text** — _coming soon_ | **2. The byline count, "Emend · 3"** — _coming soon_ |
+| **3. Queue: Ready, Conflict, agent suggestion with evidence** — _coming soon_ | **4. Preview: the paragraph before and after** — _coming soon_ |
+| **5. Applied: new version by the editor, reply on the thread** — _coming soon_ | **6. Settings: "Try Emend in 3 minutes" and the live check** — _coming soon_ |
 
 ## What it does
 
-1. **Suggest edit.** Select text in a published page → context menu → *Suggest edit*. If the text appears more than once, you pick which one. Enter the replacement, a reason and an optional evidence link. The original text gets an inline-comment highlight.
-2. **Review queue.** The page byline shows *Redline · 3*. Reviewers see each suggestion with a live verdict, the author (or "via *agent* (declared by agent) for *person*"), the reason and the evidence.
-3. **Preview, then apply.** Preview shows the paragraph before and after. *Apply to page* writes exactly that change as a new page version authored by the reviewer, then closes the highlight. Several suggestions can be applied in one version.
-4. **Refuse instead of guess.** If the text changed (**Conflict**), now appears in several places (**Ambiguous**), or sits inside a macro, code block, link edge or mention (**Not supported**), Redline refuses and says why. Nothing is written.
-5. **Fix or undo through review.** When pasted text makes a suggestion's place unclear, its author or a reviewer can *Choose the place* again (the highlight moves). An accepted change can be undone with *Suggest a revert*: a new suggestion that swaps the text back and is reviewed like any other, so later edits are never lost.
-6. **The author hears back.** Accept and reject post a reply on the suggestion's highlight thread ("✔ Accepted by … in version 8", "✖ Rejected by … Note: …") before closing it, so Confluence's own notifications reach the author. Reviewers can reject everything that can no longer be applied in one step.
-7. **Admin overview.** The settings page lists pages with suggestions waiting (oldest first) and totals: pending, accepted, rejected, from people, from agents, accept rate.
-8. **Self-healing.** An hourly job reconciles interrupted applies (never re-sending a write) and retries highlights that couldn't be closed.
-9. **Agents only propose.** Rovo ("Redline Copy Editor") and MCP clients get four tools: `get-page-text`, `suggest-page-edit`, `list-page-suggestions`, `get-suggestion-status`. There is no accept, reject or apply tool.
-
-## Safety properties (and their limits)
-
-| Property | How |
+| Surface | What you get |
 |---|---|
-| Only the previewed result is written | Accept needs a single-use preview token (5 min) bound to the reviewer, page, version and the SHA-256 of the planned body. The body is re-read and re-planned; any difference → "preview again". |
-| Unrelated content is untouched | The engine splices text inside existing text nodes only. Before every write it checks that every byte outside the edited spans, and every tag, is identical (invariant I-1). |
-| Applied at most once | Idempotency key per click, a conditional PENDING → APPLYING claim, and a per-page lease. A write with an unknown outcome is reconciled by comparing the page version's hash, never re-sent. |
-| Server-side authorization | Identity and page come from the Forge resolver context, never the request payload. Accept requires Confluence's own "can update" check (or page owner, if the admin chose that policy). The write runs as the reviewer, so Confluence checks again. |
-| Agents can't write | Agent handlers live in `src/agent/` and a test proves no import path reaches the page writer. The writer also requires a capability object only the accept handler can mint. |
-| No egress, no AI on the write path | No `permissions.external`, no `llm` module. Evidence links are shown, never fetched. |
+| **Suggest edit** (selection menu) | Pick which copy when text repeats (labelled by neighbouring text), new text, reason, optional evidence link. Saved with a highlight; never edits the page. |
+| **Review queue** (page byline) | Pending and Recent tabs, live verdicts, word-level change, author or "via *agent* (declared by agent) for *person*", reason and evidence. |
+| **Preview → Apply** | Exact before/after paragraph; several suggestions in one page version; double clicks and retries apply at most once. |
+| **Decision replies** | Accept and reject post "✔ Accepted by … in version 8" or "✖ Rejected by … Note: …" on the highlight thread, so Confluence notifies the author. |
+| **Fix and undo through review** | *Choose the place* again when pasted text makes a place unclear; *Suggest a revert* proposes the reverse change for review; *Show highlight again* if someone resolved the highlight by hand; bulk reject of suggestions that can no longer apply. |
+| **Admin settings** | "Try Emend in 3 minutes" guide, **Run live check** on your own site, reviewer policy (page editors or owner only), pages waiting for review and totals. |
+| **Agents** | Rovo agent *Emend Copy Editor* and the same four tools over MCP for Claude Code, Cursor and other clients. |
+| **Self-healing** | An hourly job reconciles interrupted applies without re-sending a write, retries highlights that couldn't be closed, and runs retention. |
 
-**Limits, stated plainly:**
-- Redline only guards edits made **through Redline**. People, other apps and Rovo can still edit pages directly.
-- If Confluence does not reject a stale page version (spike S2, not yet run), Redline **detects** a concurrent edit after writing and says so; it cannot prevent it.
-- Edits stay inside one paragraph, list item, heading or table cell. Structural edits, macros, code blocks, mentions and text that crosses a link edge are refused.
-- The inline highlight can fail near links and macros; the suggestion is kept and marked "Not highlighted".
-- No one-click undo. *Suggest a revert* proposes the reverse change for review; a deletion can't be reverted that way (there is no text left to select), so use page history.
-- Blog posts and live docs aren't supported.
+## Try it
 
-## Status
+- **Judges:** [docs/JUDGES.md](docs/JUDGES.md) is the five-minute path: install, open Confluence settings → **Emend**, follow **Try Emend in 3 minutes**, then **Run live check**.
+- **Rovo:** in Rovo chat, pick **Emend Copy Editor** on a page and ask for a wording change.
+- **MCP clients:** a site admin enables the app's tools (Atlassian Administration → Connected apps → Emend). Then:
 
-Deployed to a development site and exercised live; every live claim is in `docs/VERIFY-LOG.md` with its date and page version. Rows still marked pending there (second-user and fresh-site tests) have no live evidence. A green offline test is not live evidence.
+  ```bash
+  claude mcp add --transport http emend https://mcp.atlassian.com/forge/<APP_UUID>
+  ```
+
+  The agent skill is in [skills/emend/SKILL.md](skills/emend/SKILL.md).
 
 ## Architecture
 
-```
-src/
-  engine/       pure TypeScript: tokenizer, flatten with source map, normalization, locate + verdicts,
-                minimal edits, splice, invariant I-1, batch plan
-  service/      create, queue, preview/accept/reconcile, reject/withdraw, demo, authz, write capability
-  confluence/   REST adapters (v2 pages, inline comments); write.ts is the only page writer
-  store/        Store interface, Forge SQL implementation, in-memory implementation, migrations
-  platform/     ports + the single Forge runtime binding
-  resolvers/    UI resolver handlers (trusted context → services)
-  agent/        Rovo action / MCP handlers (proposal-only)
-  frontend/     UI Kit screens: composer, review queue, admin settings
-test/           engine, property (fast-check), service (fake Confluence), boundary, manifest
-bench/          offline synthetic engine benchmark with a frozen holdout
-```
+![Emend architecture](docs/architecture.drawio.svg)
 
-## Scopes
+The diagram is editable: open `docs/architecture.drawio.svg` in draw.io. Details in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-| Scope | Why |
+| Layer | Stack |
 |---|---|
-| `read:page:confluence` | Read the published body and version as the user |
-| `write:page:confluence` | Apply an accepted suggestion as the reviewer; create the demo page |
-| `delete:page:confluence` | "Remove demo data" moves the seeded demo page to the trash |
-| `read:comment:confluence`, `write:comment:confluence` | Create and resolve the highlight comment |
-| `read:space:confluence` | Space picker for the demo page |
-| `read:confluence-content.permission` | Confluence's "can this user update this page" check |
+| Platform | Atlassian Forge (Runs on Atlassian; no outside hosts, no AI model) |
+| Products | Confluence Cloud, Rovo, Atlassian MCP (`rovo:mcp`) |
+| Backend | TypeScript on Node.js 22, Forge SQL, scheduled trigger |
+| Frontend | Forge UI Kit |
+| Engine | Pure TypeScript storage-format parser, locator, planner and splicer, with no I/O |
+| Tests | Vitest, fast-check property tests, fake Confluence, frozen holdout benchmark |
 
-## Develop
+```text
+manifest.yml       Forge modules, scopes, SQL, Rovo agent, MCP tools
+src/engine/        pure TypeScript: tokenize, flatten, normalize, locate, plan, splice, invariant I-1
+src/service/       create, queue, preview/accept/reconcile, reject/withdraw, guide, live check, demo
+src/confluence/    REST v2 adapters; write.ts is the only page writer
+src/store/         Store interface: Forge SQL and in-memory implementations, migrations
+src/agent/         Rovo action / MCP handlers (propose only)
+src/frontend/      UI Kit: composer, review queue, settings
+test/              engine, property, service (fake Confluence), boundary, manifest
+bench/             offline engine benchmark with a frozen holdout
+```
+
+### Security and privacy
+
+- Identity and page come from the Forge resolver context, never from the request payload.
+- Apply needs Confluence's own "can update this page" check (or page ownership, if the admin chose that policy), and the write runs **as the reviewer**, so Confluence checks again.
+- Only `review.accept` can mint the write capability that `src/confluence/write.ts` requires. Agent code can't import either (`test/boundary/imports.test.ts`).
+- No `permissions.external`, no `llm` module: nothing leaves Atlassian, and no model touches the write path. Evidence links are shown, never fetched.
+- Stored: quotes, short context, replacements, reasons, evidence URLs, versions, hashes and audit rows; never whole page bodies. Decided suggestion text is cleared after 180 days, audit rows after 365. See [docs/PRIVACY.md](docs/PRIVACY.md) and [docs/THREAT-MODEL.md](docs/THREAT-MODEL.md).
+
+## Results
+
+| Evidence | Result | Source |
+|---|---|---|
+| Frozen holdout, 100 synthetic pages | 45/45 correct applies (byte-identical), **0 incorrect edits**, 0/55 missed refusals | [BENCHMARK.md](docs/BENCHMARK.md) |
+| Live: propose → preview → apply on Confluence | PASS, new version authored by the reviewer, highlight resolved | [V-009](docs/VERIFY-LOG.md) |
+| Live: edit between preview and apply | "The page changed since your preview", no write; then Conflict | [V-031](docs/VERIFY-LOG.md) |
+| Live: double click on Apply | exactly one new version | [V-014](docs/VERIFY-LOG.md) |
+| Live: view-only user | can suggest, cannot apply | [V-015](docs/VERIFY-LOG.md) |
+| Live: Rovo agent and Claude Code over MCP | suggestions created with evidence; no write path | [V-019–V-022](docs/VERIFY-LOG.md) |
+
+The benchmark's pages and expectations are self-authored and synthetic; read the caveats in BENCHMARK.md. Every live claim has a dated row in [VERIFY-LOG.md](docs/VERIFY-LOG.md).
+
+## Tests
 
 ```bash
 npm ci
-npm run typecheck && npm test && npm run lint
-npm run bench            # offline engine benchmark, dev split
-npm run bench:holdout    # frozen holdout gate
+npm run typecheck && npm run lint && npm test   # 235 tests
+npm run bench                                   # offline engine benchmark, dev split
+npm run bench:holdout                           # frozen holdout gate (CI)
 ```
 
-Deploying needs a registered Forge app (`forge register`), then `npm run deploy:dev` and `forge install --site <site>.atlassian.net --product confluence -e development`. See `docs/JUDGES.md` to try it and `docs/HUMAN-TODO.md` for the steps that need a person.
+CI runs all of these on every push ([.github/workflows/ci.yml](.github/workflows/ci.yml)).
+
+## Run it yourself
+
+Needs Node.js 22.12 or later and the [Forge CLI](https://developer.atlassian.com/platform/forge/getting-started/) logged in with `forge login`.
+
+```bash
+forge register                      # once, creates your own app id
+npm run deploy:dev
+forge install --site <site>.atlassian.net --product confluence -e development
+```
+
+## Known limitations
+
+- Emend guards edits made **through Emend**. People, other apps and Rovo can still edit pages directly.
+- Whether Confluence rejects a write based on a stale page version has not been tested live (spike S2). Emend re-reads before writing and checks the written version afterwards, so it **detects** a concurrent edit; it does not claim to prevent one.
+- Edits stay inside one paragraph, list item, heading or table cell. Structural edits, macros, code blocks, mentions and text across a link edge are refused.
+- The inline highlight can fail near links and macros; the suggestion is kept and marked "Not highlighted".
+- No one-click undo: *Suggest a revert* proposes the reverse change for review. Blog posts and live docs aren't supported.
+- Agent names are self-declared ("declared by agent"); the person who invoked the agent is verified.
 
 ## Docs
 
-`docs/DECISIONS.md` · `docs/VERIFY-LOG.md` · `docs/MANUAL-TESTS.md` · `docs/BENCHMARK.md` · `docs/JUDGES.md` · `docs/PRIVACY.md` · `docs/HUMAN-TODO.md` · `docs/VIDEO-SCRIPT.md` · `skills/redline/SKILL.md`
+[ARCHITECTURE](docs/ARCHITECTURE.md) · [THREAT-MODEL](docs/THREAT-MODEL.md) · [JUDGES](docs/JUDGES.md) · [VERIFY-LOG](docs/VERIFY-LOG.md) · [BENCHMARK](docs/BENCHMARK.md) · [DECISIONS](docs/DECISIONS.md) · [MANUAL-TESTS](docs/MANUAL-TESTS.md) · [PRIVACY](docs/PRIVACY.md) · [VIDEOS](docs/submission/VIDEOS.md)
 
-## License
+## What's next
 
-MIT (if published; see `docs/HUMAN-TODO.md`).
+1. Prove or rule out stale-write prevention live (S2) with a second user.
+2. Blog posts (needs new scopes) and edits that span two paragraphs.
+3. Marketplace listing.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

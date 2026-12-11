@@ -1,5 +1,5 @@
 // Data retention (NFR-06, PRIVACY.md): clear decided suggestion text after 180 days,
-// delete audit rows after 365 days, drop expired preview tokens. Runs from a daily scheduled trigger.
+// delete audit rows after 365 days, drop expired preview tokens. Runs after maintenance in the hourly scheduled trigger.
 import type { Deps } from './deps';
 import { repairPage } from './review';
 
