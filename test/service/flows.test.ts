@@ -5,7 +5,7 @@ import { composerInit, createSuggestion } from '../../src/service/create';
 import { listQueue, bylineTitle } from '../../src/service/queue';
 import { accept, preview } from '../../src/service/review';
 import { reject, withdraw } from '../../src/service/decide';
-import { seedDemo, removeDemo, DEMO_TITLE } from '../../src/service/demo';
+import { seedDemo, removeDemo, DEMO_SEEDS, DEMO_TITLE } from '../../src/service/demo';
 
 const BODY =
   '<h2>Refunds</h2><p>Returns: the refund window is 14 days for stores.</p>' +
@@ -61,7 +61,7 @@ describe('J-1 propose → preview → accept', () => {
     const withMarker = w.confluence.current(pageId).body;
     expect(visible(withMarker)).toBe(BODY);
     expect(w.confluence.current(pageId).number).toBe(1);
-    expect(await bylineTitle(w.deps('author'), pageId, 'Redline')).toBe('Redline · 1');
+    expect(await bylineTitle(w.deps('author'), pageId, 'Emend')).toBe('Emend · 1');
 
     const q = await listQueue(w.deps('reviewer'), REVIEWER, pageId);
     expect(q.ok && q.canReview).toBe(true);
@@ -80,7 +80,7 @@ describe('J-1 propose → preview → accept', () => {
     const after = (await w.store.getSuggestion(id))!;
     expect(after).toMatchObject({ state: 'APPLIED', appliedVersion: 2, decidedBy: 'reviewer', commentResolveState: 'DONE' });
     expect(w.confluence.comments.get(after.anchor.commentId!)!.resolved).toBe(true);
-    expect(await bylineTitle(w.deps('author'), pageId, 'Redline')).toBe('Redline');
+    expect(await bylineTitle(w.deps('author'), pageId, 'Emend')).toBe('Emend');
     const types = (await w.store.listAudit({ suggestionId: id })).map((e) => e.type);
     expect(types).toEqual(['CREATE', 'ANCHOR', 'ACCEPT', 'APPLY_OK', 'COMMENT_REPLY', 'COMMENT_RESOLVE']);
     expect((await w.store.listAudit({ pageId })).some((e) => e.type === 'PREVIEW')).toBe(true);
@@ -424,13 +424,13 @@ describe('demo data (REQ-019)', () => {
   it('seeds a demo page with suggestions and removes only what it created', async () => {
     const admin = caller('reviewer');
     const r = await seedDemo(w.deps('reviewer'), admin, '42');
-    expect(r).toMatchObject({ ok: true, created: true, suggestions: 4 });
+    expect(r).toMatchObject({ ok: true, created: true, suggestions: DEMO_SEEDS.length });
     const demoId = r.ok ? (r as { pageId: string }).pageId : '';
     expect(w.confluence.pages.get(demoId)!.title).toBe(DEMO_TITLE);
     expect(await seedDemo(w.deps('reviewer'), admin, '42')).toMatchObject({ ok: true, created: false });
     await propose(); // a real suggestion on another page must survive removal
     const removed = await removeDemo(w.deps('reviewer'), admin);
-    expect(removed).toMatchObject({ ok: true, removedPages: 1, removedSuggestions: 4 });
+    expect(removed).toMatchObject({ ok: true, removedPages: 1, removedSuggestions: DEMO_SEEDS.length });
     expect(w.confluence.pages.get(demoId)!.trashed).toBe(true);
     expect(w.confluence.pages.get(pageId)!.trashed).toBeUndefined();
     expect(await w.store.countByPage(pageId, 'PENDING')).toBe(1);

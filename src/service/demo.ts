@@ -8,6 +8,7 @@ import { listSpaces, type SpaceSummary } from '../confluence/read';
 import { APP_NAME } from '../shared/brand';
 import { audit, fail, nowIso, type Deps, type Fail } from './deps';
 import { createSuggestion } from './create';
+import { getGuide, type GuideView } from './guide';
 
 export const DEMO_TITLE = `${APP_NAME} demo – Refund policy`;
 
@@ -23,17 +24,47 @@ export const DEMO_BODY = [
   '<ac:structured-macro ac:name="code"><ac:parameter ac:name="language">ini</ac:parameter><ac:plain-text-body><![CDATA[gateway.timeout=30s\ngateway.retries=3]]></ac:plain-text-body></ac:structured-macro>',
 ].join('');
 
+export interface DemoSeed {
+  quote: string;
+  /** 0-based copy of the quote, for text that appears more than once. */
+  occurrence?: number;
+  replacement: string;
+  reason: string;
+  evidenceUrl?: string;
+  /** Set for suggestions that arrive through the agent channel. */
+  agent?: string;
+}
+
+/**
+ * The seeded suggestions, chosen so one demo page shows every review outcome on its own:
+ * - a human suggestion on the 2nd of 3 identical phrases (the place picker);
+ * - an agent suggestion with a pull-request link;
+ * - a second person proposing a different value for the same sentence, so accepting either one turns the other into a
+ *   Conflict (Emend refuses instead of overwriting) without needing a second user or an outside edit;
+ * - a change inside an info panel, and a change next to bold text (formatting kept).
+ */
+export const DEMO_SEEDS: readonly DemoSeed[] = [
+  { quote: 'refund window is 14 days', occurrence: 1, replacement: 'refund window is 30 days', reason: 'Online refund window extended on 1 Dec (Legal approval).', evidenceUrl: 'https://example.com/browse/LEGAL-42' },
+  { quote: 'timeout is 30 seconds', replacement: 'timeout is 45 seconds', reason: 'The gateway timeout was raised in the payments release.', evidenceUrl: 'https://example.com/payments/pull/482', agent: 'Demo agent (seeded example)' },
+  { quote: 'timeout is 30 seconds', replacement: 'timeout is 60 seconds', reason: 'Load tests at peak still time out at 45 seconds.' },
+  { quote: 'within one business day', replacement: 'within four business hours', reason: 'New finance on-call SLA.' },
+  { quote: 'three times', replacement: 'five times', reason: 'Retry count changed with the timeout.' },
+];
+
 export interface SettingsView {
   ok: true;
   policy: ReviewerPolicy;
   demoPageIds: string[];
   spaces: SpaceSummary[];
+  /** "Try Emend in 3 minutes" steps, ticked from the demo page's suggestions. */
+  guide: GuideView;
 }
 
 export async function getSettingsView(d: Deps): Promise<SettingsView> {
   const s = await d.store.getSettings();
   const spaces = await listSpaces(d.platform.asUser).catch(() => []);
-  return { ok: true, policy: s.policy, demoPageIds: s.demoPageIds, spaces };
+  const guide = await getGuide(d);
+  return { ok: true, policy: s.policy, demoPageIds: s.demoPageIds, spaces, guide };
 }
 
 export async function setPolicy(d: Deps, caller: TrustedCaller, policy: unknown): Promise<{ ok: true; policy: ReviewerPolicy } | Fail> {
@@ -62,14 +93,8 @@ export async function seedDemo(d: Deps, caller: TrustedCaller, spaceId: unknown)
   await d.store.setDemoPageIds([page.id], nowIso(d));
   await audit(d, caller, 'DEMO', { pageId: page.id, detail: { action: 'seed' } });
 
-  const seeds: { quote: string; occurrence?: number; replacement: string; reason: string; evidenceUrl?: string; agent?: string }[] = [
-    { quote: 'refund window is 14 days', occurrence: 1, replacement: 'refund window is 30 days', reason: 'Online refund window extended on 1 Dec (Legal approval).', evidenceUrl: 'https://example.com/browse/LEGAL-42' },
-    { quote: 'timeout is 30 seconds', replacement: 'timeout is 45 seconds', reason: 'The gateway timeout was raised in the payments release.', evidenceUrl: 'https://example.com/payments/pull/482', agent: 'Demo agent (seeded example)' },
-    { quote: 'within one business day', replacement: 'within four business hours', reason: 'New finance on-call SLA.' },
-    { quote: 'three times', replacement: 'five times', reason: 'Retry count changed with the timeout.' },
-  ];
   let n = 0;
-  for (const s of seeds) {
+  for (const s of DEMO_SEEDS) {
     const who: TrustedCaller = s.agent ? { ...caller, channel: 'agent-action' } : caller;
     const r = await createSuggestion(d, who, {
       pageId: page.id,

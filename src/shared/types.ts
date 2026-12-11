@@ -133,6 +133,7 @@ export type AuditType =
   | 'COMMENT_RESOLVE'
   | 'COMMENT_REPLY'
   | 'COMMENT_REOPEN'
+  | 'LIVE_CHECK'
   | 'REANCHOR'
   | 'REVERT_PROPOSED'
   | 'SETTINGS'

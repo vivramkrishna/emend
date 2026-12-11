@@ -9,6 +9,7 @@ import { reject, rejectMany, withdraw } from '../service/decide';
 import { proposeRevert, reanchor, showHighlight } from '../service/anchor-tools';
 import { getOverview } from '../service/overview';
 import { getSettingsView, removeDemo, seedDemo, setPolicy } from '../service/demo';
+import { liveCheckFinish, liveCheckStart } from '../service/livecheck';
 import { ERROR_COPY } from '../shared/copy';
 import { contentType, flagSuspicious, newCid, trustedCaller, trustedPageId, type ResolverContext } from './context';
 
@@ -92,6 +93,8 @@ export const SETTINGS_HANDLERS: Record<string, Handler> = {
   'settings.setPolicy': async (d, ctx, p) => setPolicy(d, trustedCaller(ctx), p.policy),
   'demo.seed': async (d, ctx, p) => seedDemo(d, trustedCaller(ctx), p.spaceId),
   'demo.remove': async (d, ctx) => removeDemo(d, trustedCaller(ctx)),
+  'livecheck.start': async (d, ctx, p) => liveCheckStart(d, trustedCaller(ctx), p.spaceId),
+  'livecheck.finish': async (d, ctx, p) => liveCheckFinish(d, trustedCaller(ctx), p.state),
 };
 
 /** Forge's asUser consent error (`NEEDS_AUTHENTICATION_ERR`), however the SDK version shapes it. */

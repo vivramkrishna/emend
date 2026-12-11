@@ -1,3 +1,5 @@
+// Typed bridge to the resolvers. `Operations` lists every UI operation with its payload and success shape, so a
+// renamed handler or changed result breaks the type check instead of failing at runtime. Errors come back as `Failure`.
 import { invoke } from '@forge/bridge';
 import type { ComposerView, CreateResult } from '../service/create';
 import type { QueueOk } from '../service/queue';
@@ -6,6 +8,7 @@ import type { DecideOk, RejectManyOk } from '../service/decide';
 import type { PlacesOk, ReanchorOk } from '../service/anchor-tools';
 import type { OverviewOk } from '../service/overview';
 import type { SettingsView, SeedOk } from '../service/demo';
+import type { LiveCheckFinishOk, LiveCheckStartOk, LiveCheckState } from '../service/livecheck';
 import type { ReviewerPolicy } from '../shared/types';
 import { ERROR_COPY } from '../shared/copy';
 
@@ -34,6 +37,8 @@ type Operations = {
   'settings.setPolicy': [{ policy: ReviewerPolicy }, { ok: true; policy: ReviewerPolicy }];
   'demo.seed': [{ spaceId: string }, SeedOk];
   'demo.remove': [Record<string, never>, { ok: true; removedPages: number; removedSuggestions: number }];
+  'livecheck.start': [{ spaceId: string }, LiveCheckStartOk];
+  'livecheck.finish': [{ state: LiveCheckState }, LiveCheckFinishOk];
 };
 export async function call<N extends keyof Operations>(name: N, payload: Operations[N][0]): Promise<Operations[N][1] | Failure> {
   try {
