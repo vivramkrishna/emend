@@ -1,4 +1,29 @@
-# PROJECT_STATUS — Redline
+# PROJECT_STATUS — Emend (working name was Redline)
+
+## Update — Fri 11 Dec 2026: renamed to Emend, judge path, docs, diagram, architecture video
+
+**State:** Code and docs are submission-shaped; **nothing is installed anywhere** (still true since 8 Dec). Development 2.14.0 is deployed but not installed. 235 tests, typecheck, lint, `forge lint` and the holdout gate pass. Local commits only (no remote): `123a274` rename, `9bbf346` judge path, `c0fc906` comments/tests/CI, `8ce4ef5` docs, plus the video commit after it.
+
+**Done this session (forked side chat of `local_b8a06f2b…`):**
+- **Name: Emend** (D-41), picked by Claude because the human said not to ask; reversible via `src/shared/brand.ts` + manifest titles/keys. Module keys are `emend-*`; MCP server name `emend`; Rovo agent "Emend Copy Editor"; skill moved to `skills/emend/`. The developer-console app name is still "redline" (human renames it there; it shows on the consent screen).
+- **Judge path:** demo seed now has 5 suggestions incl. two rival edits of the same sentence (30→45 by the seeded agent, 30→60 by a person), so accepting one shows a real Conflict without a second user (D-42). "Try Emend in 3 minutes" guide at the top of settings (D-43, `src/service/guide.ts`, `GuideCard.tsx`). "Run live check" on settings (D-44, `src/service/livecheck.ts`): scratch page → suggestions → Ambiguous and code-block refusals → preview/apply through `accept()` → surroundings unchanged → rival is CONFLICT → page trashed. Finish now refuses any page without the live-check title (found while writing the threat model; test added).
+- **Docs:** README rewritten in the Plainsight/72hours shape; new `docs/ARCHITECTURE.md`, `docs/THREAT-MODEL.md` (T1–T15), JUDGES rewritten around the guide and live check, PRIVACY fixed (retention runs in the **hourly** trigger, not a daily one; uninstall wording no longer promises deletion), `docs/submission/{DEVPOST,MARKETPLACE,VIDEOS}.md` drafts, MIT `LICENSE`, CI workflow.
+- **Architecture diagram:** designed with the draw.io MCP only → `docs/architecture.drawio` (source) and `docs/architecture.drawio.svg` (export with embedded diagram; `drawio -x -f svg --embed-diagram … --no-sandbox`).
+- **Videos:** Plainsight's pipeline copied (not moved) into `video/` (Remotion, Kokoro, build script; Plainsight theme/palette). Emend mark and typographic thumbnail. **V4 "How it's built" rendered** (`video/out/v4.mp4`, 3:16, git-ignored). Scripts for V1 submission, V2 judge walkthrough, V3 every feature, V5 without Emend are written; they need screen recordings (`rec:` rows) on an installed site.
+
+**Blocked / needs the human:**
+- `forge deploy -e production` and `forge install … one-atlas-xqoh` were **denied by the auto-mode permission classifier** on 11 Dec; not retried. Plainsight's status also says not to reinstall Redline/Emend on one-atlas-xqoh until Plainsight is submitted. So: no live check of the guide/live check, no screenshots, no app recordings yet.
+- Not verified live: D-42/D-43/D-44 (guide, rival seeds, live check).
+- Positioning: Atlassian began rolling out suggested-edit tools for agents on the Atlassian MCP server (changelog, Oct 2026). Docs say "the need is real; Emend's edge is one reviewed queue for people and any agent, exact preview, refusal instead of guessing". Never claim Confluence has nothing.
+
+**Next action:** once Plainsight is submitted and the human approves, `forge install --site one-atlas-xqoh.atlassian.net --product confluence -e development --confirm-scopes`, open settings → follow the guide → Run live check → record VERIFY-LOG rows; then record the `rec:` scenes (list at the end of each `video/scripts/v*.md`, recorder kit in `video/record/`, Chrome profile `~/.emend-video/profile`), write `video/edit/shots/v1.json` etc., and render V1, V2, V3, V5 one at a time; capture README screenshots into `docs/images/`. Production deploy, install link, public repo, Devpost and Marketplace remain human approvals (Marketplace last).
+
+
+## Update — Tue 8 Dec 2026: uninstalled from one-atlas-xqoh (paused)
+
+**State:** Redline is **not installed anywhere**. On 8 Dec the human asked to remove it from one-atlas-xqoh so its byline does not clutter the Plainsight videos ("forget about redline … will take it later once plainsight is completed"). Both installs were removed with `forge uninstall -i <id> --non-interactive`: production `75109e65-f3a2-4a6e-b456-5b2c24f3c05b` (empty database) and development `e77da34d-f834-4eea-a47a-d020f61f49d9` (held the demo suggestions). Expect the app data to be gone: the demo page's 3 pending suggestions and the reopened highlights must be seeded again before the Redline video. Page content and Confluence comments themselves stay.
+
+**To resume:** `forge install --site one-atlas-xqoh.atlassian.net --product confluence -e development` (and `-e production` if wanted; confirm scopes), open the queue once to create the schema, re-seed from the settings page, re-enable Tools in admin if external MCP is needed (see LT-21 notes below), then continue the pending list below.
 
 ## Update — Sat 5 Dec 2026 (night): deployed to production
 
@@ -380,7 +405,7 @@ The current objective is to move from offline-complete to live-verified. That ne
   - Forge CLI 14.2 rejects `app.rovo`, so it is commented out; uncomment after upgrading to CLI 16.x (D-23). The all-zero app UUID is rejected, so a v4-format placeholder is used.
   - A 200 response to the PUT is a confirmed write. A version other than read + 1 is recorded as CONFLICT_AFTER_WRITE, not as "unknown" (D-21).
   - The highlight comment may wrap the wrong occurrence. Redline re-reads the page, checks the marker and unanchors if it is wrong (D-24).
-  - Retention was promised but nothing called it. A daily scheduled trigger now runs `Store.purge` (D-27).
+  - Retention was promised but nothing called it. `Store.purge` now runs after maintenance in the hourly scheduled trigger (D-27 originally said daily; the code and PRIVACY.md say hourly).
 - Benchmark (`docs/BENCHMARK.md`): a synthetic, deterministic corpus (seed in `bench/generate.ts`). The holdout is frozen by sha256 in `bench/corpus/holdout.sha256`. These are synthetic cases, not real customer pages.
 - Rejected approaches:
   - LLM on the write path.
@@ -414,9 +439,10 @@ The current objective is to move from offline-complete to live-verified. That ne
 - [x] Post-MVP features (D-35): re-anchor, revert, decision replies, bulk reject, admin overview, hourly maintenance, UI redesign. Deployed as 2.8.0; V-024…V-027 PASS live
 - [x] Re-anchor live (V-028)
 - [~] Hourly maintenance ran live with no work (V-029); bulk reject not run live
-- [ ] Pick a new name: human decision (D-18); change `src/shared/brand.ts` and the copy strings
+- [x] Name: Emend (11 Dec, D-41; picked on the human's "don't ask me" instruction, reversible)
 - [!] Upgrade Forge CLI to 16.x, uncomment `app.rovo`, re-lint (D-23): blocked, CLI 16 needs a fresh `forge login` by the human (D-37)
-- [ ] First git commit: the repo is initialized on `main` with no commits; commit only when the user asks
+- [x] Local git history on `main` (no remote)
+- [x] Judge path (guide, rival seeds, live check), docs, draw.io diagram, V4 video (11 Dec); [ ] live verification of them, [ ] V1–V3/V5 recordings, [ ] screenshots
 - [ ] Video, public repo, Devpost submission: human approval required
 
 ## 4. Implementation Details
@@ -442,7 +468,7 @@ All paths are under `/home/vivek/Work/code/redline`.
 - `manifest.yml`:
   - UI modules: contextMenu, contentBylineItem (dynamic title), globalSettings (own resolver).
   - Rovo: 4 `action`s, `rovo:agent`, `rovo:mcp`.
-  - Other: `scheduledTrigger` (daily retention), `sql`.
+  - Other: `scheduledTrigger` (hourly maintenance + retention), `sql`.
   - 7 scopes, no `external`, no `llm`, no webtrigger.
   - `app.id` is `ari:cloud:ecosystem::app/1f3d684d-4616-4adb-a9f4-2ef170ae1c52` (registered 4 Dec).
 - `test/`:

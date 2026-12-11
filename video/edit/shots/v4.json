@@ -1,0 +1,120 @@
+{
+ "v4-01": {
+  "card": {
+   "kind": "title",
+   "kicker": "Emend · Codegeist 2026",
+   "title": "How it's built",
+   "subtitle": "Suggested edits for Confluence, applied exactly or refused."
+  }
+ },
+ "v4-02": {
+  "diagram": "frame"
+ },
+ "v4-03": {
+  "diagram": "people"
+ },
+ "v4-04": {
+  "diagram": "create"
+ },
+ "v4-05": {
+  "diagram": "highlight"
+ },
+ "v4-06": {
+  "diagram": "store"
+ },
+ "v4-07": {
+  "diagram": "queue"
+ },
+ "v4-08": {
+  "diagram": "engine"
+ },
+ "v4-09": {
+  "code": {
+   "file": "src/engine/invariants.ts",
+   "from": 26,
+   "to": 46,
+   "title": "src/engine/invariants.ts · invariant I-1"
+  }
+ },
+ "v4-10": {
+  "diagram": "preview"
+ },
+ "v4-11": {
+  "diagram": "apply"
+ },
+ "v4-12": {
+  "diagram": "writer"
+ },
+ "v4-13": {
+  "diagram": "agents"
+ },
+ "v4-14": {
+  "code": {
+   "file": "test/boundary/imports.test.ts",
+   "from": 47,
+   "to": 60,
+   "title": "test/boundary/imports.test.ts"
+  }
+ },
+ "v4-15": {
+  "diagram": "boundary"
+ },
+ "v4-16": {
+  "diagram": "maintenance"
+ },
+ "v4-17": {
+  "card": {
+   "kind": "scoreboard",
+   "title": "Frozen holdout · 100 synthetic pages",
+   "rows": [
+    {
+     "label": "Correct applies, byte-identical",
+     "value": "45/45",
+     "tone": "good"
+    },
+    {
+     "label": "Incorrect edits",
+     "value": "0",
+     "tone": "good"
+    },
+    {
+     "label": "Missed refusals",
+     "value": "0/55",
+     "tone": "good"
+    },
+    {
+     "label": "Right verdict and reason",
+     "value": "100/100",
+     "tone": "good"
+    }
+   ]
+  }
+ },
+ "v4-18": {
+  "term": {
+   "title": "~/emend $ npm test",
+   "lines": [
+    " Test Files  17 passed (17)",
+    "      Tests  235 passed (235)",
+    "   Duration  3.55s",
+    "",
+    "$ npm run bench:holdout",
+    "Holdout gate: PASS"
+   ]
+  }
+ },
+ "v4-19": {
+  "diagram": "full"
+ },
+ "v4-20": {
+  "card": {
+   "kind": "end",
+   "title": "Emend",
+   "lines": [
+    "Suggested edits for Confluence, from people and AI agents.",
+    "Try it in 3 minutes: docs/JUDGES.md",
+    "Architecture: docs/ARCHITECTURE.md"
+   ]
+  }
+ }
+}

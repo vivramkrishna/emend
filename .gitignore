@@ -6,3 +6,9 @@ coverage/
 *.log
 bench/results/
 .DS_Store
+
+# Video pipeline outputs (raw captures, audio, renders)
+video/node_modules/
+video/raw/
+video/out/
+video/public/
