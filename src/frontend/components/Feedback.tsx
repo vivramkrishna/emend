@@ -1,3 +1,4 @@
+// Shared error box (with the correlation id for support) and loading spinner.
 import React from 'react';
 import { SectionMessage, Spinner, Stack, Text } from '@forge/react';
 import type { Failure } from '../api';

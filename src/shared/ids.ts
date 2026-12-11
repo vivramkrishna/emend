@@ -1,3 +1,4 @@
+// Time-ordered ULID-style ids (Crockford base32) for suggestions, attempts and audit rows; sortable by creation time.
 import { randomBytes } from 'node:crypto';
 
 const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';

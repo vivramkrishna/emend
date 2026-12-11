@@ -1,3 +1,4 @@
+// "Suggested by <person>" or "via <agent> (declared by agent) for <person>", with the time since it was proposed.
 import React from 'react';
 import { Inline, Lozenge, Text, User } from '@forge/react';
 import type { SuggestionView } from '../../service/view';

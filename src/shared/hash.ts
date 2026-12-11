@@ -1,3 +1,4 @@
+// Hashing and byte helpers: SHA-256 (quote and planned-body hashes), random preview tokens, UTF-8 length.
 import { createHash, randomBytes } from 'node:crypto';
 
 export function sha256Hex(text: string): string {

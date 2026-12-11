@@ -1,3 +1,4 @@
+// The live verdict badge on a card: Ready, Conflict, Ambiguous, Not supported, and so on (labels from shared/copy.ts).
 import React from 'react';
 import { Lozenge } from '@forge/react';
 import type { SuggestionView } from '../../service/view';

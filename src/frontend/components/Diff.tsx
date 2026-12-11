@@ -1,3 +1,4 @@
+// Old → new rendering: a one-line word diff for cards and the before/after paragraph shown in Preview.
 import React from 'react';
 import { Box, Heading, SectionMessage, Stack, Strike, Strong, Text, xcss } from '@forge/react';
 import type { SuggestionView } from '../../service/view';

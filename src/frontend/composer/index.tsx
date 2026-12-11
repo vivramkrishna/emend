@@ -1,3 +1,5 @@
+// Composer (confluence:contextMenu "Suggest edit"): finds the selected text on the published page, asks which copy when
+// it appears more than once, and saves a suggestion with a reason and optional evidence link. It never edits the page.
 import React, { useEffect, useRef, useState } from 'react';
 import ForgeReconciler, { Box, Button, ButtonGroup, Heading, Label, Modal, ModalBody, ModalHeader, ModalTitle, ModalTransition, RadioGroup, SectionMessage, Stack, Text, TextArea, Textfield, useProductContext, xcss } from '@forge/react';
 import { router, view as bridgeView } from '@forge/bridge';
