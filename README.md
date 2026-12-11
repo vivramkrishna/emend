@@ -14,7 +14,8 @@
 
 Codegeist 2026 entry · bonus prize: MCP · Devpost: _coming soon_ <!-- TODO -->
 
-<!-- TODO: hero image / video thumbnail (docs/images/video-thumbnail.jpg) linking to the YouTube video after upload -->
+![Emend: suggest it, preview it, apply exactly](docs/images/video-thumbnail.png)
+<!-- TODO: link this image to the YouTube video after upload -->
 
 **Watch the demo** (YouTube link coming soon). More videos are listed in [docs/submission/VIDEOS.md](docs/submission/VIDEOS.md).
 

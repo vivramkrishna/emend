@@ -12,7 +12,7 @@ screens with a headline above, burned-in captions, Remotion graphics, synthetic 
 | **V4 · How it's built** | **rendered** (`video/out/v4.mp4`) | 3:16 | [v4-architecture.md](../../video/scripts/v4-architecture.md) |
 | **V5 · Without Emend**: today's Confluence, no app | needs recordings | ~2:30 | [v5-without-emend.md](../../video/scripts/v5-without-emend.md) |
 
-YouTube links: _coming soon_ <!-- TODO after upload -->. Thumbnail: `video/remotion/Thumbnail.tsx` (typographic, no generated image).
+YouTube links: _coming soon_ <!-- TODO after upload -->. Thumbnail: [`docs/images/video-thumbnail.png`](../images/video-thumbnail.png), made by `video/remotion/Thumbnail.tsx` (typographic, no generated image).
 
 ## Why V1–V3 and V5 aren't rendered yet
 
