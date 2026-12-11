@@ -105,7 +105,7 @@ export class FakeConfluence {
     return p.versions[p.versions.length - 1]!;
   }
 
-  /** A direct edit by someone else (outside Redline). */
+  /** A direct edit by someone else (outside Emend). */
   edit(pageId: string, body: string, authorId = 'colleague') {
     const p = this.pages.get(pageId)!;
     p.versions.push({ number: this.current(pageId).number + 1, body, authorId });

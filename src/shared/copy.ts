@@ -1,5 +1,6 @@
 // Every user-facing verdict and error string (plan §B.2). One place, snapshot-tested.
 
+import { APP_NAME } from './brand';
 import type { ConflictReason, OpError, UnsupportedReason, Verdict } from './types';
 
 export const UNSUPPORTED_COPY: Record<UnsupportedReason, string> = {
@@ -44,7 +45,7 @@ export const VERDICT_COPY: Partial<Record<Verdict, string>> = {
 };
 
 export function ambiguousCopy(count: number | undefined): string {
-  return `This text now appears ${count ?? 'several'} times and Redline can’t tell which one was meant.`;
+  return `This text now appears ${count ?? 'several'} times and ${APP_NAME} can’t tell which one was meant.`;
 }
 
 export const ERROR_COPY: Record<OpError, string> = {
@@ -56,7 +57,7 @@ export const ERROR_COPY: Record<OpError, string> = {
   PREVIEW_STALE: 'The page changed since your preview. Preview again.',
   IN_PROGRESS: 'Someone is applying a suggestion on this page right now. Try again in a moment.',
   NOT_FOUND: 'Not found, or you no longer have access.',
-  NEEDS_CONSENT: 'Allow Redline to act as you on this page, then try again.',
+  NEEDS_CONSENT: `Allow ${APP_NAME} to act as you on this page, then try again.`,
 };
 
 export const NOT_IN_PAGE =
@@ -64,7 +65,7 @@ export const NOT_IN_PAGE =
 
 export const SAVED_ANCHORED = 'Suggestion saved. It’s highlighted on the page.';
 export const SAVED_UNANCHORED =
-  'Suggestion saved. Confluence couldn’t highlight this text (this happens near links and some macros). Reviewers will still see it in Redline.';
+  `Suggestion saved. Confluence couldn’t highlight this text (this happens near links and some macros). Reviewers will still see it in ${APP_NAME}.`;
 export const EMPTY_QUEUE = 'No pending suggestions on this page. Select text on the page and choose “Suggest edit” to propose a change.';
 export const NOT_REVIEWER = 'Only people who can edit this page can accept suggestions.';
 export const NOT_OWNER = 'Only the page owner can accept suggestions here (set by your Confluence admin).';

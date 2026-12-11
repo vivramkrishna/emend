@@ -20,7 +20,7 @@ for (const name of Object.keys(SETTINGS_HANDLERS)) {
 }
 export const settingsResolver = settings.getDefinitions();
 
-/** Byline dynamic properties: "Redline · 3" (REQ-006). */
+/** Byline dynamic properties: "Emend · 3" (REQ-006). */
 export const bylineDynamic = async (payload: unknown) => {
   const p = (payload ?? {}) as { extension?: { content?: { id?: string | number } } };
   const id = p.extension?.content?.id;

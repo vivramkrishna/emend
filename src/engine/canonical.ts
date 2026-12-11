@@ -1,6 +1,6 @@
 // Canonical form of a storage body for "is this the body we planned?" checks (S1, observed live 4 Dec 2026):
 // Confluence re-serializes macro start tags on save (attribute order changed), so the stored bytes
-// differ from the bytes Redline sent even when nothing else changed. The canonical form keeps every
+// differ from the bytes Emend sent even when nothing else changed. The canonical form keeps every
 // text, CDATA and comment byte, the element structure and every attribute name and value, and drops
 // only attribute order, attribute quoting and whitespace inside tags.
 import { sha256Hex } from '../shared/hash';

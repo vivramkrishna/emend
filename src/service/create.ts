@@ -14,7 +14,7 @@ import { audit, fail, nowIso, type Deps, type Fail } from './deps';
 
 export type PageError = 'NOT_FOUND' | 'FORBIDDEN' | 'UNSUPPORTED' | 'UPSTREAM_ERROR' | 'RATE_LIMITED';
 
-/** Read the published page as the caller and refuse what Redline can't edit. */
+/** Read the published page as the caller and refuse what Emend can't edit. */
 export async function loadEditablePage(d: Deps, pageId: string): Promise<{ ok: true; page: PageSnapshot } | (Fail<PageError> & { reason?: UnsupportedReason })> {
   const r = await readPage(d.platform.asUser, pageId);
   if (!r.ok) {

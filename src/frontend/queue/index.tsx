@@ -1,3 +1,6 @@
+// Review queue (confluence:contentBylineItem popup): pending suggestions with live verdicts, Preview → Apply, reject,
+// withdraw, bulk actions, re-anchor, revert and "show highlight again". Every decision runs on the server; this screen
+// only shows results and never decides what is safe.
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import ForgeReconciler, {
   Badge,
@@ -341,7 +344,7 @@ function App() {
     {notice ? <SectionMessage appearance="success"><Text>{notice}</Text></SectionMessage> : null}
     {error ? <ErrorBox error={error} /> : null}
     {busy ? <Loading label={busyLabel} /> : null}
-    <Tabs id="redline-queue">
+    <Tabs id="emend-queue">
       <TabList>
         <Tab>{`Pending (${pending.length}${queue.nextCursor ? '+' : ''})`}</Tab>
         <Tab>{`Recent decisions (${queue.recent.length})`}</Tab>

@@ -3,7 +3,7 @@
 
 import type { Requester } from '../platform/ports';
 import { escapeText } from '../engine/entities';
-import { COMMENT_HEADING } from '../shared/brand';
+import { APP_NAME, COMMENT_HEADING } from '../shared/brand';
 import { enc, errorText, getWithRetry, jsonInit, sleep } from './http';
 
 export interface CommentText {
@@ -24,7 +24,7 @@ export function commentBody(c: CommentText): string {
     `<p>Replace with: <code>${escapeText(replacement)}</code></p>` +
     `<p>Reason: ${escapeText(c.reason)}</p>` +
     `<p>${by}</p>` +
-    `<p>Review it from the Redline item at the top of this page.</p>`
+    `<p>Review it from the ${escapeText(APP_NAME)} item at the top of this page.</p>`
   );
 }
 
