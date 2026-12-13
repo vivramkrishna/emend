@@ -5,7 +5,9 @@
   "description": "Reviewed text edits for Confluence Cloud: people and AI agents propose, page editors decide.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.12" },
+  "engines": {
+    "node": ">=22.12"
+  },
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
@@ -35,5 +37,11 @@
     "typescript-eslint": "^8.73.0",
     "vitest": "^5.1.1",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "prosemirror-view": "^1.42.3",
+    "css-what": "^8.1.0",
+    "glob": "^14.0.6",
+    "domutils": "^4.1.2"
   }
 }
