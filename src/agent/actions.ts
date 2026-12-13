@@ -69,6 +69,8 @@ export async function suggestPageEdit(d: Deps, payload: ActionPayload, context: 
     pageId,
     quote: payload.exactQuote,
     occurrence,
+    // With the version the candidates were read at, a moved page gives CONFLICT and fresh candidates, never another copy.
+    pageVersion: Number.isInteger(Number(payload.pageVersion)) && payload.pageVersion !== '' && payload.pageVersion !== null ? Number(payload.pageVersion) : undefined,
     replacement: payload.replacement,
     reason: payload.reason,
     evidenceUrl: payload.evidenceUrl,
@@ -81,6 +83,7 @@ export async function suggestPageEdit(d: Deps, payload: ActionPayload, context: 
       ...(r.fields ? { fields: r.fields } : {}),
       ...(r.reason ? { reason: r.reason } : {}),
       ...(r.candidates ? { candidates: r.candidates } : {}),
+      ...(r.pageVersion !== undefined ? { pageVersion: r.pageVersion } : {}),
     });
   }
   return { suggestionId: r.suggestionId, status: 'PENDING', anchorState: r.anchorState, reviewHint: REVIEW_HINT, applied: false };

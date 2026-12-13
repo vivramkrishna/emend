@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { caller, uuid, world } from '../fakes/confluence';
 import { listQueue } from '../../src/service/queue';
 import { accept, preview } from '../../src/service/review';
-import { seedDemo, DEMO_SEEDS } from '../../src/service/demo';
+import { seedDemo, DEMO_SEEDS, getSettingsView } from '../../src/service/demo';
 
 let w: ReturnType<typeof world>;
 const ADMIN = caller('reviewer');
@@ -60,5 +60,17 @@ describe('demo seed', () => {
     expect(refused.ok && refused.token).toBeFalsy();
     expect(w.confluence.current(pageId).body).toContain(first.replacement);
     expect(w.confluence.current(pageId).body).not.toContain(second.replacement);
+  });
+
+  it('settings name the demo page by title, so "Remove demo data" says what it will trash', async () => {
+    const pageId = await seeded();
+    const v = await getSettingsView(w.deps('reviewer'));
+    expect(v.demoPages).toEqual([{ id: pageId, title: expect.stringContaining('demo – Refund policy') }]);
+  });
+
+  it('the queue header gets the real pending total, not just the first page of results', async () => {
+    const pageId = await seeded();
+    const q = await queue(pageId);
+    expect(q.pendingTotal).toBe(DEMO_SEEDS.length);
   });
 });

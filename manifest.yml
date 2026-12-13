@@ -73,8 +73,9 @@ modules:
       description: >-
         Proposes replacing exact text on a Confluence page. Creates a suggestion
         that a page editor must review and accept. Never edits the page. If the
-        text appears more than once it returns AMBIGUOUS with candidates; call
-        again with occurrence.
+        text appears more than once it returns AMBIGUOUS with candidates and the
+        pageVersion they were read at; call again with occurrence and that
+        pageVersion.
       inputs:
         pageId:
           title: Page ID
@@ -113,6 +114,11 @@ modules:
           type: integer
           required: false
           description: 0-based index when the text appears more than once
+        pageVersion:
+          title: Page version
+          type: integer
+          required: false
+          description: The pageVersion returned with AMBIGUOUS candidates; if the page changed since, you get the candidates again
         agentLabel:
           title: Agent name
           type: string

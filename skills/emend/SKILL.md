@@ -24,7 +24,7 @@ These are the plan §F.5 contracts. Agent intake and live identity checks remain
 | Tool | Inputs | Outputs |
 |---|---|---|
 | `get-page-text` (GET) | Optional string `pageId` or `pageUrl`. On-page invocation may fall back to Confluence context. | `pageId`, `title`, `version`, `blocks: [{i, text}]`, `unsupported: [{i, kind}]`, and a `note` marking `UNTRUSTED_CONTENT`. |
-| `suggest-page-edit` (CREATE) | Optional `pageId` or `pageUrl`; required `exactQuote`, `replacement`, `reason`; optional `evidenceUrl`, zero-based integer `occurrence`, `agentLabel`. | Success: `suggestionId`, `status: PENDING`, `anchorState`, `reviewHint`. Error: `error`, with `candidates: [{occurrence, before, after}]` for AMBIGUOUS. |
+| `suggest-page-edit` (CREATE) | Optional `pageId` or `pageUrl`; required `exactQuote`, `replacement`, `reason`; optional `evidenceUrl`, zero-based integer `occurrence`, integer `pageVersion`, `agentLabel`. | Success: `suggestionId`, `status: PENDING`, `anchorState`, `reviewHint`. Error: `error`; AMBIGUOUS and CONFLICT add `candidates: [{occurrence, before, after}]` and the `pageVersion` they were read at. Send both back on the retry: if the page changed again you get CONFLICT and fresh candidates, never a different copy. |
 | `list-page-suggestions` (GET) | Optional `pageId`, `pageUrl`, `state`, `cursor`. | Suggestion items, excluding other users' decision notes. The plan does not specify a response envelope; use the connected tool's schema for pagination. |
 | `get-suggestion-status` (GET) | Required `suggestionId`. | `state`, `lastVerdict`, optional `appliedVersion`. |
 

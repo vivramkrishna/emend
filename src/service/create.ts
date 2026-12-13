@@ -81,6 +81,8 @@ export type CreateResult =
       reason?: UnsupportedReason;
       count?: number;
       candidates?: Candidate[];
+      /** The page version `candidates` were read at; pass it back with the chosen occurrence. */
+      pageVersion?: number;
     });
 
 function candidatesOf(body: string, quote: string): Candidate[] {
@@ -126,11 +128,12 @@ export async function createSuggestion(d: Deps, caller: TrustedCaller, input: Cr
     if (anchored.error === 'UNSUPPORTED') return { ...fail('UNSUPPORTED', UNSUPPORTED_COPY[anchored.reason!]), reason: anchored.reason };
     if (anchored.error === 'NOT_FOUND') return fail('NOT_FOUND', NOT_IN_PAGE);
     const candidates = candidatesOf(page.body, quote);
-    if (pageMoved) return { ...fail('CONFLICT', 'The page changed while you were writing. Choose the occurrence again.'), count: anchored.count, candidates };
+    if (pageMoved) return { ...fail('CONFLICT', 'The page changed while you were writing. Choose the occurrence again.'), count: anchored.count, candidates, pageVersion: page.version };
     return {
       ...fail('AMBIGUOUS', `${ambiguousCopy(anchored.count)} Call again with occurrence = 0…${(anchored.count ?? 1) - 1}.`),
       count: anchored.count,
       candidates,
+      pageVersion: page.version,
     };
   }
 

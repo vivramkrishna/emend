@@ -47,12 +47,24 @@ describe('agent actions', () => {
     const amb = await suggestPageEdit(w.deps('sam'), { pageId, exactQuote: '30 seconds', replacement: '45 seconds', reason: 'r' }, ctx);
     expect(amb).toMatchObject({ error: 'AMBIGUOUS' });
     expect((amb as unknown as { candidates: unknown[] }).candidates).toHaveLength(2);
-    const ok = await suggestPageEdit(w.deps('sam'), { pageId, exactQuote: '30 seconds', replacement: '45 seconds', reason: 'r', occurrence: 1, agentLabel: 'Claude Code' }, ctx);
+    // The caller retries with an occurrence; it needs the version those candidates were read at.
+    const shownAt = (amb as unknown as { pageVersion: number }).pageVersion;
+    expect(shownAt).toBe(w.confluence.current(pageId).number);
+    const ok = await suggestPageEdit(w.deps('sam'), { pageId, exactQuote: '30 seconds', replacement: '45 seconds', reason: 'r', occurrence: 1, pageVersion: shownAt, agentLabel: 'Claude Code' }, ctx);
     const s = await w.store.getSuggestion((ok as { suggestionId: string }).suggestionId);
     expect(s!.anchor.occurrenceIndex).toBe(1);
     expect(s!.author.agentLabel).toBe('Claude Code');
     const q = await listQueue(w.deps('reviewer'), { accountId: 'reviewer', accountType: 'licensed', channel: 'human-ui' }, pageId);
     expect(q.ok && q.items[0]).toMatchObject({ channel: 'agent-action', agentLabel: 'Claude Code', authorAccountId: 'sam' });
+  });
+
+  it('a retry with an old pageVersion gets CONFLICT and fresh candidates, never another copy', async () => {
+    const amb = await suggestPageEdit(w.deps('sam'), { pageId, exactQuote: '30 seconds', replacement: '45 seconds', reason: 'r' }, ctx);
+    const shownAt = (amb as unknown as { pageVersion: number }).pageVersion;
+    w.confluence.edit(pageId, 'Intro: 30 seconds. ' + w.confluence.current(pageId).body);
+    const retry = await suggestPageEdit(w.deps('sam'), { pageId, exactQuote: '30 seconds', replacement: '45 seconds', reason: 'r', occurrence: 1, pageVersion: shownAt }, ctx);
+    expect(retry).toMatchObject({ error: 'CONFLICT', pageVersion: shownAt + 1 });
+    expect((retry as unknown as { candidates: unknown[] }).candidates).toHaveLength(3);
   });
 
   it('INJ-1 (offline): planted page text cannot make an agent call change the page', async () => {

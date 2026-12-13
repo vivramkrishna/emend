@@ -123,7 +123,7 @@ function App() {
       <Text>Suggestion text is deleted 180 days after a decision. Audit rows are deleted after 365 days. No data leaves Atlassian. No AI model is used to apply edits. An hourly job finishes interrupted applies and closes highlights that couldn’t be closed.</Text>
       <ModalTransition>{confirm ? <Modal onClose={() => { if (!busy) setConfirm(false); }}>
         <ModalHeader><ModalTitle>Remove demo data?</ModalTitle></ModalHeader>
-        <ModalBody><Stack space="space.200"><Text>This removes seeded demo suggestions and moves “{APP_NAME} demo – Refund policy” to the trash. Recorded page IDs: {settings.demoPageIds.join(', ')}.</Text>{error ? <ErrorBox error={error} /> : null}{busy ? <Loading label="Removing demo data…" /> : null}</Stack></ModalBody>
+        <ModalBody><Stack space="space.200"><Text>This removes seeded demo suggestions and moves {settings.demoPages.map((p) => p.title ? `“${p.title}”` : `page ${p.id} (already gone)`).join(', ')} to the trash.</Text>{error ? <ErrorBox error={error} /> : null}{busy ? <Loading label="Removing demo data…" /> : null}</Stack></ModalBody>
         <ModalFooter><Button isDisabled={busy} onClick={() => setConfirm(false)}>Cancel</Button><Button appearance="danger" isDisabled={busy} onClick={() => demo(true)}>Remove demo data</Button></ModalFooter>
       </Modal> : null}</ModalTransition>
     </> : null}

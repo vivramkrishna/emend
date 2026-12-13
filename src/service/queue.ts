@@ -18,6 +18,8 @@ export interface QueueOk {
   pageTitle: string;
   pageVersion: number;
   items: SuggestionView[];
+  /** Every pending suggestion on the page, including those past `nextCursor`. */
+  pendingTotal: number;
   recent: SuggestionView[];
   nextCursor?: string;
   canReview: boolean;
@@ -65,12 +67,17 @@ export async function listQueue(d: Deps, caller: TrustedCaller, pageId: string, 
   const review = await canReview(d, caller, page);
   const settings = await d.store.getSettings();
   const last = pageRows[pageRows.length - 1];
+  // Count only when there is a next page; otherwise the rows already are the total.
+  const pendingTotal = rows.length > PAGE_SIZE
+    ? (await d.store.countByPage(pageId, 'PENDING')) + (await d.store.countByPage(pageId, 'APPLYING'))
+    : pageRows.length;
   return {
     ok: true,
     pageId,
     pageTitle: page.title,
     pageVersion: page.version,
     items,
+    pendingTotal,
     recent,
     ...(rows.length > PAGE_SIZE && last ? { nextCursor: encodeCursor({ createdAt: last.createdAt, id: last.id }) } : {}),
     canReview: review.ok,

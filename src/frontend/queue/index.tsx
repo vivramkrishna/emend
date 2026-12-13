@@ -348,7 +348,7 @@ function App() {
     {busy ? <Loading label={busyLabel} /> : null}
     <Tabs id="emend-queue">
       <TabList>
-        <Tab>{`Pending (${pending.length}${queue.nextCursor ? '+' : ''})`}</Tab>
+        <Tab>{`Pending (${queue.pendingTotal})`}</Tab>
         <Tab>{`Recent decisions (${queue.recent.length})`}</Tab>
       </TabList>
       <TabPanel>

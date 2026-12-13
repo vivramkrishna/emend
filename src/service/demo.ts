@@ -4,7 +4,7 @@
 import { randomUUID } from 'node:crypto';
 import type { ReviewerPolicy, TrustedCaller } from '../shared/types';
 import { createPage, trashPage } from '../confluence/pages';
-import { listSpaces, type SpaceSummary } from '../confluence/read';
+import { listSpaces, readPage, type SpaceSummary } from '../confluence/read';
 import { APP_NAME } from '../shared/brand';
 import { audit, fail, nowIso, type Deps, type Fail } from './deps';
 import { createSuggestion } from './create';
@@ -55,6 +55,8 @@ export interface SettingsView {
   ok: true;
   policy: ReviewerPolicy;
   demoPageIds: string[];
+  /** The same pages with their current titles (title absent if the page is gone or unreadable). */
+  demoPages: { id: string; title?: string }[];
   spaces: SpaceSummary[];
   /** "Try Emend in 3 minutes" steps, ticked from the demo page's suggestions. */
   guide: GuideView;
@@ -64,7 +66,11 @@ export async function getSettingsView(d: Deps): Promise<SettingsView> {
   const s = await d.store.getSettings();
   const spaces = await listSpaces(d.platform.asUser).catch(() => []);
   const guide = await getGuide(d);
-  return { ok: true, policy: s.policy, demoPageIds: s.demoPageIds, spaces, guide };
+  const demoPages = await Promise.all(s.demoPageIds.map(async (id) => {
+    const r = await readPage(d.platform.asUser, id).catch(() => undefined);
+    return r?.ok ? { id, title: r.page.title } : { id };
+  }));
+  return { ok: true, policy: s.policy, demoPageIds: s.demoPageIds, demoPages, spaces, guide };
 }
 
 export async function setPolicy(d: Deps, caller: TrustedCaller, policy: unknown): Promise<{ ok: true; policy: ReviewerPolicy } | Fail> {
