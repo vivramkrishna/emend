@@ -1,0 +1,9 @@
+{
+ "v5-01": { "card": { "kind": "title", "kicker": "Emend · the problem", "title": "Without Emend", "subtitle": "Confluence Cloud, native features only" } },
+ "v5-02": { "clip": "native-comment", "from": "selection-0.5", "to": "end", "maxRate": 2 },
+ "v5-03": { "card": { "kind": "statement", "lines": ["The owner *retypes* the change.", "The phrase appears *three times*.", "Which one did the comment mean?"] } },
+ "v5-04": { "card": { "kind": "statement", "lines": ["A colleague already changed that sentence.", "The comment is now *out of date*.", "Nothing says so."] } },
+ "v5-05": { "card": { "kind": "list", "title": "Agents edit as you", "items": ["\"Update the runbook from this PR\"", "Written straight to the page", "No preview, no reviewer"] } },
+ "v5-06": { "card": { "kind": "statement", "lines": ["Page history shows it *afterwards*.", "It doesn't stop the wrong change."] } },
+ "v5-07": { "card": { "kind": "end", "title": "Emend", "lines": ["The suggestion knows which copy.", "The editor sees the exact change.", "Anything out of date is refused."] } }
+}

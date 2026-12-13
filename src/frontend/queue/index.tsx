@@ -245,7 +245,9 @@ function App() {
       <Text>{n === 0 ? 'The page changed under these suggestions. Go back to reject them or choose the place again.' : 'This is exactly what will be written. Nothing else on the page changes.'}</Text>
       {error ? <ErrorBox error={error} /> : null}
       {preview.items.map((item) => <Box key={item.id} xcss={card}><Stack space="space.150">
-        <Inline space="space.100" alignBlock="center">{outdated ? <Lozenge appearance="moved">Out of date</Lozenge> : <VerdictLozenge item={item} />}<AuthorLine item={item} now={now} /></Inline>
+        {/* Lozenge on its own row: beside a long agent author line it was squeezed to "Re…" (seen live 13 Dec). */}
+        <Inline space="space.100" alignBlock="center">{outdated ? <Lozenge appearance="moved">Out of date</Lozenge> : <VerdictLozenge item={item} />}</Inline>
+        <AuthorLine item={item} now={now} />
         {item.verdict === 'APPLY' && item.preview ? <Diff preview={item.preview} /> : <><ChangeLine change={changeOf(item)} /><Text>Will be skipped: {item.verdictMessage ?? item.verdictLabel}</Text></>}
       </Stack></Box>)}
       {busy ? <Loading label={busyLabel} /> : null}

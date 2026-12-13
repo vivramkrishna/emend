@@ -8,7 +8,7 @@ Audience: Codegeist judges. Job: the problem, how things break today, Emend, how
 |---|---|---|---|---|---|
 | v1-01 | This is the refund policy page. It says fourteen days. The real policy is thirty. | rec:demo-page (scroll to "refund window is 14 days") | — | phrase | 6 |
 | v1-02 | Someone notices. What can they do in Confluence today? | card:statement | — | — | 4 |
-| v1-03 | Leave a comment, and hope the owner retypes the change. Confluence Cloud has no suggesting mode. The request for one is still open. | rec:comment-today | CONFCLOUD-82676 · open | comment | 9 |
+| v1-03 | Leave a comment, and hope the owner retypes the change. Confluence Cloud has no suggesting mode. The request for one is still open. | rec:native-comment | CONFCLOUD-82676 · open | comment | 9 |
 | v1-04 | Or edit the page themselves, if they can. Then no one reviews it. | card:statement | — | — | 5 |
 | v1-05 | Now add AI agents. Rovo, Claude Code and others can change pages as the person who asked. "Update the runbook from this PR" either lands with no review, or stays a chat message nobody applies. | card:list | Agents edit as the user | — | 12 |
 | v1-06 | Atlassian is adding suggested-edit tools for agents too. The need is real. What's missing is one reviewed queue, for people and any agent, where you see exactly what will be written. | card:source | Atlassian MCP changelog, Oct 2026 | — | 11 |

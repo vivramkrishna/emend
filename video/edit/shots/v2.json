@@ -1,0 +1,14 @@
+{
+ "v2-01": { "card": { "kind": "title", "kicker": "Emend · judge walkthrough", "title": "Try Emend in five minutes", "subtitle": "Follow along with docs/JUDGES.md" } },
+ "v2-02": { "card": { "kind": "list", "title": "Step 1 · Install", "items": ["Open the install link from the Devpost page", "Pick your Confluence site and approve the access Emend asks for", "Every read and write then runs with your own Confluence permissions"] } },
+ "v2-03": { "clip": "settings-guide", "from": "guide-0.5", "to": "end", "maxRate": 2 },
+ "v2-04": { "clip": "seed", "from": "click#1-0.5", "to": "end", "maxRate": 2.5 },
+ "v2-05": { "clip": "demo-page", "from": "page-0.5", "to": "end", "maxRate": 2.5 },
+ "v2-06": { "clip": "preview", "from": "click#1-0.5", "to": "end", "maxRate": 2.5 },
+ "v2-07": { "clip": "apply-and-reload", "from": "click#3-0.8", "to": "end", "maxRate": 2.5 },
+ "v2-08": { "clip": "queue-conflict", "from": "conflict-0.5", "to": "end" },
+ "v2-09": { "clip": "composer-code-refusal", "from": "selection-0.5", "to": "end", "maxRate": 2.5 },
+ "v2-10": { "clip": "rovo", "from": "ask-1.5", "to": "end", "maxRate": 4 },
+ "v2-11": { "clip": "live-check", "from": "click#3-0.5", "to": "end", "maxRate": 3 },
+ "v2-12": { "clip": "guide-complete", "from": "guide-0.5", "to": "policy", "maxRate": 2 }
+}

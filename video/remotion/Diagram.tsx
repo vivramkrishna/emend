@@ -33,7 +33,7 @@ const idx = (s: string) => STEPS.indexOf(s as (typeof STEPS)[number]);
 
 /** Where an edge leaves `a` and enters `b`: facing sides of the two boxes. */
 function ends(a: N, b: N) {
-  const acx = a.x + a.w / 2, acy = a.y + a.h / 2, bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+  const acx = a.x + a.w / 2, acy = a.y + a.h / 2, bcx = b.x + b.w / 2;
   if (b.x >= a.x + a.w - 1) return { x1: a.x + a.w, y1: Math.min(acy, a.y + a.h - 20), x2: b.x, y2: Math.max(b.y + 20, Math.min(acy, b.y + b.h - 20)) };
   if (b.y + b.h <= a.y) return { x1: acx, y1: a.y, x2: acx, y2: b.y + b.h };
   return { x1: acx, y1: a.y + a.h, x2: bcx, y2: b.y };

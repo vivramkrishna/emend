@@ -28,17 +28,17 @@ For admins and judges who want the whole product. Chapters become YouTube chapte
 | id | narration | screen | caption | zoom | sec |
 |---|---|---|---|---|---|
 | v3-12 | Conflict: the text changed after it was suggested. You see the original and what's there now. | rec:queue-conflict | Conflict | card | 8 |
-| v3-13 | Ambiguous: the text now appears in more than one place. Choose the place again, and it's re-anchored. | rec:reanchor | Choose the place | radio | 8 |
+| v3-13 | Ambiguous: the text now appears in more than one place. Choose the place again, and it's re-anchored. | card:list (live: V-028) | Choose the place | — | 8 |
 | v3-14 | Not supported: macros, code blocks, mentions, and text across a link edge. | rec:composer-code-refusal | Not supported | message | 6 |
 | v3-15 | If the page changes between preview and apply, Emend asks you to preview again. Nothing is written. | rec:stale-preview | Preview again | banner | 8 |
-| v3-16 | Several that can't apply any more? Reject all, with one note. | rec:bulk-reject | Reject all | banner | 6 |
+| v3-16 | Several that can't apply any more? Reject all, with one note. | rec:queue-conflict | Reject all | banner | 6 |
 
 ## Chapter 4 · Fixing and undoing
 
 | id | narration | screen | caption | zoom | sec |
 |---|---|---|---|---|---|
 | v3-17 | There's no silent undo. Suggest a revert proposes the reverse change, for review like any other. | rec:revert | Suggest a revert | card | 8 |
-| v3-18 | If someone resolves a highlight by hand, the queue flags it. Show highlight again puts it back. | rec:show-highlight | Show highlight again | card | 8 |
+| v3-18 | If someone resolves a highlight by hand, the queue flags it. Show highlight again puts it back. | card:list (live: V-043) | Show highlight again | — | 8 |
 | v3-19 | Authors can withdraw their own suggestions. | rec:withdraw | Withdraw | card | 4 |
 
 ## Chapter 5 · Agents
@@ -46,7 +46,7 @@ For admins and judges who want the whole product. Chapters become YouTube chapte
 | id | narration | screen | caption | zoom | sec |
 |---|---|---|---|---|---|
 | v3-20 | In Rovo, Emend Copy Editor reads the page and proposes fixes, with reasons. | rec:rovo | Emend Copy Editor | chat | 7 |
-| v3-21 | Claude Code and other MCP clients get the same four tools, once an admin enables them. | rec:mcp | rovo:mcp | terminal | 7 |
+| v3-21 | Claude Code and other MCP clients get the same four tools, once an admin enables them. | term (command, not a recording) | rovo:mcp | — | 7 |
 | v3-22 | Agent suggestions land in the same queue, labelled with the agent and the person who asked. No agent can apply. | rec:queue-agent-card | via agent for person | card | 8 |
 
 ## Chapter 6 · Admin
@@ -54,6 +54,6 @@ For admins and judges who want the whole product. Chapters become YouTube chapte
 | id | narration | screen | caption | zoom | sec |
 |---|---|---|---|---|---|
 | v3-23 | Settings has the three-minute guide, and the live check. | rec:settings-guide | Settings → Emend | guide | 5 |
-| v3-24 | Choose who can apply: anyone who can edit the page, or only its owner. | rec:policy | Reviewer policy | select | 6 |
-| v3-25 | See which pages have suggestions waiting, and the totals across the site. | rec:overview | Across this site | table | 6 |
+| v3-24 | Choose who can apply: anyone who can edit the page, or only its owner. | rec:guide-complete | Reviewer policy | select | 6 |
+| v3-25 | See which pages have suggestions waiting, and the totals across the site. | rec:guide-complete | Across this site | table | 6 |
 | v3-26 | That's every feature. Suggest it, preview it, apply exactly. | card:end | — | — | 5 |

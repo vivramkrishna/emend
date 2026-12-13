@@ -10,7 +10,7 @@ You need a Confluence Cloud site where you can install apps, and a space where y
 
 ## 2. Open the settings page
 
-Confluence → **Settings** (gear) → **Emend** (under Integrations / apps). The page opens with **Try Emend in 3 minutes**, and each step ticks off as you do it.
+Confluence → **Settings** (gear, top right) → in the left menu under **Apps**, choose **Emend**. (Or type "Emend" in the settings search box.) The page opens with **Try Emend in 3 minutes**, and each step ticks off as you do it.
 
 ## 3. Create the demo page
 

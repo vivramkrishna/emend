@@ -24,7 +24,7 @@ const CURSOR_JS = `(() => {
     c.innerHTML = '<svg width="28" height="28" viewBox="0 0 28 28"><path d="M4 2 L4 22 L9.5 17 L13 25.5 L16.5 24 L13 15.8 L20.5 15.8 Z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>';
     document.body.appendChild(c);
     const st = document.createElement('style');
-    st.textContent = '@keyframes psr{from{transform:translate(-50%,-50%) scale(.3);opacity:.55}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}} .ps-ripple{position:fixed;width:44px;height:44px;border-radius:50%;background:rgba(12,102,228,.45);z-index:2147483646;pointer-events:none;animation:psr .55s ease-out forwards} *{scrollbar-width:none!important} ::-webkit-scrollbar{display:none!important}';
+    st.textContent = '@keyframes psr{from{transform:translate(-50%,-50%) scale(.3);opacity:.55}to{transform:translate(-50%,-50%) scale(1.6);opacity:0}} .ps-ripple{position:fixed;width:44px;height:44px;border-radius:50%;background:rgba(12,102,228,.45);z-index:2147483646;pointer-events:none;animation:psr .55s ease-out forwards} *{scrollbar-width:none!important} ::-webkit-scrollbar{display:none!important} ::selection{background:#B3D4FF!important;color:inherit!important}';
     document.head.appendChild(st);
   };
   window.__psCursor = (x, y) => { make(); const c = document.getElementById('ps-cursor'); if (c) c.style.transform = 'translate(' + (x - 4) + 'px,' + (y - 2) + 'px)'; };

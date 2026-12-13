@@ -5,7 +5,7 @@ Follows docs/JUDGES.md step by step on a fresh install, in one take per step. Ev
 | id | narration | screen | caption | zoom | sec |
 |---|---|---|---|---|---|
 | v2-01 | This is the five-minute path from docs slash JUDGES. You need a Confluence site where you can install apps. | card:title | docs/JUDGES.md | — | 6 |
-| v2-02 | Open the install link, pick your site, and approve the access Emend asks for. | rec:install | Step 1 · Install | consent | 7 |
+| v2-02 | Open the install link, pick your site, and approve the access Emend asks for. | card:list | Step 1 · Install | — | 7 |
 | v2-03 | In Confluence settings, open Emend. Try Emend in three minutes is at the top. | rec:settings-guide | Step 2 · Settings → Emend | guide | 7 |
 | v2-04 | Pick a space and create the demo page. It comes with five suggestions, from people and one example agent. | rec:seed | Step 3 · Create demo page | button | 8 |
 | v2-05 | Open the demo page. The byline shows Emend, five. The suggested phrases are highlighted. | rec:demo-page | Emend · 5 | byline | 7 |

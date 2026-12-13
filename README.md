@@ -55,13 +55,14 @@ Rovo ("Emend Copy Editor") and MCP clients get four tools: read page text, sugge
 
 ## Screenshots
 
-<!-- TODO: capture on the reinstalled app (see PROJECT_STATUS "Screenshots and videos"). Each is a live frame, dated, in docs/evidence/. -->
+Live frames from the demo site, 13 Dec 2026 (development install, [VERIFY-LOG V-045–V-047](docs/VERIFY-LOG.md)).
 
 | | |
 |---|---|
-| **1. Suggest edit on selected text** — _coming soon_ | **2. The byline count, "Emend · 3"** — _coming soon_ |
-| **3. Queue: Ready, Conflict, agent suggestion with evidence** — _coming soon_ | **4. Preview: the paragraph before and after** — _coming soon_ |
-| **5. Applied: new version by the editor, reply on the thread** — _coming soon_ | **6. Settings: "Try Emend in 3 minutes" and the live check** — _coming soon_ |
+| ![Suggest edit composer](docs/images/01-composer.jpg) **1. Suggest edit on selected text**: which copy, new text, reason, evidence | ![Byline and highlights](docs/images/02-byline-highlights.jpg) **2. Highlights on the page and "Emend · 5" in the byline** |
+| ![Queue with an agent suggestion](docs/images/03-queue-agent.jpg) **3. The queue: an agent's suggestion, declared name, the person who asked, reason, evidence** | ![Preview](docs/images/04-preview.jpg) **4. Preview: exactly what will be written** |
+| ![Conflict](docs/images/05-conflict.jpg) **5. The rival suggestion after the apply: Conflict, nothing written** | ![Settings guide](docs/images/06-settings-guide.jpg) **6. Settings: "Try Emend in 3 minutes"** |
+| ![Live check](docs/images/07-live-check.jpg) **7. Run live check: 10 of 10 on this site** | ![Code block refused](docs/images/08-code-refusal.jpg) **8. Text in a code block is refused, with the reason** |
 
 ## What it does
 
