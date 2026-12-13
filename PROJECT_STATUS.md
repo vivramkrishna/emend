@@ -1,5 +1,22 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Sun 13 Dec 2026: installed on one-atlas-xqoh (dev), live judge path verified, security fix, contract gaps closed
+
+**State:** Development **2.15.0 is installed on one-atlas-xqoh** (Confluence, install `75f47c47-…`, approved by the human 13 Dec after Plainsight finished). Production still **not** deployed. Local HEAD `0164e8b`; nothing pushed (no remote). **Since ~18:00 this machine cannot reach `*.atlassian.net`, `www.atlassian.com` or `github.com`** (TCP connect refused; other sites fine), so deploy, `forge lint`, live tests and recording are paused. A background watcher prints "ATLASSIAN REACHABLE" when it returns.
+
+**Done 13 Dec:**
+- Live: V-045 guide after reinstall, V-046 rival demo suggestions → real Conflict after an apply, V-047 Run live check 10/10, V-048 Remove demo data (all PASS, `docs/VERIFY-LOG.md`).
+- Security (`f7f46b2`): `npm overrides` prosemirror-view ^1.42.3, css-what ^8.1.0, glob ^14.0.6, domutils ^4.1.2 (CVE-2026-145165; same fix as Plainsight AMS-81196/81197). `npm audit` 15 → 0.
+- `app.rovo` (D-23) is already uncommented and deployed fine with Forge CLI 16.0.0: the blocker is gone.
+- Contract gaps (`0164e8b`): queue returns `pendingTotal` (header shows the real count, not "25+"); settings return `demoPages` with titles (Remove-demo confirmation names the page); AMBIGUOUS/CONFLICT return the `pageVersion` the candidates were read at, and `suggest-page-edit` takes an optional `pageVersion` input, so an agent's retry on a moved page gets CONFLICT + fresh candidates instead of landing on another copy. 238 tests, bench 0/90 incorrect, holdout PASS. **`forge lint` not run** (needs Atlassian network); run it before the next deploy (manifest gained an action input).
+- UI fix (`e5f5b2c`, not yet deployed): preview card put the verdict lozenge beside a long agent author line and Confluence squeezed it to "Re…"; lozenge now on its own row.
+- Recorder (Playwright over CDP, copied from Plainsight; profile `~/.emend-video/profile`, port 9333, 3840×2160): scenes in `video/record/scenes/emend.ts`; recorded settings-guide, seed, demo-page, queue, preview, apply-and-reload, queue-conflict. Still to record: reject-note (check the 60s Conflict is still pending — a failed run may have hit "Reject all"), recent, withdraw, composer, composer-code-refusal, stale-preview, rovo, queue-agent-card, batch-preview, live-check, guide-complete, native-comment. Command (outside the sandbox): `cd video && npx tsx record/run.ts <scene…>`.
+- Shot lists `video/edit/shots/v1,v2,v3,v5.json`; narration voiced with Kokoro (V1 3:08, V2 1:19, V3 2:31, V5 0:50). README screenshots table filled from 4K frames (`docs/images/02–06*.jpg`); `01-composer`, `07-live-check`, `08-code-refusal` still to capture from the remaining clips.
+
+**Decisions waiting for the human:** category (recommended **Software Teams**) and the single bonus (recommended **Best app with Atlassian MCP**); see chat 13 Dec. Whether Loose Ends is using one-atlas-xqoh before more recording.
+
+**Next action:** when Atlassian is reachable: `forge lint`, `forge deploy -e development --non-interactive` (lozenge + contract fixes), check the demo queue state, then record the remaining scenes, capture the 3 missing screenshots, build/render V5 → V2 → V3 → V1 one at a time.
+
 ## Update — Fri 11 Dec 2026: renamed to Emend, judge path, docs, diagram, architecture video
 
 **State:** Code and docs are submission-shaped; **nothing is installed anywhere** (still true since 8 Dec). Development 2.14.0 is deployed but not installed. 235 tests, typecheck, lint, `forge lint` and the holdout gate pass. Local commits only (no remote): `123a274` rename, `9bbf346` judge path, `c0fc906` comments/tests/CI, `8ce4ef5` docs, plus the video commit after it.
