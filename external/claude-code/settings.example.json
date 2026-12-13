@@ -1,0 +1,16 @@
+{
+  "_comment": "EXAMPLE. A PreToolUse hook that stops Claude Code from editing Confluence pages directly through Atlassian's MCP server and sends the change through Emend instead, where a page editor previews and applies it. Reads stay allowed. Tool names are those of Atlassian's MCP server (check with /mcp) and an Emend server added as 'emend'; adjust the matcher if yours differ. No network call happens in the hook.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__atlassian__(updateConfluencePage)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"Do not edit Confluence pages directly. Propose the change through Emend: call mcp__emend__get-page-text (get-page-text_development on a development install) with the page URL, then mcp__emend__suggest-page-edit with the exact phrase, its replacement, a one-sentence reason and the PR or ticket as evidenceUrl. A page editor reviews and applies it. Tell the user it was suggested, not applied.\"}}'"
+          }
+        ]
+      }
+    ]
+  }
+}

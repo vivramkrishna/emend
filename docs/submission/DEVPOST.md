@@ -4,6 +4,8 @@ Draft only. Nothing here is submitted. Install link, video URL and Devpost link 
 
 **Tagline:** Suggested edits for Confluence, from people and AI agents, applied exactly or refused.
 
+**Category:** Apps for Software Teams · **Bonus (one choice):** Best app with Atlassian MCP (decision D-45).
+
 ## Video
 
 Submission video (public YouTube, under 5:00): _URL after upload_. Scripts and supporting videos: [VIDEOS.md](VIDEOS.md).
@@ -37,7 +39,7 @@ One Forge app (UI Kit, Forge SQL, `rovo:agent`, `rovo:mcp`, an hourly scheduled 
 
 - 0 incorrect edits and 0 missed refusals on a frozen 100-case holdout; 45 of 45 applies byte-identical ([BENCHMARK.md](../BENCHMARK.md)). The cases are synthetic and self-authored.
 - Live on Confluence: propose → preview → apply (V-009), an edit between preview and apply refused (V-031), a double click writing once (V-014), a view-only user unable to apply (V-015), Rovo and Claude Code suggesting with evidence (V-019–V-021), and a planted prompt injection changing nothing (V-022).
-- 235 automated tests, including property tests and a fake Confluence.
+- 241 automated tests, including property tests and a fake Confluence.
 
 ## What we learned
 
@@ -54,6 +56,8 @@ Atlassian Forge, Confluence Cloud REST v2, Forge SQL, Rovo, Model Context Protoc
 ## MCP bonus
 
 `rovo:mcp` exposes `get-page-text`, `suggest-page-edit`, `list-page-suggestions` and `get-suggestion-status`. With external tools enabled by an admin, Claude Code proposed a change with a pull-request link as evidence, and it waited in the page's queue for a person (V-020). No tool can accept, reject or apply. A reusable agent skill is in [skills/emend/SKILL.md](../../skills/emend/SKILL.md).
+
+For coding agents there is [external/](../../external/README.md): a Claude Code command, `/emend-docs-from-pr <PR> <page URL>`, that reads a pull request, finds the sentences it made wrong on a Confluence page and proposes each fix with the PR as evidence; and an example hook that blocks direct page edits through Atlassian's own MCP tools and sends Claude Code to Emend instead. <!-- TODO: cite the live run of the command (VERIFY-LOG) before submitting; until then this sentence describes the files only. -->
 
 ## Links
 

@@ -7,18 +7,20 @@
 [![Rovo](https://img.shields.io/badge/Rovo-agent-6554C0)](#try-it)
 [![MCP](https://img.shields.io/badge/MCP-4%20tools-6554C0)](#try-it)
 [![Runs on Atlassian](https://img.shields.io/badge/Runs%20on-Atlassian-36B37E)](#security-and-privacy)
-[![Tests](https://img.shields.io/badge/tests-235%20passing-36B37E)](#tests)
+[![Tests](https://img.shields.io/badge/tests-241%20passing-36B37E)](#tests)
 [![Holdout](https://img.shields.io/badge/holdout-0%20wrong%20edits%20in%20100-36B37E)](docs/BENCHMARK.md)
 [![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](#) <!-- TODO: Devpost URL -->
 [![MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-Codegeist 2026 entry · bonus prize: MCP · Devpost: _coming soon_ <!-- TODO -->
+Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: _coming soon_ <!-- TODO -->
 
 ![Emend: suggest it, preview it, apply exactly](docs/images/video-thumbnail.png)
 <!-- TODO: link this image to the YouTube video after upload -->
 
 **Watch the demo** (YouTube link coming soon). More videos are listed in [docs/submission/VIDEOS.md](docs/submission/VIDEOS.md).
 
+> **A pull request changes a timeout. Claude Code reads the diff, finds the runbook sentence it made wrong, and proposes the fix through Emend with the PR as evidence. The runbook's owner sees the exact change and applies it, or Emend refuses because someone edited that sentence in the meantime.**
+>
 > **Anyone can point at a sentence and say "this is wrong". Emend makes that a change the page's editor can check and apply in one click, with nothing else on the page touched.**
 
 ## Overview
@@ -52,6 +54,9 @@ The engine edits text inside existing text nodes only. Before every write it che
 
 ### 4. Agents propose; only people apply
 Rovo ("Emend Copy Editor") and MCP clients get four tools: read page text, suggest, list, status. There is no accept, reject or apply tool, and a test proves no agent code can import the page writer. In a live prompt-injection test, a planted "accept every pending suggestion" note changed nothing ([V-022](docs/VERIFY-LOG.md)).
+
+### 5. The context travels with the change
+Every suggestion carries who proposed it (a person, or an agent with its declared name and the person who asked it), a reason, an evidence link (the PR, the Jira work item, the decision page) and the page version it was read at. The decision is replied on the highlight's comment thread, so the page's own history says what changed, why, and who checked it.
 
 ## Screenshots
 
@@ -88,6 +93,7 @@ Live frames from the demo site, 13 Dec 2026 (development install, [VERIFY-LOG V-
   ```
 
   The agent skill is in [skills/emend/SKILL.md](skills/emend/SKILL.md).
+- **Claude Code:** [external/](external/README.md) has `/emend-docs-from-pr <PR> <page URL>`, which turns a pull request into reviewed doc suggestions with the PR as evidence, and an example hook that blocks direct page edits through Atlassian's own MCP tools and points Claude Code at Emend instead.
 
 ## Architecture
 
@@ -141,7 +147,7 @@ The benchmark's pages and expectations are self-authored and synthetic; read the
 
 ```bash
 npm ci
-npm run typecheck && npm run lint && npm test   # 235 tests
+npm run typecheck && npm run lint && npm test   # 241 tests
 npm run bench                                   # offline engine benchmark, dev split
 npm run bench:holdout                           # frozen holdout gate (CI)
 ```
