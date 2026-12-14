@@ -30,7 +30,7 @@ Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-s
 
 **Done:**
 - **V-051 PASS** — `/emend-docs-from-pr` run headless from Claude Code over external MCP against page 17760280: one suggestion "timeout is 30 seconds" → "45 seconds", PENDING/ANCHORED, page still v1; queue card shows "via Claude Code (declared by agent) for Maya Patel". Kept pending for the video. The human's OAuth sign-in is stored under the server name **`redline`** (home-folder config), not `emend`; the run used `--mcp-config` naming it `redline`, tools `mcp__redline__*_development`.
-- Command now calls `list-page-suggestions` first (the agent asked for it). Card context cut mid-word fixed (`Diff.tsx` CONTEXT 55 < engine 60). (`d15a9b2`)
+- Command now calls `list-page-suggestions` first (the agent asked for it). Card context cut mid-word fixed (`Diff.tsx` CONTEXT 55 < engine 60). (`b4ab339`)
 - Guide's Rovo prompt (`src/service/guide.ts` AGENT_PROMPT, JUDGES.md) is now a specific change with evidence ("…gateway timeout to 90 seconds in https://example.com/payments/pull/512. Suggest that fix on this page."). The old "clearer wording" prompt made Rovo quote a whole sentence across a highlight (correctly refused). The 60-second version of this prompt was tested live with a ready suggestion; the 90-second wording itself is not yet run.
 - Rovo duplicate (45 → 60) withdrawn; **all scenes recorded**: rovo, queue-agent-card, batch-preview, live-check, guide-complete (recorder's settings wait no longer needs the guide expanded; scene expands it).
 - Screenshots `docs/images/01-composer.jpg`, `07-live-check.jpg`, `08-code-refusal.jpg` cut from 4K clips; all 8 README images exist.
@@ -49,8 +49,8 @@ Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-s
 **State:** Development 2.16.x deployed and installed on one-atlas-xqoh (auto-updated, no new scopes). Cause of 13 Dec outage: the Wi-Fi lost its IPv4 lease (only IPv6 worked; Atlassian/GitHub are IPv4-only). Demo page is **18022401** (17694721 is the one trashed in V-048).
 
 **Done 14 Dec:**
-- `forge lint` found the new action description over 255 chars; shortened (`8c8091e`). Lint clean.
-- **Bug found while recording, fixed, verified (V-049, `8e0d242`):** controlled UI Kit inputs lost keystrokes typed faster than the bridge round trip (rejection note saved as "." at 30 ms/key). Rejection note + composer fields are now uncontrolled (`defaultValue` + `onChange`). Probes `video/record/note-probe.ts`, `composer-probe.ts` pass at 15 ms/key; both cancel, nothing saved.
+- `forge lint` found the new action description over 255 chars; shortened (`5aacf76`). Lint clean.
+- **Bug found while recording, fixed, verified (V-049, `e65ded2`):** controlled UI Kit inputs lost keystrokes typed faster than the bridge round trip (rejection note saved as "." at 30 ms/key). Rejection note + composer fields are now uncontrolled (`defaultValue` + `onChange`). Probes `video/record/note-probe.ts`, `composer-probe.ts` pass at 15 ms/key; both cancel, nothing saved.
 - **External MCP (V-050):** "Expose tools to MCP-compatible apps" enabled for the app (admin.atlassian.com → one-atlas-xqoh → Connected apps → redline DEV). `claude mcp add -s local emend https://mcp.atlassian.com/forge/<appId>` done; **needs the human's `/mcp` sign-in**. Copying the command into `.claude/commands` was denied by the permission classifier: run it headless by passing the command file's text as the prompt with explicit `--allowedTools`.
 - Live-run target page **"Payments service runbook" (17760280, SAT)**: "The payment gateway timeout is 30 seconds…" + code block. Demo change: branch `demo/gateway-timeout` (worktree in the scratchpad) raising `gateway.timeout` to 45s; range `main...demo/gateway-timeout`.
 - Recorded: reject-note (rejects "Gift cards 14 → 30" with a note; the earlier failed take rejected the 30 → 60 Conflict with note "."), recent, withdraw, composer, composer-code-refusal, stale-preview. Recording now: rovo, queue-agent-card, batch-preview, live-check, guide-complete, native-comment.
@@ -62,18 +62,18 @@ Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-s
 
 ## Update — Sun 13 Dec 2026: installed on one-atlas-xqoh (dev), live judge path verified, security fix, contract gaps closed
 
-**State:** Development **2.15.0 is installed on one-atlas-xqoh** (Confluence, install `75f47c47-…`, approved by the human 13 Dec after Plainsight finished). Production still **not** deployed. Local HEAD `0164e8b`; nothing pushed (no remote). **Since ~18:00 this machine cannot reach `*.atlassian.net`, `www.atlassian.com` or `github.com`** (TCP connect refused; other sites fine), so deploy, `forge lint`, live tests and recording are paused. A background watcher prints "ATLASSIAN REACHABLE" when it returns.
+**State:** Development **2.15.0 is installed on one-atlas-xqoh** (Confluence, install `75f47c47-…`, approved by the human 13 Dec after Plainsight finished). Production still **not** deployed. Local HEAD `7eebb0c`; nothing pushed (no remote). **Since ~18:00 this machine cannot reach `*.atlassian.net`, `www.atlassian.com` or `github.com`** (TCP connect refused; other sites fine), so deploy, `forge lint`, live tests and recording are paused. A background watcher prints "ATLASSIAN REACHABLE" when it returns.
 
 **Done 13 Dec:**
 - Live: V-045 guide after reinstall, V-046 rival demo suggestions → real Conflict after an apply, V-047 Run live check 10/10, V-048 Remove demo data (all PASS, `docs/VERIFY-LOG.md`).
-- Security (`f7f46b2`): `npm overrides` prosemirror-view ^1.42.3, css-what ^8.1.0, glob ^14.0.6, domutils ^4.1.2 (CVE-2026-145165; same fix as Plainsight AMS-81196/81197). `npm audit` 15 → 0.
+- Security (`449568b`): `npm overrides` prosemirror-view ^1.42.3, css-what ^8.1.0, glob ^14.0.6, domutils ^4.1.2 (CVE-2026-145165; same fix as Plainsight AMS-81196/81197). `npm audit` 15 → 0.
 - `app.rovo` (D-23) is already uncommented and deployed fine with Forge CLI 16.0.0: the blocker is gone.
-- Contract gaps (`0164e8b`): queue returns `pendingTotal` (header shows the real count, not "25+"); settings return `demoPages` with titles (Remove-demo confirmation names the page); AMBIGUOUS/CONFLICT return the `pageVersion` the candidates were read at, and `suggest-page-edit` takes an optional `pageVersion` input, so an agent's retry on a moved page gets CONFLICT + fresh candidates instead of landing on another copy. 238 tests, bench 0/90 incorrect, holdout PASS. **`forge lint` not run** (needs Atlassian network); run it before the next deploy (manifest gained an action input).
-- UI fix (`e5f5b2c`, not yet deployed): preview card put the verdict lozenge beside a long agent author line and Confluence squeezed it to "Re…"; lozenge now on its own row.
+- Contract gaps (`7eebb0c`): queue returns `pendingTotal` (header shows the real count, not "25+"); settings return `demoPages` with titles (Remove-demo confirmation names the page); AMBIGUOUS/CONFLICT return the `pageVersion` the candidates were read at, and `suggest-page-edit` takes an optional `pageVersion` input, so an agent's retry on a moved page gets CONFLICT + fresh candidates instead of landing on another copy. 238 tests, bench 0/90 incorrect, holdout PASS. **`forge lint` not run** (needs Atlassian network); run it before the next deploy (manifest gained an action input).
+- UI fix (`b31652c`, not yet deployed): preview card put the verdict lozenge beside a long agent author line and Confluence squeezed it to "Re…"; lozenge now on its own row.
 - Recorder (Playwright over CDP, copied from Plainsight; profile `~/.emend-video/profile`, port 9333, 3840×2160): scenes in `video/record/scenes/emend.ts`; recorded settings-guide, seed, demo-page, queue, preview, apply-and-reload, queue-conflict. Still to record: reject-note (check the 60s Conflict is still pending — a failed run may have hit "Reject all"), recent, withdraw, composer, composer-code-refusal, stale-preview, rovo, queue-agent-card, batch-preview, live-check, guide-complete, native-comment. Command (outside the sandbox): `cd video && npx tsx record/run.ts <scene…>`.
 - Shot lists `video/edit/shots/v1,v2,v3,v5.json`; narration voiced with Kokoro (V1 3:08, V2 1:19, V3 2:31, V5 0:50). README screenshots table filled from 4K frames (`docs/images/02–06*.jpg`); `01-composer`, `07-live-check`, `08-code-refusal` still to capture from the remaining clips.
 
-**Decided 13 Dec (D-45):** category **Apps for Software Teams**, bonus **Best app with Atlassian MCP**. Built for it (`3df66d5`, `3d71c4a`): `external/README.md`, Claude Code command `external/claude-code/commands/emend-docs-from-pr.md` (PR or git range + page URLs → `suggest-page-edit` with the PR as evidence, agentLabel "Claude Code", never writes), example hook `external/claude-code/settings.example.json` (denies `mcp__atlassian__updateConfluencePage`, points at Emend; `test/external.test.ts`), demo fixture `examples/payments-service/config/gateway.properties` (timeout 30s, matches the demo page). README: category line, PR hero quote, "5. The context travels with the change", Claude Code under Try it. DEVPOST: category/bonus line + external/ paragraph with a TODO to cite the live run. 241 tests.
+**Decided 13 Dec (D-45):** category **Apps for Software Teams**, bonus **Best app with Atlassian MCP**. Built for it (`8714234`, `11f5c0d`): `external/README.md`, Claude Code command `external/claude-code/commands/emend-docs-from-pr.md` (PR or git range + page URLs → `suggest-page-edit` with the PR as evidence, agentLabel "Claude Code", never writes), example hook `external/claude-code/settings.example.json` (denies `mcp__atlassian__updateConfluencePage`, points at Emend; `test/external.test.ts`), demo fixture `examples/payments-service/config/gateway.properties` (timeout 30s, matches the demo page). README: category line, PR hero quote, "5. The context travels with the change", Claude Code under Try it. DEVPOST: category/bonus line + external/ paragraph with a TODO to cite the live run. 241 tests.
 
 **Not live yet:** the `/emend-docs-from-pr` command has never run against the site (needs external MCP enabled for Emend on one-atlas-xqoh + Claude Code connected: human's yes). The hook's tool name `updateConfluencePage` is from Atlassian's MCP naming as used by Plainsight; confirm with `/mcp` during that run. A real PR for the video needs a GitHub repo (public repo = human's yes).
 
@@ -83,7 +83,7 @@ Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-s
 
 ## Update — Fri 11 Dec 2026: renamed to Emend, judge path, docs, diagram, architecture video
 
-**State:** Code and docs are submission-shaped; **nothing is installed anywhere** (still true since 8 Dec). Development 2.14.0 is deployed but not installed. 235 tests, typecheck, lint, `forge lint` and the holdout gate pass. Local commits only (no remote): `123a274` rename, `9bbf346` judge path, `c0fc906` comments/tests/CI, `8ce4ef5` docs, plus the video commit after it.
+**State:** Code and docs are submission-shaped; **nothing is installed anywhere** (still true since 8 Dec). Development 2.14.0 is deployed but not installed. 235 tests, typecheck, lint, `forge lint` and the holdout gate pass. Local commits only (no remote): `b340876` rename, `ccb4f49` judge path, `38ff0e2` comments/tests/CI, `7fa483b` docs, plus the video commit after it.
 
 **Done this session (forked side chat of `local_b8a06f2b…`):**
 - **Name: Emend** (D-41), picked by Claude because the human said not to ask; reversible via `src/shared/brand.ts` + manifest titles/keys. Module keys are `emend-*`; MCP server name `emend`; Rovo agent "Emend Copy Editor"; skill moved to `skills/emend/`. The developer-console app name is still "redline" (human renames it there; it shows on the consent screen).
@@ -110,7 +110,7 @@ Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-s
 
 **State:** **Production is live** on one-atlas-xqoh.atlassian.net. The human approved the deploy and install in chat.
 - Production environment `51d8b325-8ac7-4b25-9327-6581f3252afb`, installation `75109e65-f3a2-4a6e-b456-5b2c24f3c05b`.
-- Production app version **2.0.0**. Production numbers its versions separately; the code is the same as development 2.13.0 (commit `7d9d285`).
+- Production app version **2.0.0**. Production numbers its versions separately; the code is the same as development 2.13.0 (commit `284b637`).
 - Development stays installed too, so pages show both "Redline" and "Redline (Development)", and the selection menu shows both "Suggest edit" and "Suggest edit (Development)".
 - Production has its **own empty database**: no demo suggestions and no history. To demo on production, seed from its settings page (production settings URL: replace the environment id in the settings URL with `51d8b325-8ac7-4b25-9327-6581f3252afb`). Otherwise keep using Development for the video.
 
@@ -128,7 +128,7 @@ Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-s
 
 ## Update — Sat 5 Dec 2026 (evening): production-readiness pass
 
-**State:** development is at **2.13.0**. tsc and eslint are clean, vitest passes 198/198, and `forge lint` is clean. The glitch fixes were committed as `5804f99`; this pass is committed on top of it. Nothing has been pushed, and there has been **no production deploy** (that still needs an explicit go-ahead).
+**State:** development is at **2.13.0**. tsc and eslint are clean, vitest passes 198/198, and `forge lint` is clean. The glitch fixes were committed as `c81f367`; this pass is committed on top of it. Nothing has been pushed, and there has been **no production deploy** (that still needs an explicit go-ahead).
 
 **Done in this pass:**
 - **Highlights resolved by hand (D-40, V-043 PASS live).**
@@ -260,7 +260,7 @@ Storage after apply changed only the edited words. The one other difference is a
 
 ## Update — Sat 5 Dec 2026 (morning): first commit, second user invited, name ideas
 
-- **Git:** first local commit `d1094b3` on `main` (97 files, nothing pushed, no remote). The private research and rival notes (`REDLINE-RESEARCH-AND-BUILD-PLAN.md`, `REDLINE.md`) are kept out of git through `.git/info/exclude`, so a later public repo cannot leak them through history. They are still on disk, untracked. Before committing: tsc clean, 189 tests pass, no personal emails or tokens in the committed files.
+- **Git:** first local commit `bca1d3e` on `main` (97 files, nothing pushed, no remote). The private research and rival notes (`REDLINE-RESEARCH-AND-BUILD-PLAN.md`, `REDLINE.md`) are kept out of git through `.git/info/exclude`, so a later public repo cannot leak them through history. They are still on disk, untracked. Before committing: tsc clean, 189 tests pass, no personal emails or tokens in the committed files.
 - **Second user (for LT-07 and S2):**
   - Invited `<viewer Gmail alias of the site owner>` (a Gmail alias of the site owner, at the human's request) through admin.atlassian.com, org one-atlas-xqoh: Confluence role **User**, group `confluence-users-one-atlas-xqoh`, no admin role. Admin showed "1 user is successfully added to your org" (18 users). The site is an Enterprise demo/dev site with no billing subscriptions, and no cost notice was shown.
   - The invite email ("abcd z invited you to join your team in Confluence") reached the owner's Gmail at 09:22.
