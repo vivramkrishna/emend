@@ -26,7 +26,7 @@ Suggested edits for Confluence, from people and AI agents. A page editor preview
 
 ## Thumbnail
 
-`docs/images/video-thumbnail-3x2.jpg` (1500×1000; Devpost crops thumbnails to 3:2).
+`docs/images/video-thumbnail-3x2.jpg` (1500×1000; Devpost crops thumbnails to 3:2). Upload it explicitly: Plainsight's project showed Devpost's placeholder until it was set by hand.
 
 ## Video demo link
 
@@ -65,7 +65,10 @@ Built it solo, with Claude Code and Codex as pair programmers: the research, the
 
 **Emend gives Confluence a suggesting mode, for people and for AI agents.** Select text, suggest the new wording with a reason and a link. A page editor previews exactly what will be written and applies it as a new page version, or Emend refuses when the text has changed since.
 
-**More videos:** {{YOUTUBE_PLAYLIST}}
+**⬇️ Install Emend (Confluence):** {{INSTALL_LINK}} · **Judge guide:** https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md · **More videos:** {{YOUTUBE_PLAYLIST}}
+
+*(Devpost's "Try it out" links are capped at 255 characters, so the long install link goes here in the story and in
+Additional info, not in "Try it out".)*
 
 ### Inspiration
 

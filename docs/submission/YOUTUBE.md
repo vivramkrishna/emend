@@ -8,10 +8,10 @@ After uploading, send the links back so the README, VIDEOS.md and DEVPOST.md pla
 | Video | Video file | Captions | Thumbnail |
 |---|---|---|---|
 | V1 · Submission (3:44) | `video/out/v1.mp4` | `video/out/v1.srt` | `docs/images/video-thumbnail.png` (16:9) |
-| V2 · Judge walkthrough (1:50) | `video/out/v2.mp4` | `video/out/v2.srt` | none (YouTube picks a frame) |
-| V3 · Every feature (3:54) | `video/out/v3.mp4` | `video/out/v3.srt` | none |
-| V4 · How it's built (3:15) | `video/out/v4.mp4` | `video/out/v4.srt` | none |
-| V5 · Without Emend (0:53) | `video/out/v5.mp4` | `video/out/v5.srt` | none |
+| V2 · Judge walkthrough (1:50) | `video/out/v2.mp4` | `video/out/v2.srt` | `docs/images/videos/v2.jpg` |
+| V3 · Every feature (3:54) | `video/out/v3.mp4` | `video/out/v3.srt` | `docs/images/videos/v3.jpg` |
+| V4 · How it's built (3:15) | `video/out/v4.mp4` | `video/out/v4.srt` | `docs/images/videos/v4.jpg` |
+| V5 · Without Emend (0:53) | `video/out/v5.mp4` | `video/out/v5.srt` | `docs/images/videos/v5.jpg` |
 
 The `.mp4` and `.srt` files are on this machine only (git-ignored). Devpost's own thumbnail is
 `docs/images/video-thumbnail-3x2.jpg` (1500×1000; Devpost crops to 3:2).
@@ -28,7 +28,13 @@ The `.mp4` and `.srt` files are on this machine only (git-ignored). Devpost's ow
 | Captions | Subtitles → Add language → English → Upload file → **With timing** → pick the `.srt` |
 | Playlist | New public playlist **"Emend · Codegeist 2026"**, in this order: V1, V2, V5, V3, V4 |
 
-Links below use `https://github.com/vivramkrishna/emend`, which works once the repository is public.
+Links below use `https://github.com/vivramkrishna/emend` (public since 14 Dec).
+
+Lessons from Plainsight's uploads (14 Dec):
+- YouTube Studio's file picker needs a person: pick the `.mp4` yourself; Claude can fill in everything else.
+- Description links stay plain text until the channel's one-off phone verification is done
+  (Studio → Settings → Channel → Feature eligibility). A playlist description with a link also asks for it.
+- After upload, check each video is Public (or Unlisted) and that the English subtitles show as published.
 
 ## V1 · Submission
 
