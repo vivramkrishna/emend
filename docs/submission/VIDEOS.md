@@ -6,19 +6,19 @@ screens with a headline above, burned-in captions, Remotion graphics, synthetic 
 
 | Video | Status | Length | Script |
 |---|---|---|---|
-| **V1 · Submission**: problem, how it breaks today, Emend, how it's built, proof, judge path, limits | needs recordings | ~4:30 | [v1-submission.md](../../video/scripts/v1-submission.md) |
-| **V2 · Judge walkthrough**: [JUDGES.md](../JUDGES.md) step by step | needs recordings | ~3:00 | [v2-judge-walkthrough.md](../../video/scripts/v2-judge-walkthrough.md) |
-| **V3 · Every feature**, with YouTube chapters | needs recordings | ~7:00 | [v3-feature-guide.md](../../video/scripts/v3-feature-guide.md) |
-| **V4 · How it's built** | **rendered** (`video/out/v4.mp4`) | 3:16 | [v4-architecture.md](../../video/scripts/v4-architecture.md) |
-| **V5 · Without Emend**: today's Confluence, no app | needs recordings | ~2:30 | [v5-without-emend.md](../../video/scripts/v5-without-emend.md) |
+| **V1 · Submission**: problem, how it breaks today, Emend, Claude Code over MCP, how it's built, proof, judge path, limits | rendered | 3:44 | [v1-submission.md](../../video/scripts/v1-submission.md) |
+| **V2 · Judge walkthrough**: [JUDGES.md](../JUDGES.md) step by step | rendered | 1:50 | [v2-judge-walkthrough.md](../../video/scripts/v2-judge-walkthrough.md) |
+| **V3 · Every feature**, with YouTube chapters | rendered | 3:54 | [v3-feature-guide.md](../../video/scripts/v3-feature-guide.md) |
+| **V4 · How it's built** (test counts on screen are from 11 Dec) | rendered | 3:15 | [v4-architecture.md](../../video/scripts/v4-architecture.md) |
+| **V5 · Without Emend**: today's Confluence, no app | rendered | 0:53 | [v5-without-emend.md](../../video/scripts/v5-without-emend.md) |
 
-YouTube links: _coming soon_ <!-- TODO after upload -->. Thumbnail: [`docs/images/video-thumbnail.png`](../images/video-thumbnail.png), made by `video/remotion/Thumbnail.tsx` (typographic, no generated image).
+YouTube links: _coming soon_ <!-- TODO after upload -->. Upload titles, descriptions and settings: [YOUTUBE.md](YOUTUBE.md).
+Thumbnails: [`video-thumbnail.png`](../images/video-thumbnail.png) (16:9, YouTube) and
+[`video-thumbnail-3x2.jpg`](../images/video-thumbnail-3x2.jpg) (1500×1000, Devpost), made by `video/remotion/Thumbnail.tsx`
+(typographic, no generated image).
 
-## Why V1–V3 and V5 aren't rendered yet
-
-They show the app on a Confluence site. Emend (development 2.14.0) is deployed but not installed anywhere: the
-install on the demo site was held back (PROJECT_STATUS), and no screen may be faked. Each script ends with the list of
-recordings it needs (`rec:<name>`). Record them, then build as below.
+Every screen in V1–V3 and V5 is a real recording on a Confluence Cloud demo site (development install), made by
+`video/record/` with Playwright. Cards and diagrams are Remotion graphics. The narration is Kokoro (local, synthetic).
 
 ## Rebuild a video
 
