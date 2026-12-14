@@ -11,7 +11,14 @@
 - Rovo duplicate (45 → 60) withdrawn; **all scenes recorded**: rovo, queue-agent-card, batch-preview, live-check, guide-complete (recorder's settings wait no longer needs the guide expanded; scene expands it).
 - Screenshots `docs/images/01-composer.jpg`, `07-live-check.jpg`, `08-code-refusal.jpg` cut from 4K clips; all 8 README images exist.
 
-**Next:** build + render V5, V2, V3 (one at a time, `--concurrency=2`), then show the human V1's script before V1. Then feature inventory (§4B/§4C), SECURITY.md, design pass, and the remaining items that need the human's yes (prod deploy, install link, public repo, Devpost draft).
+**Videos (14 Dec evening):**
+- V5 rendered and checked (`video/out/v5.mp4`, 0:54). V2 (≈1:50), V3 (≈3:54) and V1 (≈3:44) rendered once and checked frame by frame; fixes applied and a final re-render of V1 → V2 → V3 is running.
+- The human approved three V1 changes (14 Dec): Emend on screen by 0:58 (dropped "edit it yourself", merged the two quiet-failure beats), a Claude Code beat using a terminal card with the real V-051 calls, and the caption "10 of 10 checks passed". V1 re-voiced in full with Kokoro (2,698 chars; 0 ElevenLabs).
+- V2 Rovo line re-voiced (Kokoro) to match the new guide prompt. Note: the recorded Rovo take types the 60-second prompt; the guide now shows 90 seconds.
+- Edit pipeline additions: timed zoom boxes (`zoom: [{at, box}]`) for tall panels, and `hold` seconds on a clip's frozen last frame. `tts.py` merges into the existing manifest, so remove stale ids by hand after renumbering a script.
+- DEVPOST now cites V-051 (the hook is tested, not live-run). SECURITY.md added.
+
+**Next:** check the re-rendered V1/V2/V3, send them to the human; render V4 is optional (exists from before); thumbnail 3:2; feature inventory (§4B/§4C); design pass; then the items needing the human's yes (production deploy, install link, public repo, YouTube upload, Devpost draft). Then feature inventory (§4B/§4C), SECURITY.md, design pass, and the remaining items that need the human's yes (prod deploy, install link, public repo, Devpost draft).
 
 ## Update — Mon 14 Dec 2026: network back, deployed 2.16.x, typing bug fixed, MCP tools enabled, recording
 
