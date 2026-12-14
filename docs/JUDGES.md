@@ -41,7 +41,7 @@ Then try your own: select any text on the page, open the selection menu (**â€¢â€
 
 Open Rovo chat on the demo page, choose **Emend Copy Editor**, and paste:
 
-> Suggest a clearer wording for the payments runbook paragraph on this page. Do not change anything else.
+> Payments raised the gateway timeout to 90 seconds in https://example.com/payments/pull/512. Suggest that fix on this page.
 
 The agent reads the page and proposes; it cannot apply. Its suggestion appears in the queue as "via Emend Copy Editor (declared by agent) for *you*".
 

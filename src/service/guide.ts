@@ -33,7 +33,9 @@ export interface GuideFacts {
   suggestions: readonly Pick<Suggestion, 'state' | 'isDemo' | 'author' | 'anchor' | 'replacement'>[];
 }
 
-export const AGENT_PROMPT = 'Suggest a clearer wording for the payments runbook paragraph on this page. Do not change anything else.';
+// A specific change with evidence. An open "clearer wording" request made the agent quote a whole sentence across a
+// highlight edge, which Emend correctly refused (seen live 14 Dec); this one tested live with a ready suggestion.
+export const AGENT_PROMPT = 'Payments raised the gateway timeout to 90 seconds in https://example.com/payments/pull/512. Suggest that fix on this page.';
 
 /** Pure: decide which guide steps are done. */
 export function judgeGuide(f: GuideFacts): GuideView {
