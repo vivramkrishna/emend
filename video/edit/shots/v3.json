@@ -1,28 +1,173 @@
 {
- "v3-01": { "card": { "kind": "title", "kicker": "Emend · every feature", "title": "Suggested edits for Confluence", "subtitle": "From people and AI agents, applied exactly or refused." } },
- "v3-02": { "clip": "composer", "from": "selection-0.5", "to": "form", "maxRate": 2 },
- "v3-03": { "clip": "composer", "from": "form", "to": "click#4+1", "maxRate": 2.5 },
- "v3-04": { "clip": "composer", "from": "badlink-2.5", "to": "badlink+2.5" },
- "v3-05": { "clip": "composer", "from": "saved-0.5", "to": "end" },
- "v3-06": { "clip": "demo-page", "from": "byline-1", "to": "end" },
- "v3-07": { "clip": "queue", "from": "queue-0.5", "to": "end", "maxRate": 3 },
- "v3-08": { "clip": "batch-preview", "from": "click#2-0.5", "to": "end", "maxRate": 3 },
- "v3-09": { "clip": "apply-and-reload", "from": "click#3-0.8", "to": "end", "maxRate": 2.5 },
- "v3-10": { "clip": "reject-note", "from": "click#2-0.5", "to": "end", "maxRate": 3 },
- "v3-11": { "clip": "recent", "from": "click#2-0.5", "to": "reverted-1", "maxRate": 2.5 },
- "v3-12": { "clip": "queue-conflict", "from": "conflict-0.5", "to": "banner" },
- "v3-13": { "card": { "kind": "list", "title": "Ambiguous → choose the place again", "items": ["Pasted text can make the original place unclear", "Emend refuses instead of guessing which copy you meant", "The author or a reviewer picks the place again; the old highlight is closed (live: V-028)"] } },
- "v3-14": { "clip": "composer-code-refusal", "from": "selection-0.5", "to": "end", "maxRate": 2.5 },
- "v3-15": { "clip": "stale-preview", "from": "outside-edit-1", "to": "end", "maxRate": 3 },
- "v3-16": { "clip": "queue-conflict", "from": "banner-0.5", "to": "end" },
- "v3-17": { "clip": "recent", "from": "click#3-1", "to": "end" },
- "v3-18": { "card": { "kind": "list", "title": "Show highlight again", "items": ["Someone resolves an Emend highlight by hand in Confluence", "The queue flags the pending suggestion", "One click restores the highlight (live: V-043)"] } },
- "v3-19": { "clip": "withdraw", "from": "card-0.5", "to": "end", "maxRate": 2.5 },
- "v3-20": { "clip": "rovo", "from": "ask-1.5", "to": "end", "maxRate": 4 },
- "v3-21": { "term": { "title": "Claude Code · MCP (after an admin enables the app's tools)", "lines": ["$ claude mcp add --transport http emend \\", "    https://mcp.atlassian.com/forge/<APP_UUID>", "", "tools: get-page-text · suggest-page-edit", "       list-page-suggestions · get-suggestion-status", "", "no tool can accept, reject or apply"] } },
- "v3-22": { "clip": "queue-agent-card", "from": "agent-0.5", "to": "end" },
- "v3-23": { "clip": "settings-guide", "from": "guide-0.5", "to": "end", "maxRate": 2.5 },
- "v3-24": { "clip": "guide-complete", "from": "policy-0.5", "to": "overview" },
- "v3-25": { "clip": "guide-complete", "from": "overview-0.5", "to": "end" },
- "v3-26": { "card": { "kind": "end", "title": "Emend", "lines": ["Suggest it. Preview it. Apply exactly.", "Try it in 3 minutes: docs/JUDGES.md"] } }
+ "v3-01": {
+  "card": {
+   "kind": "title",
+   "kicker": "Emend \u00b7 every feature",
+   "title": "Suggested edits for Confluence",
+   "subtitle": "From people and AI agents, applied exactly or refused."
+  }
+ },
+ "v3-02": {
+  "clip": "composer",
+  "from": "selection-0.5",
+  "to": "form",
+  "maxRate": 2
+ },
+ "v3-03": {
+  "clip": "composer",
+  "from": "form",
+  "to": "click#4+1",
+  "maxRate": 2.5
+ },
+ "v3-04": {
+  "clip": "composer",
+  "from": "badlink-2.5",
+  "to": "badlink+2.5"
+ },
+ "v3-05": {
+  "clip": "composer",
+  "from": "saved-0.5",
+  "to": "end"
+ },
+ "v3-06": {
+  "clip": "demo-page",
+  "from": "byline-1",
+  "to": "end"
+ },
+ "v3-07": {
+  "clip": "queue",
+  "from": "queue-0.5",
+  "to": "end",
+  "maxRate": 3
+ },
+ "v3-08": {
+  "clip": "batch-preview",
+  "from": "click#2-0.5",
+  "to": "end",
+  "maxRate": 3
+ },
+ "v3-09": {
+  "clip": "apply-and-reload",
+  "from": "click#3-0.8",
+  "to": "end",
+  "maxRate": 2.5
+ },
+ "v3-10": {
+  "clip": "reject-note",
+  "from": "card-0.5",
+  "to": "end",
+  "maxRate": 4
+ },
+ "v3-11": {
+  "clip": "recent",
+  "from": "click#2-0.5",
+  "to": "reverted-1",
+  "maxRate": 2.5
+ },
+ "v3-12": {
+  "clip": "queue-conflict",
+  "from": "conflict-0.5",
+  "to": "banner"
+ },
+ "v3-13": {
+  "card": {
+   "kind": "list",
+   "title": "Ambiguous \u2192 choose the place again",
+   "items": [
+    "Pasted text can make the original place unclear",
+    "Emend refuses instead of guessing which copy you meant",
+    "The author or a reviewer picks the place again; the old highlight is closed (live: V-028)"
+   ]
+  }
+ },
+ "v3-14": {
+  "clip": "composer-code-refusal",
+  "from": "selection-0.5",
+  "to": "end",
+  "maxRate": 2.5
+ },
+ "v3-15": {
+  "clip": "stale-preview",
+  "from": "outside-edit-1",
+  "to": "end",
+  "maxRate": 3
+ },
+ "v3-16": {
+  "clip": "queue-conflict",
+  "from": "banner-0.5",
+  "to": "end"
+ },
+ "v3-17": {
+  "clip": "recent",
+  "from": "click#3-1",
+  "to": "end"
+ },
+ "v3-18": {
+  "card": {
+   "kind": "list",
+   "title": "Show highlight again",
+   "items": [
+    "Someone resolves an Emend highlight by hand in Confluence",
+    "The queue flags the pending suggestion",
+    "One click restores the highlight (live: V-043)"
+   ]
+  }
+ },
+ "v3-19": {
+  "clip": "withdraw",
+  "from": "card-0.5",
+  "to": "end",
+  "maxRate": 2.5
+ },
+ "v3-20": {
+  "clip": "rovo",
+  "from": "ask-1.5",
+  "to": "end",
+  "maxRate": 4
+ },
+ "v3-21": {
+  "term": {
+   "title": "Claude Code \u00b7 MCP (after an admin enables the app's tools)",
+   "lines": [
+    "$ claude mcp add --transport http emend \\",
+    "    https://mcp.atlassian.com/forge/<APP_UUID>",
+    "",
+    "tools: get-page-text \u00b7 suggest-page-edit",
+    "       list-page-suggestions \u00b7 get-suggestion-status",
+    "",
+    "no tool can accept, reject or apply"
+   ]
+  }
+ },
+ "v3-22": {
+  "clip": "queue-agent-card",
+  "from": "agent-0.5",
+  "to": "end"
+ },
+ "v3-23": {
+  "clip": "settings-guide",
+  "from": "guide-0.5",
+  "to": "end",
+  "maxRate": 2.5
+ },
+ "v3-24": {
+  "clip": "guide-complete",
+  "from": "policy-0.5",
+  "to": "overview"
+ },
+ "v3-25": {
+  "clip": "guide-complete",
+  "from": "overview-0.5",
+  "to": "end"
+ },
+ "v3-26": {
+  "card": {
+   "kind": "end",
+   "title": "Emend",
+   "lines": [
+    "Suggest it. Preview it. Apply exactly.",
+    "Try it in 3 minutes: docs/JUDGES.md"
+   ]
+  }
+ }
 }

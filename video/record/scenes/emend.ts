@@ -263,14 +263,20 @@ export const emend: Record<string, Scene> = {
       const page = rec.page;
       await openDemo(rec);
       await openQueue(rec);
-      const c = card(page, '30 → 60');
+      const c = card(page, 'Gift cards');
+      rec.mark('card', await rec.focus(c, 'gift cards card', true));
+      await rec.hold(1500);
       await rec.click(c.getByRole('button', { name: 'Reject', exact: true }), 'Reject', { hold: 1000 });
-      const note = page.getByRole('textbox').last();
-      await rec.type(note, 'Keeping 45 seconds until the peak load test is repeated.', 30);
-      await rec.hold(600);
+      const note = page.locator('textarea[id$="reject-note"]');
+      await rec.type(note, 'Gift cards stay at 14 days: Legal approved the change for online orders only.', 45);
+      rec.mark('note');
+      await rec.hold(800);
       await rec.click(page.getByRole('button', { name: 'Confirm rejection', exact: true }), 'Confirm', { hold: 500 });
-      await page.getByText(/Rejected/).first().waitFor({ timeout: 60000 });
-      await rec.hold(2500);
+      await page.getByText(/Gift cards: the refund window is 14/).first().waitFor({ state: 'detached', timeout: 60000 }).catch(() => undefined);
+      await rec.hold(1500);
+      await rec.click(page.getByRole('tab', { name: /Recent decisions/ }), 'Recent decisions', { hold: 1000 });
+      rec.mark('rejected');
+      await rec.hold(3500);
     },
   },
 
