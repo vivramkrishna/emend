@@ -13,23 +13,25 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
 
 ## Do these in order
 
-1. **Rename the app in the developer console** (2 min, your click).
+1. ✅ **Done 14 Dec by Claude:** app renamed Emend, avatar and description set.
+   (Original step: **Rename the app in the developer console**.)
    developer.atlassian.com/console/myapps → **redline** → **Settings** → General settings → **Name**: `Emend` →
    optional **Change avatar**: upload `docs/images/app-avatar.png` → **Save changes**. The install page, the consent
    screen and Atlassian Administration → Connected apps all show this name; today they say "redline".
 
-2. **Say yes to the production deploy.** Claude runs `forge deploy -e production --non-interactive`. If the safety check
+2. ✅ **Done 14 Dec:** production 2.1.0 deployed. (Original step: **Say yes to the production deploy.**) Claude runs `forge deploy -e production --non-interactive`. If the safety check
    blocks Claude, run it yourself from the repo folder. Expect Ecoscanner tickets about a day later; the overrides are
    already in place, and Claude drafts the reply.
 
-3. **Say yes to the public GitHub repository** `vivramkrishna/emend` (MIT). Decide about history first: old versions of
+3. ✅ **Done 14 Dec:** history scrubbed, repo public, CI green. (Original step: **Say yes to the public GitHub repository**) `vivramkrishna/emend` (MIT). Decide about history first: old versions of
    PROJECT_STATUS.md in the commit history contain two of your Gmail addresses (removed from the current files) and one
    competitor note. Options: (a) publish as is; (b) Claude rewrites the history before the first push with
    `git filter-repo --replace-text` (commit hashes change; safe only because nothing is pushed yet and while no other
    session is editing this repo). Claude recommends (b). Commit author email is already public on the Plainsight repo.
    Then Claude runs `gh repo create vivramkrishna/emend --public --source=. --remote=origin --push`.
 
-4. **Turn on sharing and get the install link** (your clicks, after steps 2 and 3).
+4. **Turn on sharing and get the install link.** Claude filled the form; you press **Save changes**, tick
+   **Confluence** under "Install this app onto", and copy the link (the safety check stops Claude saving it).
    Console → Emend → **Distribution** → Edit → Distribution status **Sharing**; products **Confluence**; privacy
    policy URL `https://github.com/vivramkrishna/emend/blob/main/docs/PRIVACY.md`; support / contact
    `https://github.com/vivramkrishna/emend/issues` → Save → copy the **installation link** and send it to Claude.

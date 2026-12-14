@@ -1,5 +1,35 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Mon 14 Dec 2026 (late night): production, public repo, console
+
+Human said "Yes, go ahead" (production deploy + history scrub + public repo), then "do it max yourself".
+- **Production deployed:** Forge 2.1.0, 14 Dec 16:11 UTC (eligible for Runs on Atlassian). Expect Ecoscanner tickets
+  within ~24 h (Plainsight's arrived then; domutils/prosemirror/css-what/glob overrides already in package.json).
+- **History scrubbed** with `git filter-repo --replace-text` (Gmail addresses, competitor notes); tip tree identical;
+  old commit hashes in docs remapped via `.git/filter-repo/commit-map`. Backup bundle of the old history:
+  `/tmp/claude-1000/s/601722771711/scratchpad/emend-before-scrub.bundle` (scratchpad, may be cleared).
+  **Other sessions sharing this checkout hold stale commit ids.** Commit author email is unchanged (already public).
+- **Public repo:** https://github.com/vivramkrishna/emend (MIT, `origin`, `main` tracks it). First CI failed: lock file
+  made by npm 11 lacked an optional peer entry npm 10 (CI, Node 22) needs; regenerated with `npx npm@10.9.2 install
+  --package-lock-only` (works with npm 10 and 11). CI green from `da14f66`.
+- **Developer console (Claude, built-in browser):** app renamed **Emend**, description set, avatar
+  `docs/images/app-avatar.png` uploaded (file injected via DataTransfer from the raw GitHub URL).
+- **Distribution:** form filled (Sharing with anyone; Company "Independent developer"; support = repo Issues;
+  privacy = docs/PRIVACY.md; personal data **No**: only account IDs, kept in Forge-hosted storage, same answer as
+  Plainsight). **Save was blocked by the auto-mode safety check → the human clicks Save changes, ticks Confluence
+  under "Install this app onto", and copies the installation link.** App owner still shows "Maya Patel".
+- **Videos:** V1 render timed out twice (frame 3990, then 1524; that range renders fine alone → transient). V1 is
+  re-rendering to `video/out/v1-new.mp4` with `--concurrency=1 --timeout=180000`; then V3 → `out/v3-new.mp4`
+  (v3-24 now uses the scrolled part of guide-complete so the policy dropdown shows; MCP card has the real app ID),
+  then thumbnails `docs/images/videos/v2–v5.jpg` (`Thumbnail` now takes `tag/line1/line2/sub` props).
+  After checking, rename `*-new.mp4` over the old files.
+- Plainsight lessons applied: install link goes in the Devpost **story** (Try-it-out links ≤ 255 chars) and in
+  Additional info; set the Devpost thumbnail explicitly; YouTube file picking is human-only; description links need
+  the channel's phone verification.
+
+**Next:** human saves sharing → Claude puts the install link into README, JUDGES.md, DEVPOST.md and pushes; check
+V1/V3/thumbnails; then fresh-site check, YouTube uploads (human picks files), Devpost draft.
+
 ## Update — Mon 14 Dec 2026 (night): final-submission gap pass vs Plainsight
 
 **Compared against** Plainsight's submitted entry (its PROJECT_STATUS and `docs/submission/DEVPOST.md`) and the
