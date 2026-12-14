@@ -19,7 +19,7 @@ export type CardSpec =
   | { kind: 'source'; who: string; date: string; text: string; url: string };
 
 export type Shot =
-  | { clip: string; from?: ClipPoint; to?: ClipPoint; zoom?: 'auto' | 'none' | Box | string; maxRate?: number; split?: string }
+  | { clip: string; from?: ClipPoint; to?: ClipPoint; zoom?: 'auto' | 'none' | Box | string | { at: ClipPoint; box: Box }[]; maxRate?: number; split?: string }
   | { still: string; zoom?: Box; fit?: 'contain' | 'cover' }
   | { video: string; from?: number; to?: number; zoom?: Box; maxRate?: number; audio?: boolean }
   | { card: CardSpec }

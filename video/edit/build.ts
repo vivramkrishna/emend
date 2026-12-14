@@ -55,6 +55,8 @@ function zoomsFor(shot: Extract<Shot, { clip: string }>, log: ClipLog, from: num
   const vp = log.viewport;
   const z = shot.zoom ?? 'auto';
   if (z === 'none') return [{ t: 0, box: null }];
+  // Timed boxes: each takes over at its clip point (for tall panels the auto zoom can't frame).
+  if (Array.isArray(z)) return z.map((k, i) => ({ t: i === 0 ? 0 : Math.max(0, (resolvePoint(k.at, log, from) - from) / rate - 0.4), box: frameBox(k.box, vp, 300) }));
   if (typeof z === 'object') return [{ t: 0, box: frameBox(z, vp, 300) }];
   if (z !== 'auto') {
     const ev = log.events.find((e) => e.kind === 'marker' && e.name === z && e.box);

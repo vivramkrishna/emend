@@ -121,9 +121,29 @@
  },
  "v3-20": {
   "clip": "rovo",
-  "from": "ask-1.5",
+  "from": "ask-7",
   "to": "end",
-  "maxRate": 4
+  "maxRate": 4,
+  "zoom": [
+   {
+    "at": "start",
+    "box": {
+     "x": 1086,
+     "y": 640,
+     "width": 440,
+     "height": 200
+    }
+   },
+   {
+    "at": "answer-start-0.5",
+    "box": {
+     "x": 1066,
+     "y": 200,
+     "width": 480,
+     "height": 240
+    }
+   }
+  ]
  },
  "v3-21": {
   "term": {
@@ -135,7 +155,11 @@
     "tools: get-page-text \u00b7 suggest-page-edit",
     "       list-page-suggestions \u00b7 get-suggestion-status",
     "",
-    "no tool can accept, reject or apply"
+    "no tool can accept, reject or apply",
+    "",
+    "# live run, 14 Dec: PR diff \u2192 runbook page",
+    "suggest-page-edit  \"timeout is 30 seconds\" \u2192 \"timeout is 45 seconds\"",
+    "\u2190 status PENDING \u00b7 applied: false"
    ]
   }
  },
