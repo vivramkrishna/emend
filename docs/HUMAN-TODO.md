@@ -1,51 +1,72 @@
-# Human TODO
+# Human TODO: final submission
 
-Sources: plan §K.3, §M.1 and §N.2; REDLINE.md updates. Account and live-environment actions below remain human-owned.
+Rewritten 14 Dec 2026 for the final pass. Account, public and payment actions are yours; Claude does the rest after
+each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); target Sat 19 Dec. Judging runs
+5 Jan – 3 Feb 2027, so the install link and the production app must keep working until then.
 
-## Before any live test
+## Already settled
 
-- [ ] Provide npm registry access for dependencies and the Forge CLI.
-- [ ] Provide Atlassian network access. Complete `forge login` with the developer account. Keep tokens out of documentation and evidence.
-- [x] Approve and run `forge register`. _2026-12-04: done by the human in the terminal. App `1f3d684d-4616-4adb-a9f4-2ef170ae1c52`, name `redline` (private working name), new Developer Space "anything" (not "Vivek", which Plainsight uses). Usage and billing for this app go to that space._
-- [ ] Provide a Confluence test site and a separate test space. Add Rovo for agent tests. Approve the development install and its scopes. Complete each user's one-time access consent.
-- [ ] Provide a second real test user for S2 and S3. That user must be able to sign in, publish an interleaved edit and leave an unpublished draft.
-- [x] Enable external MCP before S5 or LT-21: Atlassian Administration → Apps → Sites → site → Connected apps → app → tools. This is an explicit admin action. Done 4 Dec on one-atlas-xqoh, with the human's approval; disabled again after LT-21 passed (re-enable before an MCP demo).
-- [x] OAuth sign-in for the Claude Code `redline` MCP server: run `claude` in this folder, then `/mcp` → redline → Authenticate (human only). Done 4 Dec; status Connected. The human removed the server after LT-21 passed; re-add it to rerun.
-- [ ] Coordinate S0–S7 on the test site. Create S1 fixtures in the editor. Record actual results in VERIFY-LOG. Hold G1 using S1, S2 and S4 evidence; the old calendar is no longer current.
+- Name **Emend** (was Redline). Category **Apps for Software Teams**, single bonus **Best app with Atlassian MCP** (D-45).
+- Development 2.16.x deployed and installed on `one-atlas-xqoh`; external MCP tools enabled; live Claude Code run (V-051).
+- Videos V1–V5 rendered (`video/out/`), README screenshots, 3:2 thumbnail, SECURITY.md, PRIVACY.md, paste-ready
+  [DEVPOST.md](submission/DEVPOST.md), [YOUTUBE.md](submission/YOUTUBE.md). `npm audit`: 0 (overrides incl. domutils ^4.1.2).
 
-- [ ] Upgrade the Forge CLI to 16.x (`npm install -g @forge/cli@latest`; 14.2 is installed). Then uncomment `app.rovo` in `manifest.yml` (required for `rovo:mcp` from 5 Jan 2027) and run `forge lint` (DECISIONS D-23).
-- [x] After `forge register`, `forge lint` can run fully. _2026-12-04: "No issues found" after fixing the byline `viewportSize`._
-- [ ] Approve the development deploy (`npm run deploy:dev`) and install on `one-atlas-xqoh.atlassian.net` (Confluence, development environment).
+## Do these in order
 
-## Before submission
+1. **Rename the app in the developer console** (2 min, your click).
+   developer.atlassian.com/console/myapps → **redline** → **Settings** → General settings → **Name**: `Emend` →
+   optional **Change avatar**: upload `docs/images/app-avatar.png` → **Save changes**. The install page, the consent
+   screen and Atlassian Administration → Connected apps all show this name; today they say "redline".
 
-- [ ] Pick and check a new name before any video, public repository or public release. Check the Codegeist field, Marketplace and trademarks. Update the display-name constant and public copy through the implementation owner.
-- [ ] Approve the first production deploy.
-- [ ] Enable Sharing in the developer console. Create the install link and replace `<INSTALL_LINK>` in JUDGES.md. Generating a new link disables the old one; approve regeneration separately.
-- [ ] Provide a fresh site for LT-30. Follow JUDGES.md exactly and document any extra steps.
-- [ ] Confirm release checks in plan §M.5, including demo removal, scope review and limitations. Resolve failed tests or record real blockers.
-- [ ] Audit secrets and private research notes before approving creation of a public GitHub repository. Default license: MIT.
-- [ ] Record and host the demo video using VIDEO-SCRIPT.md. Show only live-passed behavior and measured results. Review the final name, links and captions.
-- [ ] Confirm eligibility and substantial difference from the other entries before submitting.
-- [ ] Approve and complete Devpost submission with the category, selected bonus, video, install link and repository link. The plan's deadline is 22 December 2026, 12:00 PT (23 December, 01:30 IST).
-- [ ] If Marketplace submission is later chosen, approve it explicitly. It is cut from MVP. Use a separate app registration and licensed copy; never license the install-link app.
+2. **Say yes to the production deploy.** Claude runs `forge deploy -e production --non-interactive`. If the safety check
+   blocks Claude, run it yourself from the repo folder. Expect Ecoscanner tickets about a day later; the overrides are
+   already in place, and Claude drafts the reply.
 
-## Open decisions
+3. **Say yes to the public GitHub repository** `vivramkrishna/emend` (MIT). Decide about history first: old versions of
+   PROJECT_STATUS.md in the commit history contain two of your Gmail addresses (removed from the current files) and one
+   competitor note. Options: (a) publish as is; (b) Claude rewrites the history before the first push with
+   `git filter-repo --replace-text` (commit hashes change; safe only because nothing is pushed yet and while no other
+   session is editing this repo). Claude recommends (b). Commit author email is already public on the Plainsight repo.
+   Then Claude runs `gh repo create vivramkrishna/emend --public --source=. --remote=origin --push`.
 
-- [ ] Q-2 — Business Teams or Software Teams? Default: **Business Teams**.
-- [ ] Q-3 — Page editors or owner-only review? Default: **page editors**.
-- [ ] Q-4 — Use public Apache Confluence pages for benchmarking? Default: **no; synthetic fixtures only**. Public text needs a license check before reuse.
-- [ ] Q-5 — Reuse `one-atlas-xqoh` in a separate space? Default: **yes, space `REDLINE`**. Leave other apps and their data untouched.
-- [ ] Q-6 — Publish a public GitHub repository under MIT? Default: **yes, after a secrets and notes audit**. Exclude private research notes. This default does not perform the public account action.
-- [ ] Q-7 — Choose the public name. The original plan default was **keep Redline as a working name and check Marketplace and trademarks before the video**. REDLINE.md supersedes that: **rename before any public release or video**.
-- [ ] Q-8 — Confirm age of majority, eligible residence, no Atlassian/Devpost employment conflict and a substantially different entry. Default: **human confirmation is required before submission**.
-- [ ] D-16 — Reconfirm the bonus at G2, before M4. Working default: **MCP**.
+4. **Turn on sharing and get the install link** (your clicks, after steps 2 and 3).
+   Console → Emend → **Distribution** → Edit → Distribution status **Sharing**; products **Confluence**; privacy
+   policy URL `https://github.com/vivramkrishna/emend/blob/main/docs/PRIVACY.md`; support / contact
+   `https://github.com/vivramkrishna/emend/issues` → Save → copy the **installation link** and send it to Claude.
+   Claude puts it in README, JUDGES.md and DEVPOST.md (it must be in the repo, not only in a git-ignored file).
 
-Q-1 is already answered by the agreed project order. It does not need another decision here.
+5. **Fresh-site check** (LT-30). Give Claude a Confluence Cloud site that has never had Emend (a free site works; a
+   site holds only one environment of an app, so not `one-atlas-xqoh`). Sign in there in the built-in browser and do
+   the install click yourself. Claude then follows JUDGES.md exactly as a judge, times it, and logs the result.
 
-## Added 4 Dec (evening)
+6. **Upload the videos to YouTube** with the titles, descriptions and settings in
+   [YOUTUBE.md](submission/YOUTUBE.md). **V1 must be Public** (Devpost refuses unlisted). Upload each `.srt`.
+   Send Claude the five links.
 
-- [ ] **Forge CLI 16 login** (D-37): run `npm i -g @forge/cli@16`, then `forge login` (enter your own API token; never paste it in chat). Then uncomment `app.rovo` in `manifest.yml`, run `forge lint` and `npm run deploy:dev`. Required for `rovo:mcp` apps from 5 Jan 2027.
-- [ ] Choose the product name (D-18) before the video and any public repo. _2026-12-05: Codex's top 3 are Amendlet, LineAssent and PassagePatch (see PROJECT_STATUS)._
-- [x] Accept the Confluence invite sent to `<viewer Gmail alias of the site owner>` and finish sign-up (password and email code are yours), so the viewer-only test LT-07 can run.
-- [ ] Decide on the public repo, licence and Devpost submission (not done on your behalf: they are public and hard to undo).
+7. **Say yes to the final docs push.** Claude replaces `{{…}}` placeholders and "coming soon" in README, VIDEOS.md and
+   DEVPOST.md, then pushes.
+
+8. **Devpost** (codegeist2026.devpost.com). With your yes, Claude fills the draft with you from DEVPOST.md, field by
+   field. Yours: submitter type, country, province ("N/A"), organization ("N/A" if none), survey ratings, eligibility
+   checkboxes, and the final **Submit**. Claude never presses Submit.
+
+9. **Pre-submit check** (Claude, after step 8): preview page renders, V1 plays, install link opens the consent page,
+   gallery images and repo links resolve.
+
+## Your decisions
+
+- **Developer name.** The console shows the app owner as **Maya Patel** (your account's public name, changed for the
+  demos). The install page and consent screen may show it too. Options: change the account's public name back before
+  step 4 (the rendered videos keep the demo name; nothing needs re-recording), or leave it. The same account owns
+  Plainsight, whose Marketplace identity check is still pending, so a real name is the safer choice.
+- **Eligibility** (Q-8): age of majority, eligible residence, no Atlassian/Devpost employment conflict, and Emend is
+  substantially different from your other entries (Plainsight: Business Teams, hidden-text safety; Emend: Software
+  Teams, reviewed edits).
+- **Marketplace**: not pursued (the single bonus is MCP). Revisit only after the deadline.
+
+## Earlier items (done or superseded)
+
+- [x] npm and Atlassian network access, `forge login`, Forge CLI 16, `app.rovo` in the manifest.
+- [x] Test site `one-atlas-xqoh`, space SAT, development install and consent, second (view-only) user for LT-07.
+- [x] Name chosen (Emend), category and bonus chosen, secrets and private-notes audit (REDLINE*.md never tracked).
+- [ ] S2 interleaved edit by a second editor at the same moment: still not tested live; DEVPOST lists it under "What's next".
