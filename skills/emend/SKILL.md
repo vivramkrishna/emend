@@ -12,7 +12,7 @@ Propose only the changes the user requested. **Never claim an edit was applied; 
 A site admin must enable external tools under Atlassian Administration → Apps → Sites → site → Connected apps → Emend → tools. For Claude Code:
 
 ```bash
-claude mcp add --transport http emend https://mcp.atlassian.com/forge/<APP_UUID>
+claude mcp add --transport http emend https://mcp.atlassian.com/forge/1f3d684d-4616-4adb-a9f4-2ef170ae1c52
 ```
 
 Then use `/mcp` to authorize. Development installs add `_development` to tool names, for example `suggest-page-edit_development`. Use the names exposed by the connection. Interactive Rovo can also invoke these actions; automation-rule agents cannot invoke the CREATE action.

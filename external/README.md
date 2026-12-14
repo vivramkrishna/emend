@@ -14,7 +14,7 @@ Emend's four tools are exposed through the Atlassian MCP server (`rovo:mcp`). No
 2. Add the server and sign in:
 
    ```bash
-   claude mcp add --transport http emend https://mcp.atlassian.com/forge/<APP_UUID>
+   claude mcp add --transport http emend https://mcp.atlassian.com/forge/1f3d684d-4616-4adb-a9f4-2ef170ae1c52
    ```
 
    Then run `/mcp` and authorize. A development install names its tools with a `_development` suffix.

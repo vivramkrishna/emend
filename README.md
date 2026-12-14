@@ -89,7 +89,7 @@ Live frames from the demo site, 13 Dec 2026 (development install, [VERIFY-LOG V-
 - **MCP clients:** a site admin enables the app's tools (Atlassian Administration → Connected apps → Emend). Then:
 
   ```bash
-  claude mcp add --transport http emend https://mcp.atlassian.com/forge/<APP_UUID>
+  claude mcp add --transport http emend https://mcp.atlassian.com/forge/1f3d684d-4616-4adb-a9f4-2ef170ae1c52
   ```
 
   The agent skill is in [skills/emend/SKILL.md](skills/emend/SKILL.md).

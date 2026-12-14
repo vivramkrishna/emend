@@ -58,12 +58,12 @@ Back in **Settings → Emend**, choose a space under **Live check** and select *
 7. refuses the competing suggestion as a Conflict,
 8. moves the scratch page to the trash.
 
-It reports **N of N checks passed** on your site.
+It reports **10 of 10 checks passed** on your site.
 
 ## MCP clients (optional)
 
 1. A site admin enables the app's tools: **Atlassian Administration → Apps → Sites → your site → Connected apps → Emend → expose tools to MCP-compatible apps**.
-2. In Claude Code: `claude mcp add --transport http emend https://mcp.atlassian.com/forge/<APP_UUID>`, then `/mcp` to sign in.
+2. In Claude Code: `claude mcp add --transport http emend https://mcp.atlassian.com/forge/1f3d684d-4616-4adb-a9f4-2ef170ae1c52`, then `/mcp` to sign in.
 3. Ask it to use `get-page-text` and then `suggest-page-edit` with a short exact quote, a replacement, a reason and an evidence link. Review the result in the page's queue.
 
 ## Clean up
