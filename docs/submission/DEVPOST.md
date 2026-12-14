@@ -57,7 +57,7 @@ Atlassian Forge, Confluence Cloud REST v2, Forge SQL, Rovo, Model Context Protoc
 
 `rovo:mcp` exposes `get-page-text`, `suggest-page-edit`, `list-page-suggestions` and `get-suggestion-status`. With external tools enabled by an admin, Claude Code proposed a change with a pull-request link as evidence, and it waited in the page's queue for a person (V-020). No tool can accept, reject or apply. A reusable agent skill is in [skills/emend/SKILL.md](../../skills/emend/SKILL.md).
 
-For coding agents there is [external/](../../external/README.md): a Claude Code command, `/emend-docs-from-pr <PR> <page URL>`, that reads a pull request, finds the sentences it made wrong on a Confluence page and proposes each fix with the PR as evidence; and an example hook that blocks direct page edits through Atlassian's own MCP tools and sends Claude Code to Emend instead. <!-- TODO: cite the live run of the command (VERIFY-LOG) before submitting; until then this sentence describes the files only. -->
+For coding agents there is [external/](../../external/README.md): a Claude Code command, `/emend-docs-from-pr <PR> <page URL>`, that reads a pull request, finds the sentences it made wrong on a Confluence page and proposes each fix with the PR as evidence; and an example hook that blocks direct page edits through Atlassian's own MCP tools and sends Claude Code to Emend instead. We ran the command live from Claude Code over Atlassian's MCP server (VERIFY-LOG V-051): given a branch that raised a gateway timeout from 30s to 45s and the runbook page, it proposed exactly one fix, Emend returned it as pending, and the page did not change until a reviewer acted. The hook is covered by tests, not yet by a live run.
 
 ## Links
 
