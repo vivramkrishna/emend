@@ -12,6 +12,8 @@
 - Recorded: reject-note (rejects "Gift cards 14 → 30" with a note; the earlier failed take rejected the 30 → 60 Conflict with note "."), recent, withdraw, composer, composer-code-refusal, stale-preview. Recording now: rovo, queue-agent-card, batch-preview, live-check, guide-complete, native-comment.
 - Note: recorded video lags logged events by up to ~10 s when the machine is loaded; cut shots on markers with slack.
 
+**Blocked (network, 14 Dec ~12:10):** the machine moved to Wi-Fi "_Stonehenge International", whose DNS (OpenDNS 208.67.222.222/220.220) answers the Forge CDN host of Emend's **settings** iframe (`*.cdn.prod.atlassian-dev.net`) with the Umbrella block page 146.112.61.110 → TLS fails, settings spins forever (Plainsight's console and Emend's byline queue still load). Not an app bug; redeploying didn't change it. Do not bypass the network's filter; needs a different network (the human's choice). Scenes blocked by it: live-check, guide-complete. batch-preview failed only because one Ready suggestion was left (Rovo's whole-sentence quote crossed a highlight edge → UNSUPPORTED, correctly refused; Gift cards was rejected): re-seed or add a second Ready suggestion before re-recording.
+
 **Next action:** after the human's `/mcp` sign-in: `claude -p "<command text with args>" --allowedTools mcp__emend__…_development,Bash(git diff:*),Bash(git log:*)` against page 17760280 → log V-051; then screenshots 01/07/08, build + render V5, V2, V3, V1 one at a time.
 
 ## Update — Sun 13 Dec 2026: installed on one-atlas-xqoh (dev), live judge path verified, security fix, contract gaps closed
