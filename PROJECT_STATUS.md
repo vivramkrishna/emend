@@ -1,5 +1,18 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Mon 14 Dec 2026 (afternoon): live PR run passed, every scene recorded, screenshots done
+
+**State:** on the "Venk" hotspot (no DNS filter; Emend UI loads). Development deployed with the new guide prompt and word-boundary card context.
+
+**Done:**
+- **V-051 PASS** — `/emend-docs-from-pr` run headless from Claude Code over external MCP against page 17760280: one suggestion "timeout is 30 seconds" → "45 seconds", PENDING/ANCHORED, page still v1; queue card shows "via Claude Code (declared by agent) for Maya Patel". Kept pending for the video. The human's OAuth sign-in is stored under the server name **`redline`** (home-folder config), not `emend`; the run used `--mcp-config` naming it `redline`, tools `mcp__redline__*_development`.
+- Command now calls `list-page-suggestions` first (the agent asked for it). Card context cut mid-word fixed (`Diff.tsx` CONTEXT 55 < engine 60). (`d15a9b2`)
+- Guide's Rovo prompt (`src/service/guide.ts` AGENT_PROMPT, JUDGES.md) is now a specific change with evidence ("…gateway timeout to 90 seconds in https://example.com/payments/pull/512. Suggest that fix on this page."). The old "clearer wording" prompt made Rovo quote a whole sentence across a highlight (correctly refused). The 60-second version of this prompt was tested live with a ready suggestion; the 90-second wording itself is not yet run.
+- Rovo duplicate (45 → 60) withdrawn; **all scenes recorded**: rovo, queue-agent-card, batch-preview, live-check, guide-complete (recorder's settings wait no longer needs the guide expanded; scene expands it).
+- Screenshots `docs/images/01-composer.jpg`, `07-live-check.jpg`, `08-code-refusal.jpg` cut from 4K clips; all 8 README images exist.
+
+**Next:** build + render V5, V2, V3 (one at a time, `--concurrency=2`), then show the human V1's script before V1. Then feature inventory (§4B/§4C), SECURITY.md, design pass, and the remaining items that need the human's yes (prod deploy, install link, public repo, Devpost draft).
+
 ## Update — Mon 14 Dec 2026: network back, deployed 2.16.x, typing bug fixed, MCP tools enabled, recording
 
 **State:** Development 2.16.x deployed and installed on one-atlas-xqoh (auto-updated, no new scopes). Cause of 13 Dec outage: the Wi-Fi lost its IPv4 lease (only IPv6 worked; Atlassian/GitHub are IPv4-only). Demo page is **18022401** (17694721 is the one trashed in V-048).
