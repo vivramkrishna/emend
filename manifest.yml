@@ -71,11 +71,9 @@ modules:
       function: agent-suggest
       actionVerb: CREATE
       description: >-
-        Proposes replacing exact text on a Confluence page. Creates a suggestion
-        that a page editor must review and accept. Never edits the page. If the
-        text appears more than once it returns AMBIGUOUS with candidates and the
-        pageVersion they were read at; call again with occurrence and that
-        pageVersion.
+        Proposes replacing exact text on a Confluence page; a page editor must
+        review and accept it. Never edits the page. On AMBIGUOUS it returns
+        candidates and pageVersion; call again with occurrence and pageVersion.
       inputs:
         pageId:
           title: Page ID
