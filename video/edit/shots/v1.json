@@ -1,5 +1,5 @@
 {
- "v1-01": {"clip": "demo-page", "from": "page-1", "to": "phrase+2.5", "zoom": "page"},
+ "v1-01": {"clip": "demo-page", "from": "page-1", "to": "phrase+2.5", "zoom": {"x": 640, "y": 250, "width": 600, "height": 250}},
  "v1-02": {"card": {"kind": "statement", "lines": ["Someone *notices*.", "What can they do today?"]}},
  "v1-03": {"clip": "native-comment", "from": "selection-1", "to": "typed+2", "zoom": {"x": 675, "y": 300, "width": 620, "height": 250}},
  "v1-04": {"card": {"kind": "list", "title": "Now add AI agents", "items": ["Rovo, Claude Code and MCP clients can change pages as the person who asked", "\"Update the runbook from this PR\": written straight to the page, unreviewed", "…or left as a chat reply nobody applies"]}},
@@ -19,7 +19,7 @@
  "v1-18": {"diagram": "boundary"},
  "v1-19": {"card": {"kind": "scoreboard", "title": "Proof", "rows": [{"label": "Incorrect edits, frozen holdout (100 synthetic pages)", "value": "0", "tone": "good"}, {"label": "Missed refusals, holdout", "value": "0/55", "tone": "good"}, {"label": "Live: double click on Apply", "value": "1 version", "tone": "good"}, {"label": "Live: view-only user", "value": "can't apply", "tone": "good"}]}},
  "v1-20": {"clip": "settings-guide", "from": "guide-0.5", "to": "end", "maxRate": 2},
- "v1-21": {"clip": "live-check", "from": "click#3-0.5", "to": "end", "maxRate": 3},
+ "v1-21": {"clip": "live-check", "from": "click#3-0.5", "to": "end", "maxRate": 5, "hold": 2.5, "zoom": [{"at": "start", "box": {"x": 352, "y": 640, "width": 640, "height": 180}}, {"at": "result+4", "box": {"x": 344, "y": 300, "width": 640, "height": 340}}]},
  "v1-22": {"card": {"kind": "list", "title": "Known limits", "items": ["Guards edits made through Emend, not direct edits", "Edits stay within one paragraph, list item, heading or table cell", "Macros, code blocks and mentions are refused, not guessed"]}},
  "v1-23": {"card": {"kind": "end", "title": "Emend", "lines": ["Suggest it. Preview it. Apply exactly.", "Try it in 3 minutes: docs/JUDGES.md"]}}
 }

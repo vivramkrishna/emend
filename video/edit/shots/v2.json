@@ -9,6 +9,6 @@
  "v2-08": { "clip": "queue-conflict", "from": "conflict-0.5", "to": "end" },
  "v2-09": { "clip": "composer-code-refusal", "from": "selection-0.5", "to": "end", "maxRate": 2.5 },
  "v2-10": { "clip": "rovo", "from": "ask-7", "to": "end", "maxRate": 4, "zoom": [{"at": "start", "box": {"x": 1086, "y": 640, "width": 440, "height": 200}}, {"at": "answer-start-0.5", "box": {"x": 1066, "y": 200, "width": 480, "height": 240}}] },
- "v2-11": { "clip": "live-check", "from": "click#3-0.5", "to": "end", "maxRate": 3 },
+ "v2-11": { "clip": "live-check", "from": "click#3-0.5", "to": "end", "maxRate": 5, "hold": 2.5, "zoom": [{"at": "start", "box": {"x": 352, "y": 640, "width": 640, "height": 180}}, {"at": "result+4", "box": {"x": 344, "y": 300, "width": 640, "height": 340}}] },
  "v2-12": { "clip": "guide-complete", "from": "guide-0.5", "to": "policy", "maxRate": 2, "zoom": [{"at": "start", "box": {"x": 480, "y": 200, "width": 760, "height": 330}}] }
 }

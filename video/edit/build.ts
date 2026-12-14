@@ -112,6 +112,7 @@ function main(video: string) {
         let rate = Math.min(Math.max(seg / duration, 1), shot.maxRate ?? 3);
         if (seg / rate > duration) duration = seg / rate;
         rate = Math.round(rate * 100) / 100;
+        duration += shot.hold ?? 0; // seconds on the clip's last (frozen) frame, e.g. to read a result
         scene.duration = duration;
         scene.clip = { src: `clips/${shot.clip}.mp4`, from, to, rate, zooms: zoomsFor(shot, log, from, to, rate), viewport: log.viewport };
       }
