@@ -268,7 +268,7 @@ export const emend: Record<string, Scene> = {
       const note = page.getByRole('textbox').last();
       await rec.type(note, 'Keeping 45 seconds until the peak load test is repeated.', 30);
       await rec.hold(600);
-      await rec.click(page.getByRole('button', { name: /^Reject/ }).last(), 'Reject', { hold: 500 });
+      await rec.click(page.getByRole('button', { name: 'Confirm rejection', exact: true }), 'Confirm', { hold: 500 });
       await page.getByText(/Rejected/).first().waitFor({ timeout: 60000 });
       await rec.hold(2500);
     },

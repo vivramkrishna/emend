@@ -106,15 +106,18 @@ function App() {
       {error?.fields?.occurrence ? <Text color="color.text.danger">{error.fields.occurrence}</Text> : null}
       {error?.fields?.quote ? <Text color="color.text.danger">{error.fields.quote}</Text> : null}
       <Label labelFor="replacement">Replace with (required)</Label>
-      <Textfield id="replacement" isRequired maxLength={2000} value={replacement} isDisabled={busy} isInvalid={!!(error?.fields?.replacement || (replacementError && replacement !== view.quote))} onChange={(e) => setReplacement(e.target.value)} />
+      {/* Inputs are uncontrolled (defaultValue + onChange): with value={…}, keys typed faster than the bridge round trip
+          were overwritten (same race as the queue's rejection note, 14 Dec). defaultValue restores the text if the form
+          remounts, e.g. after a failed refresh and "Try again"; it also shows the selected text the replacement starts from. */}
+      <Textfield id="replacement" defaultValue={replacement} isRequired maxLength={2000} isDisabled={busy} isInvalid={!!(error?.fields?.replacement || (replacementError && replacement !== view.quote))} onChange={(e) => setReplacement(e.target.value)} />
       {error?.fields?.replacement ? <Text color="color.text.danger">{error.fields.replacement}</Text> : replacementError && replacement !== view.quote ? <Text color="color.text.danger">{replacementError}</Text> : null}
       {diff ? <Stack space="space.050"><Text size="small" color="color.text.subtle">Change</Text><ChangeLine change={{ contextBefore: diff.before, removed: diff.removed, inserted: diff.inserted, contextAfter: diff.after }} /></Stack> : null}
       <Label labelFor="reason">Reason (required)</Label>
-      <TextArea id="reason" isRequired maxLength={500} minimumRows={2} resize="vertical" value={reason} isDisabled={busy} isInvalid={!!(error?.fields?.reason || reasonError)} placeholder="Why is this change needed?" onChange={(e) => setReason(e.target.value)} />
+      <TextArea id="reason" defaultValue={reason} isRequired maxLength={500} minimumRows={2} resize="vertical" isDisabled={busy} isInvalid={!!(error?.fields?.reason || reasonError)} placeholder="Why is this change needed?" onChange={(e) => setReason(e.target.value)} />
       {error?.fields?.reason ? <Text color="color.text.danger">{error.fields.reason}</Text> : reasonError ? <Text color="color.text.danger">{reasonError}</Text> : null}
       {showEvidence || evidenceUrl || error?.fields?.evidenceUrl ? <>
         <Label labelFor="evidence">Evidence link (optional)</Label>
-        <Textfield id="evidence" maxLength={2048} value={evidenceUrl} isDisabled={busy} isInvalid={!!(error?.fields?.evidenceUrl || evidenceError)} placeholder="https://… ticket, pull request or decision page" onChange={(e) => setEvidenceUrl(e.target.value)} />
+        <Textfield id="evidence" defaultValue={evidenceUrl} maxLength={2048} isDisabled={busy} isInvalid={!!(error?.fields?.evidenceUrl || evidenceError)} placeholder="https://… ticket, pull request or decision page" onChange={(e) => setEvidenceUrl(e.target.value)} />
         {error?.fields?.evidenceUrl ? <Text color="color.text.danger">{error.fields.evidenceUrl}</Text> : evidenceError ? <Text color="color.text.danger">{evidenceError}</Text> : null}
       </> : null}
       {busy ? <Loading label="Saving suggestion…" /> : null}

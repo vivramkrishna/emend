@@ -319,7 +319,9 @@ function App() {
   function rejectForm(ids: string[]) {
     return <Stack space="space.100">
       <Label labelFor="reject-note">{ids.length === 1 ? 'Rejection note (optional, shown to the author)' : `Note for all ${ids.length} (optional, shown to the authors)`}</Label>
-      <TextArea id="reject-note" value={note} maxLength={500} isDisabled={busy} onChange={(e) => setNote(e.target.value)} />
+      {/* Uncontrolled: the form mounts empty each time it opens. With value={note}, keys typed faster than the bridge
+          round trip were overwritten (30 ms/key kept only the last character, seen live 14 Dec). */}
+      <TextArea id="reject-note" defaultValue={note} maxLength={500} isDisabled={busy} onChange={(e) => setNote(e.target.value)} />
       {note.length > 450 ? <Text size="small">{500 - note.length} characters left</Text> : null}
       <ButtonGroup>
         <Button appearance="danger" isDisabled={busy || note.length > 500} onClick={() => rejectNow(ids)}>{ids.length === 1 ? 'Confirm rejection' : `Reject ${ids.length}`}</Button>
