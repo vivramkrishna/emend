@@ -3,7 +3,7 @@
 import type { Locator, Page } from 'playwright';
 import { SITE } from '../browser';
 import type { Rec } from '../kit';
-import { askRovo, dismissNoise, openPage, openRovo } from './common';
+import { askRovo, dismissNoise, openPage, openRovo, rovoPanelBox } from './common';
 
 type Scene = { url?: string; run: (rec: Rec) => Promise<string | void> };
 
@@ -436,16 +436,22 @@ export const emend: Record<string, Scene> = {
       const page = rec.page;
       await openDemo(rec);
       await openRovo(rec, 'Emend Copy Editor');
-      const answer = await askRovo(rec, 'Suggest a clearer wording for the payments runbook paragraph on this page. Do not change anything else.', 180000);
-      await rec.hold(2500);
-      // The agent may ask before it calls suggest-page-edit; confirm once if it does.
-      const confirm = page.getByRole('button', { name: /^(Confirm|Allow|Yes)/ }).last();
-      if (await confirm.isVisible().catch(() => false)) {
-        await rec.click(confirm, 'Confirm', { hold: 1000 });
-        await page.waitForTimeout(20000);
+      // A specific change with evidence (the agent passes the link as evidenceUrl), not an open-ended rewrite.
+      let answer = await askRovo(rec, 'Payments raised the gateway timeout to 60 seconds in https://example.com/payments/pull/512. Suggest that fix on this page.', 180000);
+      await rec.hold(2000);
+      // The agent asks before it calls suggest-page-edit (and again if it retries); confirm up to twice and wait for it to finish.
+      for (let round = 0; round < 2; round++) {
+        const confirm = page.getByRole('button', { name: /^(Confirm|Allow|Yes)/ }).last();
+        if (!(await confirm.isVisible().catch(() => false)) || !(await confirm.isEnabled().catch(() => false))) break;
+        await rec.click(confirm, 'Confirm', { hold: 800 });
+        const deadline = Date.now() + 120000;
+        await page.waitForTimeout(3000);
+        while (Date.now() < deadline && (await page.getByText('Stop generating').first().isVisible().catch(() => false))) await page.waitForTimeout(500);
+        await page.waitForTimeout(2000);
       }
-      rec.mark('done');
-      await rec.hold(3000);
+      rec.mark('done', rovoPanelBox(page));
+      answer = await page.evaluate(() => document.body.innerText.slice(-3000));
+      await rec.hold(3500);
       return answer;
     },
   },
