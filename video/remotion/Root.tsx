@@ -3,7 +3,7 @@ import React from 'react';
 import { Composition, staticFile } from 'remotion';
 import type { Timeline } from '../edit/types';
 import { VideoFromTimeline } from './Video';
-import { Thumbnail } from './Thumbnail';
+import { Thumbnail, Thumbnail3x2 } from './Thumbnail';
 
 const EMPTY: Timeline = { video: '', title: '', fps: 30, width: 1920, height: 1080, duration: 1, scenes: [] };
 const VIDEOS = ['v1', 'v2', 'v3', 'v4', 'v5'];
@@ -27,5 +27,6 @@ export const RemotionRoot: React.FC = () => (
       />
     ))}
     <Composition id="Thumbnail" component={Thumbnail} width={1920} height={1080} fps={30} durationInFrames={1} />
+    <Composition id="Thumbnail3x2" component={Thumbnail3x2} width={1500} height={1000} fps={30} durationInFrames={1} />
   </>
 );
