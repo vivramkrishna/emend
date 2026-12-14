@@ -177,12 +177,24 @@
  "v3-24": {
   "clip": "guide-complete",
   "from": "policy-0.5",
-  "to": "overview"
+  "to": "overview",
+  "zoom": {
+   "x": 352,
+   "y": 780,
+   "width": 700,
+   "height": 80
+  }
  },
  "v3-25": {
   "clip": "guide-complete",
   "from": "overview-0.5",
-  "to": "end"
+  "to": "end",
+  "zoom": {
+   "x": 352,
+   "y": 440,
+   "width": 700,
+   "height": 200
+  }
  },
  "v3-26": {
   "card": {
