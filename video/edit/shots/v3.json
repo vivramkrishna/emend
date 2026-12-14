@@ -150,7 +150,7 @@
    "title": "Claude Code \u00b7 MCP (after an admin enables the app's tools)",
    "lines": [
     "$ claude mcp add --transport http emend \\",
-    "    https://mcp.atlassian.com/forge/<APP_UUID>",
+    "    https://mcp.atlassian.com/forge/1f3d684d-4616-4adb-a9f4-2ef170ae1c52",
     "",
     "tools: get-page-text \u00b7 suggest-page-edit",
     "       list-page-suggestions \u00b7 get-suggestion-status",
@@ -176,18 +176,18 @@
  },
  "v3-24": {
   "clip": "guide-complete",
-  "from": "policy-0.5",
-  "to": "overview",
+  "from": "overview-0.3",
+  "to": "overview+1.8",
   "zoom": {
    "x": 352,
-   "y": 780,
+   "y": 280,
    "width": 700,
-   "height": 80
+   "height": 150
   }
  },
  "v3-25": {
   "clip": "guide-complete",
-  "from": "overview-0.5",
+  "from": "overview+1.8",
   "to": "end",
   "zoom": {
    "x": 352,
