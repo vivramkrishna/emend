@@ -1,5 +1,29 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Mon 14 Dec 2026 (night): final-submission gap pass vs Plainsight
+
+**Compared against** Plainsight's submitted entry (its PROJECT_STATUS and `docs/submission/DEVPOST.md`) and the
+Loose Ends final-submission prompt (`~/Work/code/share_prompts/looseends-final-submission-prompt.md`, read only).
+
+**Done tonight (committed):**
+- DEVPOST.md rewritten paste-ready in Devpost's field order (pitch, gallery order + captions, Try-it links, Additional
+  info: install link, testing steps, technology explanation, why this category, Forge experience, AI tools, MCP bonus).
+  Every cited V-row re-checked PASS. Placeholders: `{{INSTALL_LINK}}`, `{{YOUTUBE_V1}}`, `{{YOUTUBE_V2}}`, `{{YOUTUBE_PLAYLIST}}`.
+- YOUTUBE.md upload kit (titles, descriptions, chapters from the timelines); VIDEOS.md table updated.
+- 3:2 thumbnail `docs/images/video-thumbnail-3x2.jpg` (Remotion `Thumbnail3x2`); console avatar `docs/images/app-avatar.png`.
+- Public-repo prep: personal Gmail addresses removed from PROJECT_STATUS/HUMAN-TODO; D-45 rationale without competitor
+  notes; real app ID in every MCP setup line; JUDGES "10 of 10". History still has the emails + one competitor note:
+  human decides (HUMAN-TODO step 3, Claude recommends `git filter-repo --replace-text` before the first push).
+- HUMAN-TODO rewritten as the ordered final checklist (console rename → prod deploy → public repo → sharing/install
+  link → fresh-site check → YouTube → docs push → Devpost → pre-submit check).
+- Developer console (read only, built-in browser): app still named **redline**, avatar "R", owner **Maya Patel**,
+  Distribution **Not sharing**, 1 installation. Rename path: Settings → General settings → Name.
+- Renders: the earlier V1/V3 re-render chain died (V1 timeout under load from another project's render; V3 killed with
+  the session). A waiter using `pgrep -f "remotion render"` matched itself and never started: use
+  `pgrep -f "bin/[r]emotion render"`. V1 then V3 now rendering with `--timeout=120000`.
+
+**Not done / blocked on the human:** steps 1–9 in docs/HUMAN-TODO.md; S2 live test (second editor) still open.
+
 ## Update — Mon 14 Dec 2026 (afternoon): live PR run passed, every scene recorded, screenshots done
 
 **State:** on the "Venk" hotspot (no DNS filter; Emend UI loads). Development deployed with the new guide prompt and word-boundary card context.
