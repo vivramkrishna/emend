@@ -30,7 +30,8 @@ async function openDemo(rec: Rec): Promise<void> {
 }
 
 async function settingsReady(page: Page): Promise<void> {
-  await page.getByText('Try Emend in 3 minutes').first().waitFor({ timeout: 90000 });
+  // The guide may be collapsed ("Show the 3-minute guide") once it was used; the reviewer policy is always there.
+  await page.getByText('Who can accept suggestions?').first().waitFor({ timeout: 90000 });
   await page.waitForTimeout(2000);
   await dismissNoise(page);
 }
@@ -495,6 +496,9 @@ export const emend: Record<string, Scene> = {
     async run(rec) {
       const page = rec.page;
       await settingsReady(page);
+      const show = page.getByRole('button', { name: /Show the 3-minute guide/ });
+      if (await show.isVisible().catch(() => false)) await rec.click(show, 'Show guide', { hold: 1500 });
+      await page.getByText('Try Emend in 3 minutes').first().waitFor({ timeout: 30000 });
       rec.mark('guide', await rec.box(page.getByText('Try Emend in 3 minutes').first().locator('xpath=../..')));
       await rec.hold(3500);
       const policy = page.getByText('Who can accept suggestions?').first();
