@@ -4,7 +4,9 @@ import { Box, Heading, SectionMessage, Stack, Strike, Strong, Text, xcss } from 
 import type { SuggestionView } from '../../service/view';
 import { clipEnd, clipStart, wordDiff } from '../../shared/diff';
 
-const CONTEXT = 70;
+// Below the engine's DISPLAY_CONTEXT (60, src/engine/plan.ts), so context the engine cut mid-word is always
+// re-clipped here at a word boundary with "…" (seen live 14 Dec: "three times with backof").
+const CONTEXT = 55;
 const quoteBox = xcss({ backgroundColor: 'color.background.neutral.subtle', padding: 'space.100', borderRadius: 'border.radius' });
 
 export interface Change {
