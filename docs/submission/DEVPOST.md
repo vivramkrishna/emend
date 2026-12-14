@@ -2,8 +2,8 @@
 
 Field by field, in the order Devpost's form asks. Rules: codegeist2026.devpost.com/rules. Deadline: **22 Dec 2026,
 12:00 PT** (23 Dec, 01:30 IST). Every claim links to a row in [VERIFY-LOG](../VERIFY-LOG.md) or to
-[BENCHMARK](../BENCHMARK.md). Placeholders in `{{…}}` are filled after the production install link, the YouTube upload
-and the public repository exist.
+[BENCHMARK](../BENCHMARK.md). Placeholders in `{{…}}` are filled after the YouTube upload.
+The install link and the public repository are live (14 Dec).
 
 | Requirement | Where |
 |---|---|
@@ -65,7 +65,7 @@ Built it solo, with Claude Code and Codex as pair programmers: the research, the
 
 **Emend gives Confluence a suggesting mode, for people and for AI agents.** Select text, suggest the new wording with a reason and a link. A page editor previews exactly what will be written and applies it as a new page version, or Emend refuses when the text has changed since.
 
-**⬇️ Install Emend (Confluence):** {{INSTALL_LINK}} · **Judge guide:** https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md · **More videos:** {{YOUTUBE_PLAYLIST}}
+**[⬇️ Install Emend (Confluence)](https://developer.atlassian.com/console/install/1f3d684d-4616-4adb-a9f4-2ef170ae1c52?signature=AYABePXyFNKFS0BziUm13m%2B9ldcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEf5OVHRhafO%2BlmKKKO0OT%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJu90H%2Bcec%2BF5QR6IpuAjdp0o%2FBtEInyzqyl17F%2Fj7OxmhcL6MMX2jKR1D%2FeDHgq7HQ3bijPtXZpxiJEIz%2FvxRlmSc%3D&product=confluence)** · **Judge guide:** https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md · **More videos:** {{YOUTUBE_PLAYLIST}}
 
 *(Devpost's "Try it out" links are capped at 255 characters, so the long install link goes here in the story and in
 Additional info, not in "Try it out".)*
@@ -129,8 +129,11 @@ Emend guards edits made through Emend; people and other apps can still edit page
 Production app `1f3d684d-4616-4adb-a9f4-2ef170ae1c52`, shared from the developer console → Distribution. Confluence.
 
 ```
-{{INSTALL_LINK}}
+https://developer.atlassian.com/console/install/1f3d684d-4616-4adb-a9f4-2ef170ae1c52?signature=AYABePXyFNKFS0BziUm13m%2B9ldcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEf5OVHRhafO%2BlmKKKO0OT%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJu90H%2Bcec%2BF5QR6IpuAjdp0o%2FBtEInyzqyl17F%2Fj7OxmhcL6MMX2jKR1D%2FeDHgq7HQ3bijPtXZpxiJEIz%2FvxRlmSc%3D&product=confluence
 ```
+
+If the link is regenerated in the console, update it here, in README.md and docs/JUDGES.md (`[install-link]`),
+in the Devpost story line and in this Additional info field.
 
 ### Testing instructions
 

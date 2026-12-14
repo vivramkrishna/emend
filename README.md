@@ -2,6 +2,7 @@
 
 **Suggested edits for Confluence, from people and AI agents. A page editor previews the exact change and applies it, or Emend refuses when it can't be done safely.**
 
+[![Install for Confluence](https://img.shields.io/badge/Install-Confluence-0052CC)][install-link]
 [![Atlassian Forge](https://img.shields.io/badge/Atlassian-Forge-0052CC)](https://developer.atlassian.com/platform/forge/)
 [![Confluence](https://img.shields.io/badge/Confluence-pages-1868DB)](#what-it-does)
 [![Rovo](https://img.shields.io/badge/Rovo-agent-6554C0)](#try-it)
@@ -11,6 +12,8 @@
 [![Holdout](https://img.shields.io/badge/holdout-0%20wrong%20edits%20in%20100-36B37E)](docs/BENCHMARK.md)
 [![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](#) <!-- TODO: Devpost URL -->
 [![MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
+
+**[⬇️ Install Emend for Confluence][install-link]** (free, shared install link) · then follow [docs/JUDGES.md](docs/JUDGES.md).
 
 Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: _coming soon_ <!-- TODO -->
 
@@ -84,6 +87,7 @@ Live frames from the demo site, 13 Dec 2026 (development install, [VERIFY-LOG V-
 
 ## Try it
 
+- **Install:** [install link][install-link] (Confluence Cloud; pick your site and approve the access).
 - **Judges:** [docs/JUDGES.md](docs/JUDGES.md) is the five-minute path: install, open Confluence settings → **Emend**, follow **Try Emend in 3 minutes**, then **Run live check**.
 - **Rovo:** in Rovo chat, pick **Emend Copy Editor** on a page and ask for a wording change.
 - **MCP clients:** a site admin enables the app's tools (Atlassian Administration → Connected apps → Emend). Then:
@@ -186,3 +190,5 @@ forge install --site <site>.atlassian.net --product confluence -e development
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
+
+[install-link]: https://developer.atlassian.com/console/install/1f3d684d-4616-4adb-a9f4-2ef170ae1c52?signature=AYABePXyFNKFS0BziUm13m%2B9ldcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEf5OVHRhafO%2BlmKKKO0OT%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJu90H%2Bcec%2BF5QR6IpuAjdp0o%2FBtEInyzqyl17F%2Fj7OxmhcL6MMX2jKR1D%2FeDHgq7HQ3bijPtXZpxiJEIz%2FvxRlmSc%3D&product=confluence

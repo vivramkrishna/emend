@@ -30,8 +30,8 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
    session is editing this repo). Claude recommends (b). Commit author email is already public on the Plainsight repo.
    Then Claude runs `gh repo create vivramkrishna/emend --public --source=. --remote=origin --push`.
 
-4. **Turn on sharing and get the install link.** Claude filled the form; you press **Save changes**, tick
-   **Confluence** under "Install this app onto", and copy the link (the safety check stops Claude saving it).
+4. ✅ **Done 14 Dec:** sharing on (anyone), install link in README, JUDGES.md and DEVPOST.md. (Was: **Turn on sharing**; Claude filled the form; you pressed **Save changes**, ticked
+   **Confluence** and sent the link.)
    Console → Emend → **Distribution** → Edit → Distribution status **Sharing**; products **Confluence**; privacy
    policy URL `https://github.com/vivramkrishna/emend/blob/main/docs/PRIVACY.md`; support / contact
    `https://github.com/vivramkrishna/emend/issues` → Save → copy the **installation link** and send it to Claude.
