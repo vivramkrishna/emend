@@ -17,7 +17,11 @@
 - Loose Ends (another project) is also uploading to this channel; touch only Emend videos.
 - V3 re-render restarted (background), → `video/out/v3-new.mp4`.
 
-**Next:** human re-picks v1.mp4 + v2.mp4 (and v3 after its render) and keeps the Browser pane open until 100%;
+**15 Dec, later:** re-picked v1 + v2 failed with YouTube "Daily upload limit reached" (the channel also carries
+Loose Ends and Plainsight uploads today). Phone verification raises the limit and unlocks clickable links; otherwise
+wait ~24 h. V1 is required for Devpost.
+
+**Next:** human phone-verifies the channel (or waits ~24 h), then re-picks v1.mp4 + v2.mp4 (and v3 after its render) and keeps the Browser pane open until 100%;
 Claude fills/publishes them, makes the playlist "Emend · Codegeist 2026" (V1, V2, V5, V3, V4), adds V1's "More videos"
 block, then swaps links into README/JUDGES/VIDEOS/DEVPOST.
 

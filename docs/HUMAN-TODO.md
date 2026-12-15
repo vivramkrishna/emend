@@ -41,7 +41,10 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
    site holds only one environment of an app, so not `one-atlas-xqoh`). Sign in there in the built-in browser and do
    the install click yourself. Claude then follows JUDGES.md exactly as a judge, times it, and logs the result.
 
-6. **Upload the videos to YouTube** with the titles, descriptions and settings in
+6. **Phone-verify the YouTube channel** (Studio → Settings → Channel → Feature eligibility → verify phone). On 15 Dec
+   v1/v2 failed with "Daily upload limit reached"; verification raises the limit and makes description links
+   clickable. V4 and V5 are already public. Then:
+   **Upload the videos to YouTube** with the titles, descriptions and settings in
    [YOUTUBE.md](submission/YOUTUBE.md). **V1 must be Public** (Devpost refuses unlisted). Upload each `.srt`.
    Send Claude the five links.
 
