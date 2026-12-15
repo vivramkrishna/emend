@@ -1,5 +1,18 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Tue 15 Dec 2026 (midday): checks while YouTube waits
+
+Human: "will retry tomorrow, do the other stuff except this" (YouTube phone verification done; daily limit still on).
+- **Link check:** every relative link in tracked Markdown resolves; all 22 external links return 200 (install link,
+  badges, CONFCLOUD-82676, both YouTube videos, Atlassian policy pages).
+- **Devpost:** browser is signed in (portfolio shows only Plainsight submitted; no Emend project yet). "Create project"
+  on codegeist2026.devpost.com was **blocked by the auto-mode safety check** → the human clicks it; then Claude fills
+  the fields from DEVPOST.md (never Submit).
+- **Ecoscanner:** still no Emend tickets (AMS shows only Plainsight's two). `npm audit` (all and prod): 0.
+- **V-052 PASS:** the guide's 90-second Rovo prompt → Emend Copy Editor proposed "timeout is 60 seconds" → "90 seconds"
+  with the PR as evidence; PENDING; page unchanged (v5). The demo page now has one more pending suggestion.
+- V3 render running in the background (→ `video/out/v3-new.mp4`).
+
 ## Update — Tue 15 Dec 2026 (morning): V4 + V5 public on YouTube
 
 - Human picked v1, v2, v4, v5 in Studio's upload dialog; only **v4 and v5** arrived (the pane closed before v1/v2
