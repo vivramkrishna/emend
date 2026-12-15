@@ -1,5 +1,26 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Tue 15 Dec 2026 (morning): V4 + V5 public on YouTube
+
+- Human picked v1, v2, v4, v5 in Studio's upload dialog; only **v4 and v5** arrived (the pane closed before v1/v2
+  finished). Claude filled both from YOUTUBE.md and published them **Public**: V4 https://youtu.be/MA0MHJebhb8,
+  V5 https://youtu.be/sXzUJVf6qDg (oEmbed confirms). Not for kids, no paid promotion, AI use "No", English,
+  Science and technology, custom thumbnails, English timed captions ("English subtitles published").
+- **How (reusable):** Studio can `fetch()` raw.githubusercontent.com but not a Claude-run localhost server. Captions:
+  `docs/captions/v1–v5.srt` (committed); in the subtitle editor ⋮ → Upload file → With timing, patch the hidden
+  `input[type=file]`'s `click` to a no-op, press Continue, then set `input.files` from a fetched File and dispatch
+  `change`. Thumbnails: same on the video edit page (`ytcp-thumbnail-uploader input`), then click `#save`. Video files
+  themselves still need the human's pick (too big for the repo).
+- V5's description links to docs/submission/VIDEOS.md (V1 not up yet). Description links show as plain text until
+  the channel's phone verification (human).
+- Thumbnails `docs/images/videos/v2–v5.jpg` committed (V5 headline shortened to "Suggest a fix, the old way.").
+- Loose Ends (another project) is also uploading to this channel; touch only Emend videos.
+- V3 re-render restarted (background), → `video/out/v3-new.mp4`.
+
+**Next:** human re-picks v1.mp4 + v2.mp4 (and v3 after its render) and keeps the Browser pane open until 100%;
+Claude fills/publishes them, makes the playlist "Emend · Codegeist 2026" (V1, V2, V5, V3, V4), adds V1's "More videos"
+block, then swaps links into README/JUDGES/VIDEOS/DEVPOST.
+
 ## Update — Tue 15 Dec 2026 (early): install link live; V1 final; YouTube ready for files
 
 - **Sharing on** (human saved the form): install link (production, Confluence) opens "Emend · By Maya Patel
