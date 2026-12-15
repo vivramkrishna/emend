@@ -4,15 +4,16 @@ One video is the Codegeist submission (public YouTube, under 5 minutes). Four mo
 They use the same pipeline and look as the Plainsight videos (copied into [`video/`](../../video/)): dark framed
 screens with a headline above, burned-in captions, Remotion graphics, synthetic narration (Kokoro, local).
 
-| Video | Status | Length | Script |
+| Video | YouTube | Length | Script |
 |---|---|---|---|
-| **V1 · Submission**: problem, how it breaks today, Emend, Claude Code over MCP, how it's built, proof, judge path, limits | rendered | 3:44 | [v1-submission.md](../../video/scripts/v1-submission.md) |
-| **V2 · Judge walkthrough**: [JUDGES.md](../JUDGES.md) step by step | rendered | 1:50 | [v2-judge-walkthrough.md](../../video/scripts/v2-judge-walkthrough.md) |
-| **V3 · Every feature**, with YouTube chapters | rendered | 3:54 | [v3-feature-guide.md](../../video/scripts/v3-feature-guide.md) |
-| **V4 · How it's built** (test counts on screen are from 11 Dec) | rendered | 3:15 | [v4-architecture.md](../../video/scripts/v4-architecture.md) |
-| **V5 · Without Emend**: today's Confluence, no app | rendered | 0:53 | [v5-without-emend.md](../../video/scripts/v5-without-emend.md) |
+| **V1 · Submission**: problem, how it breaks today, Emend, Claude Code over MCP, how it's built, proof, judge path, limits | _uploading_ | 3:44 | [v1-submission.md](../../video/scripts/v1-submission.md) |
+| **V2 · Judge walkthrough**: [JUDGES.md](../JUDGES.md) step by step | _uploading_ | 1:50 | [v2-judge-walkthrough.md](../../video/scripts/v2-judge-walkthrough.md) |
+| **V3 · Every feature**, with YouTube chapters | _uploading_ | 3:54 | [v3-feature-guide.md](../../video/scripts/v3-feature-guide.md) |
+| **V4 · How it's built** (test counts on screen are from 11 Dec) | [youtu.be/MA0MHJebhb8](https://youtu.be/MA0MHJebhb8) | 3:16 | [v4-architecture.md](../../video/scripts/v4-architecture.md) |
+| **V5 · Without Emend**: today's Confluence, no app | [youtu.be/sXzUJVf6qDg](https://youtu.be/sXzUJVf6qDg) | 0:54 | [v5-without-emend.md](../../video/scripts/v5-without-emend.md) |
 
-YouTube links: _coming soon_ <!-- TODO after upload -->. Upload titles, descriptions and settings: [YOUTUBE.md](YOUTUBE.md).
+All public on YouTube with English captions ([docs/captions/](../captions/)); V1–V3 are being uploaded. Titles,
+descriptions and settings: [YOUTUBE.md](YOUTUBE.md). Per-video thumbnails: [`docs/images/videos/`](../images/videos/).
 Thumbnails: [`video-thumbnail.png`](../images/video-thumbnail.png) (16:9, YouTube) and
 [`video-thumbnail-3x2.jpg`](../images/video-thumbnail-3x2.jpg) (1500×1000, Devpost), made by `video/remotion/Thumbnail.tsx`
 (typographic, no generated image).
