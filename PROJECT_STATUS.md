@@ -1,5 +1,19 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Tue 15 Dec 2026 (early): install link live; V1 final; YouTube ready for files
+
+- **Sharing on** (human saved the form): install link (production, Confluence) opens "Emend · By Maya Patel
+  (Independent developer) · For Confluence · Get app" (checked, not clicked). Link is in README (badge, top line,
+  Try it), docs/JUDGES.md step 1 (`[install-link]` references), DEVPOST.md story line and Additional info; local copy
+  `video/raw/install-link.txt` (git-ignored). Pushed; raw GitHub JUDGES.md shows it.
+- **V1 final** `video/out/v1.mp4` (3:44, `--concurrency=1`); previous cut kept as `v1-prev.mp4`. Live-check scene ends
+  on the zoomed "10 of 10" list. Too big (35 MiB) for SendUserFile to phone/web; visible in the desktop app.
+- **V3** re-rendering → `out/v3-new.mp4`, then V2–V5 thumbnails → `docs/images/videos/` (background job bx01mxwfb).
+- **Ecoscanner:** AMS search 15 Dec ~00:00 UTC shows only Plainsight's two tickets; none for Emend yet.
+- **YouTube:** built-in browser is signed in to the channel Plainsight used. A page can't read local files from a
+  Claude-run localhost server (request never arrives; not worked around), so **the human picks files** in
+  Studio's upload dialog (left open); Claude then fills title, description, captions, thumbnail, settings from YOUTUBE.md.
+
 ## Update — Mon 14 Dec 2026 (late night): production, public repo, console
 
 Human said "Yes, go ahead" (production deploy + history scrub + public repo), then "do it max yourself".
