@@ -1,0 +1,103 @@
+1
+00:00:00,150 --> 00:00:03,222
+This is the five-minute path from docs slash JUDGES.
+
+2
+00:00:03,502 --> 00:00:06,339
+You need a Confluence site where you can install apps.
+
+3
+00:00:07,383 --> 00:00:12,226
+Open the install link, pick your site, and approve the access Emend asks for.
+
+4
+00:00:13,283 --> 00:00:15,715
+In Confluence settings, open Emend.
+
+5
+00:00:15,995 --> 00:00:18,427
+Try Emend in three minutes is at the top.
+
+6
+00:00:21,050 --> 00:00:23,439
+Pick a space and create the demo page.
+
+7
+00:00:23,719 --> 00:00:28,029
+It comes with five suggestions, from people and one example agent.
+
+8
+00:00:29,083 --> 00:00:30,598
+Open the demo page.
+
+9
+00:00:30,878 --> 00:00:33,054
+The byline shows Emend, five.
+
+10
+00:00:33,334 --> 00:00:35,702
+The suggested phrases are highlighted.
+
+11
+00:00:36,750 --> 00:00:37,859
+Open the queue.
+
+12
+00:00:38,139 --> 00:00:42,022
+On the forty-five seconds suggestion, choose Preview and accept.
+
+13
+00:00:43,650 --> 00:00:45,079
+Apply change as you.
+
+14
+00:00:45,359 --> 00:00:50,437
+Reload: the wording changed, the new version is yours, and the thread has a reply.
+
+15
+00:00:51,750 --> 00:00:56,635
+Back in the queue, the competing sixty seconds suggestion is now a Conflict.
+
+16
+00:00:56,915 --> 00:00:58,345
+Emend won't write it.
+
+17
+00:00:59,383 --> 00:01:00,428
+Try your own.
+
+18
+00:01:00,708 --> 00:01:03,098
+Select text and choose Suggest edit.
+
+19
+00:01:03,378 --> 00:01:05,874
+Text inside the code block is refused.
+
+20
+00:01:10,917 --> 00:01:15,845
+Optional: in Rovo, choose Emend Copy Editor and paste the guide's prompt.
+
+21
+00:01:16,125 --> 00:01:19,645
+It proposes the fix, with the pull request as evidence.
+
+22
+00:01:19,925 --> 00:01:21,077
+It can't apply.
+
+23
+00:01:32,450 --> 00:01:34,050
+Last, Run live check.
+
+24
+00:01:34,330 --> 00:01:39,002
+It runs the safety rules on a scratch page in your site, and moves it to the trash.
+
+25
+00:01:45,150 --> 00:01:47,070
+The guide shows every step done.
+
+26
+00:01:47,350 --> 00:01:49,206
+Remove demo data cleans up.

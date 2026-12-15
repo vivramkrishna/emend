@@ -1,0 +1,199 @@
+1
+00:00:00,150 --> 00:00:02,945
+Emend is suggested edits for Confluence.
+
+2
+00:00:03,225 --> 00:00:04,590
+Here's how it's built.
+
+3
+00:00:05,650 --> 00:00:06,951
+It's one Forge app.
+
+4
+00:00:07,231 --> 00:00:09,386
+Everything runs inside Atlassian.
+
+5
+00:00:09,666 --> 00:00:12,781
+There are no outside servers, and no AI model.
+
+6
+00:00:13,817 --> 00:00:18,169
+A person selects text on a published page and chooses Suggest edit.
+
+7
+00:00:18,449 --> 00:00:21,649
+They enter the new text, a reason, and an evidence link.
+
+8
+00:00:22,683 --> 00:00:25,222
+Every suggestion goes through one create path.
+
+9
+00:00:25,502 --> 00:00:34,931
+It's validated on the server, the page is read as the person asking, and the exact text is found, with forty characters of context on each side.
+
+10
+00:00:35,983 --> 00:00:38,650
+Confluence adds an inline comment highlight.
+
+11
+00:00:38,930 --> 00:00:40,679
+The page body doesn't change.
+
+12
+00:00:40,959 --> 00:00:46,100
+Emend reads the page back to check the highlight landed on the copy the author chose.
+
+13
+00:00:47,150 --> 00:00:49,603
+The suggestion is stored in Forge SQL.
+
+14
+00:00:49,883 --> 00:00:54,086
+The quote, its context, the replacement, the reason and the evidence.
+
+15
+00:00:54,366 --> 00:00:55,731
+Never the whole page.
+
+16
+00:00:56,783 --> 00:00:59,940
+A page editor opens the queue from the page byline.
+
+17
+00:01:00,220 --> 00:01:02,567
+Each suggestion gets a live verdict.
+
+18
+00:01:02,847 --> 00:01:05,684
+Ready, Conflict, Ambiguous, or Not supported.
+
+19
+00:01:06,750 --> 00:01:08,478
+The verdicts come from the engine.
+
+20
+00:01:08,758 --> 00:01:11,681
+It's pure TypeScript, with no Forge imports.
+
+21
+00:01:11,961 --> 00:01:18,723
+It parses Confluence's storage format, finds the text, plans the smallest edit, and splices it back.
+
+22
+00:01:19,783 --> 00:01:21,554
+Then it checks invariant I-1.
+
+23
+00:01:21,834 --> 00:01:26,804
+Every byte outside the edit, and every tag, must be identical to the original.
+
+24
+00:01:27,084 --> 00:01:28,876
+If not, nothing is written.
+
+25
+00:01:29,917 --> 00:01:32,498
+Preview shows the paragraph before and after.
+
+26
+00:01:32,778 --> 00:01:39,498
+It issues a single-use token, bound to the reviewer, the page, its version, and a hash of the planned body.
+
+27
+00:01:40,550 --> 00:01:48,998
+On Apply, Emend checks the reviewer can edit the page, reads it again, plans again, and requires the exact previewed result.
+
+28
+00:01:49,278 --> 00:01:51,795
+It records the attempt, then writes once.
+
+29
+00:01:52,850 --> 00:01:56,839
+The write goes to Confluence as the reviewer, as a new page version.
+
+30
+00:01:57,119 --> 00:02:03,477
+Only one module can write a page body, and it needs a capability that only the review path can create.
+
+31
+00:02:04,517 --> 00:02:06,586
+Agents use the same create path.
+
+32
+00:02:06,866 --> 00:02:13,352
+Rovo and MCP clients get four tools: read the page, suggest, list, and check status.
+
+33
+00:02:14,417 --> 00:02:16,593
+There's no tool to accept or apply.
+
+34
+00:02:16,873 --> 00:02:18,644
+And there's no code path either.
+
+35
+00:02:18,924 --> 00:02:23,830
+This test fails the build if any agent file can reach the writer, even indirectly.
+
+36
+00:02:24,883 --> 00:02:27,848
+So the line from agents to the writer doesn't exist.
+
+37
+00:02:28,128 --> 00:02:29,430
+Agents propose.
+
+38
+00:02:29,710 --> 00:02:30,840
+People apply.
+
+39
+00:02:31,883 --> 00:02:36,342
+If a write response is lost, an hourly job checks the page by hash.
+
+40
+00:02:36,622 --> 00:02:38,414
+It never writes a second time.
+
+41
+00:02:38,694 --> 00:02:40,656
+The same job clears old data.
+
+42
+00:02:41,717 --> 00:02:46,474
+We measured the engine on a frozen holdout of one hundred synthetic pages.
+
+43
+00:02:46,754 --> 00:02:50,104
+Zero incorrect edits, and zero missed refusals.
+
+44
+00:02:50,384 --> 00:02:54,010
+The pages are our own, so it's a test result, not a guarantee.
+
+45
+00:02:55,050 --> 00:02:59,957
+Two hundred and thirty-five tests run on every push, along with the holdout gate.
+
+46
+00:03:01,017 --> 00:03:02,020
+That's Emend.
+
+47
+00:03:02,300 --> 00:03:04,049
+People and agents propose.
+
+48
+00:03:04,329 --> 00:03:05,545
+The engine checks.
+
+49
+00:03:05,825 --> 00:03:07,361
+Only a person applies.
+
+50
+00:03:07,641 --> 00:03:09,241
+All inside Atlassian.

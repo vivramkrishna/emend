@@ -1,0 +1,219 @@
+1
+00:00:00,150 --> 00:00:02,454
+This is the refund policy page.
+
+2
+00:00:02,734 --> 00:00:04,142
+It says fourteen days.
+
+3
+00:00:04,422 --> 00:00:06,257
+The real policy is thirty.
+
+4
+00:00:07,317 --> 00:00:08,597
+Someone notices.
+
+5
+00:00:08,877 --> 00:00:10,776
+What can they do in Confluence today?
+
+6
+00:00:11,817 --> 00:00:15,038
+Leave a comment, and hope the owner retypes the change.
+
+7
+00:00:15,318 --> 00:00:18,006
+Confluence Cloud has no suggesting mode.
+
+8
+00:00:18,286 --> 00:00:20,292
+The request for one is still open.
+
+9
+00:00:21,350 --> 00:00:23,014
+Now add AI agents.
+
+10
+00:00:23,294 --> 00:00:28,158
+Rovo, Claude Code and others can change pages as the person who asked.
+
+11
+00:00:28,438 --> 00:00:35,265
+"Update the runbook from this PR" either lands with no review, or stays a chat message nobody applies.
+
+12
+00:00:36,317 --> 00:00:39,922
+Atlassian is adding suggested-edit tools for agents too.
+
+13
+00:00:40,202 --> 00:00:41,461
+The need is real.
+
+14
+00:00:41,741 --> 00:00:47,757
+What's missing is one reviewed queue, for people and any agent, where you see exactly what will be written.
+
+15
+00:00:48,817 --> 00:00:50,844
+And a comment breaks in quiet ways.
+
+16
+00:00:51,124 --> 00:00:53,598
+The phrase appears three times: which one?
+
+17
+00:00:53,878 --> 00:00:57,100
+And a colleague may have changed that sentence an hour ago.
+
+18
+00:00:58,150 --> 00:00:59,323
+This is Emend.
+
+19
+00:00:59,603 --> 00:01:02,206
+Select the text, and choose Suggest edit.
+
+20
+00:01:09,317 --> 00:01:12,176
+Pick which copy you mean, by its neighbouring text.
+
+21
+00:01:12,456 --> 00:01:15,720
+Enter the new wording, a reason, and a link to the ticket.
+
+22
+00:01:19,783 --> 00:01:21,362
+It's saved and highlighted.
+
+23
+00:01:21,642 --> 00:01:23,583
+The page itself hasn't changed.
+
+24
+00:01:25,083 --> 00:01:27,536
+Editors see a count in the page byline.
+
+25
+00:01:27,816 --> 00:01:33,150
+The queue shows every suggestion, who made it, why, the evidence, and a live verdict.
+
+26
+00:01:34,217 --> 00:01:35,945
+Agents use the same queue.
+
+27
+00:01:36,225 --> 00:01:40,022
+This one came from an agent, with a pull request as evidence.
+
+28
+00:01:40,302 --> 00:01:42,585
+Its name is declared by the agent.
+
+29
+00:01:42,865 --> 00:01:45,020
+The person who asked is verified.
+
+30
+00:01:46,083 --> 00:01:50,243
+Claude Code works the same way, through Atlassian's MCP server.
+
+31
+00:01:50,523 --> 00:01:55,003
+Given a pull request and the runbook page, it proposed one exact fix.
+
+32
+00:01:55,283 --> 00:01:57,907
+Emend answered: pending, not applied.
+
+33
+00:01:58,950 --> 00:02:01,873
+Preview shows the whole paragraph, before and after.
+
+34
+00:02:02,917 --> 00:02:07,461
+Apply writes exactly that change, as a new page version, by the editor.
+
+35
+00:02:07,741 --> 00:02:10,941
+The highlight thread gets a reply, so the author knows.
+
+36
+00:02:11,983 --> 00:02:14,820
+Now the other suggestion for that same sentence.
+
+37
+00:02:15,100 --> 00:02:18,364
+The text it wanted to change is gone, so it's a Conflict.
+
+38
+00:02:18,644 --> 00:02:20,074
+Emend won't write it.
+
+39
+00:02:21,117 --> 00:02:22,824
+Text inside a code block?
+
+40
+00:02:23,104 --> 00:02:24,789
+Refused, with the reason.
+
+41
+00:02:25,069 --> 00:02:27,288
+Emend refuses rather than guesses.
+
+42
+00:02:32,650 --> 00:02:37,343
+Under the hood: one Forge app, all inside Atlassian, no AI model.
+
+43
+00:02:37,623 --> 00:02:43,490
+A pure TypeScript engine plans the smallest edit and proves nothing else on the page changed.
+
+44
+00:02:44,550 --> 00:02:49,457
+Apply needs a single-use preview token, re-reads the page, and writes once.
+
+45
+00:02:49,737 --> 00:02:55,006
+Agents have no tool to apply, and a test fails the build if they could reach the writer.
+
+46
+00:02:56,050 --> 00:03:03,090
+On a frozen holdout of one hundred synthetic pages: zero incorrect edits, zero missed refusals.
+
+47
+00:03:03,370 --> 00:03:08,917
+Live on Confluence, a double click wrote one version, and a view-only user couldn't apply.
+
+48
+00:03:09,983 --> 00:03:12,522
+Judges: open Emend's settings page.
+
+49
+00:03:12,802 --> 00:03:17,026
+Try Emend in three minutes creates a demo page and walks you through it.
+
+50
+00:03:18,083 --> 00:03:22,968
+Then Run live check proves the rules on your own site, and cleans up after itself.
+
+51
+00:03:30,783 --> 00:03:31,679
+Limits.
+
+52
+00:03:31,959 --> 00:03:35,714
+Emend guards edits made through Emend, not direct edits.
+
+53
+00:03:35,994 --> 00:03:38,468
+Edits stay within one paragraph or cell.
+
+54
+00:03:39,517 --> 00:03:40,456
+Emend.
+
+55
+00:03:40,736 --> 00:03:43,424
+Suggest it, preview it, apply exactly.

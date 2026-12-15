@@ -1,0 +1,167 @@
+1
+00:00:00,150 --> 00:00:02,987
+Emend adds suggested edits to Confluence.
+
+2
+00:00:03,267 --> 00:00:05,081
+This guide shows every feature.
+
+3
+00:00:06,117 --> 00:00:08,122
+Select text on a published page.
+
+4
+00:00:08,402 --> 00:00:12,200
+Suggest edit is in the selection menu, under the three dots.
+
+5
+00:00:17,283 --> 00:00:21,251
+When the text repeats, each copy is labelled by the text before it.
+
+6
+00:00:21,531 --> 00:00:22,384
+Pick one.
+
+7
+00:00:23,450 --> 00:00:27,077
+Enter the new text, a reason, and an optional evidence link.
+
+8
+00:00:27,357 --> 00:00:31,282
+Only http and https links are accepted.
+
+9
+00:00:32,317 --> 00:00:33,896
+Saved, and highlighted.
+
+10
+00:00:34,176 --> 00:00:40,085
+If Confluence can't highlight it, near a link or macro, it's still saved, marked Not highlighted.
+
+11
+00:00:41,150 --> 00:00:43,987
+The byline shows how many suggestions are waiting.
+
+12
+00:00:45,050 --> 00:00:51,450
+Each card shows the change word by word, the author or agent, the reason, the evidence and a verdict.
+
+13
+00:00:52,517 --> 00:00:55,376
+Select all ready, and preview several at once.
+
+14
+00:00:55,656 --> 00:00:58,322
+They're applied together, as one page version.
+
+15
+00:01:00,117 --> 00:01:01,440
+Apply, and reload.
+
+16
+00:01:01,720 --> 00:01:04,493
+The page history shows a new version by you.
+
+17
+00:01:08,217 --> 00:01:10,052
+Reject with an optional note.
+
+18
+00:01:10,332 --> 00:01:14,406
+The note is posted on the highlight thread, and the thread is resolved.
+
+19
+00:01:51,783 --> 00:01:55,538
+Recent shows what was decided, by whom, and in which version.
+
+20
+00:01:56,650 --> 00:01:59,701
+Conflict: the text changed after it was suggested.
+
+21
+00:01:59,981 --> 00:02:02,349
+You see the original and what's there now.
+
+22
+00:02:03,383 --> 00:02:06,775
+Ambiguous: the text now appears in more than one place.
+
+23
+00:02:07,055 --> 00:02:09,402
+Choose the place again, and it's re-anchored.
+
+24
+00:02:10,450 --> 00:02:15,570
+Not supported: macros, code blocks, mentions, and text across a link edge.
+
+25
+00:02:21,983 --> 00:02:26,954
+If the page changes between preview and apply, Emend asks you to preview again.
+
+26
+00:02:27,234 --> 00:02:28,450
+Nothing is written.
+
+27
+00:02:29,617 --> 00:02:31,516
+Several that can't apply any more?
+
+28
+00:02:31,796 --> 00:02:33,588
+Reject all, with one note.
+
+29
+00:02:34,650 --> 00:02:36,250
+There's no silent undo.
+
+30
+00:02:36,530 --> 00:02:40,903
+Suggest a revert proposes the reverse change, for review like any other.
+
+31
+00:02:41,950 --> 00:02:45,491
+If someone resolves a highlight by hand, the queue flags it.
+
+32
+00:02:45,771 --> 00:02:47,627
+Show highlight again puts it back.
+
+33
+00:02:48,683 --> 00:02:51,179
+Authors can withdraw their own suggestions.
+
+34
+00:02:54,350 --> 00:02:59,875
+In Rovo, Emend Copy Editor reads the page and proposes fixes, with reasons.
+
+35
+00:03:15,883 --> 00:03:22,070
+Claude Code and other MCP clients get the same four tools, once an admin enables them.
+
+36
+00:03:23,117 --> 00:03:28,877
+Agent suggestions land in the same queue, labelled with the agent and the person who asked.
+
+37
+00:03:29,157 --> 00:03:30,693
+No agent can apply.
+
+38
+00:03:31,750 --> 00:03:34,843
+Settings has the three-minute guide, and the live check.
+
+39
+00:03:37,983 --> 00:03:42,378
+Choose who can apply: anyone who can edit the page, or only its owner.
+
+40
+00:03:43,417 --> 00:03:47,705
+See which pages have suggestions waiting, and the totals across the site.
+
+41
+00:03:48,750 --> 00:03:50,073
+That's every feature.
+
+42
+00:03:50,353 --> 00:03:53,041
+Suggest it, preview it, apply exactly.

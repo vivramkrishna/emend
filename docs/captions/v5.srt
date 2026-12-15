@@ -1,0 +1,51 @@
+1
+00:00:00,150 --> 00:00:04,587
+Here's what happens today when someone spots a mistake on a Confluence page.
+
+2
+00:00:05,650 --> 00:00:08,679
+A viewer can't edit, so they leave an inline comment.
+
+3
+00:00:08,959 --> 00:00:10,495
+"This should be thirty days.
+
+4
+00:00:10,775 --> 00:00:12,141
+That's all they can do.
+
+5
+00:00:13,550 --> 00:00:18,073
+Later, the owner opens the editor, finds the sentence, and retypes it.
+
+6
+00:00:18,353 --> 00:00:20,763
+This phrase appears three times on the page.
+
+7
+00:00:21,043 --> 00:00:22,771
+The comment meant one of them.
+
+8
+00:00:23,817 --> 00:00:29,705
+If a colleague changed that sentence in the meantime, the comment is out of date, and nothing says so.
+
+9
+00:00:30,750 --> 00:00:36,553
+An agent asked to update the runbook from a pull request can edit the page directly, as you.
+
+10
+00:00:36,833 --> 00:00:38,219
+Nobody previews it.
+
+11
+00:00:39,283 --> 00:00:42,312
+Page history shows what changed after the fact.
+
+12
+00:00:42,592 --> 00:00:44,384
+It doesn't stop the wrong change.
+
+13
+00:00:45,450 --> 00:00:52,959
+With Emend, the suggestion knows which copy, the editor sees the exact change, and anything out of date is refused.
