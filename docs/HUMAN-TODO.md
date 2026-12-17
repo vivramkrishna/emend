@@ -62,7 +62,10 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
 - **Eligibility** (Q-8): age of majority, eligible residence, no Atlassian/Devpost employment conflict, and Emend is
   substantially different from your other entries (Plainsight: Business Teams, hidden-text safety; Emend: Software
   Teams, reviewed edits).
-- **Marketplace**: not pursued (the single bonus is MCP). Revisit only after the deadline.
+- **Marketplace** (decided 17 Dec): the Devpost bonus stays **Best app with Atlassian MCP** only. **After** the Devpost
+  submission, list Emend on the Marketplace as a free, Confluence-only app under a **second app ID** (the judges'
+  install link must keep working). Steps: `~/Work/code/codegeist/MARKETPLACE-PLAYBOOK.md`; worked examples in
+  Plainsight and Loose Ends (`docs/submission/MARKETPLACE.md`). Don't put the listing into Devpost's bonus field.
 
 ## Earlier items (done or superseded)
 

@@ -1,5 +1,14 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Decision — Thu 17 Dec 2026: Marketplace after submission
+
+Human: "first everything will be done, after that bonus will be MCP only, but after submission and everything we will
+list in marketplace". So: finish Devpost + fresh-site check first; Devpost bonus = **Best app with Atlassian MCP**
+only; after submitting, list Emend free on Marketplace (Confluence-only, so free is allowed) with a **second app ID**
+(a listed app can't be shared by install link). Playbook: `~/Work/code/codegeist/MARKETPLACE-PLAYBOOK.md` (read-only).
+Human steps then: register the second app, deploy it to production, sign in to marketplace.atlassian.com/manage.
+Claude: edition build script, listing copy/images, privacy & security tab, submit, record the review ticket.
+
 ## Update — Thu 17 Dec 2026, evening: all five videos public, playlist, links, website
 
 Human picked v1/v2/v3.mp4 in Studio (Chrome); "All at 100%". Claude did the rest in the human's Chrome:
