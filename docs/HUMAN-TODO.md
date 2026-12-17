@@ -48,12 +48,20 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
 7. ~~Final docs push~~ **Done (17 Dec).** Video links are in README, JUDGES, VIDEOS.md, DEVPOST.md and the website
    (https://vivramkrishna.github.io/emend/). Only the Devpost URL is still "coming soon".
 
-8. **Devpost** (codegeist2026.devpost.com). With your yes, Claude fills the draft with you from DEVPOST.md, field by
-   field. Yours: submitter type, country, province ("N/A"), organization ("N/A" if none), survey ratings, eligibility
-   checkboxes, and the final **Submit**. Claude never presses Submit.
+8. **Devpost**: draft filled by Claude (17 Dec); **your part is left.** Draft: submission 1352850,
+   preview https://devpost.com/software/emend-9dabsy. Saved: name, pitch, 3:2 thumbnail, story (install button,
+   judge guide, playlist), 11 Built-with tags, 3 Try-it links (repo, JUDGES.md, website), V1 video, 8 gallery images
+   with captions; Additional info: start date (December 5, 2026), New, install link, testing instructions, App ID,
+   technology explanation, category **Apps for Software Teams**, why this category, bonus **Best app with Atlassian
+   MCP**, Forge experience, AI tools. **Yours** (on Additional info): submitter type, country, Canada province
+   ("N/A"), organization ("N/A" if none), the two survey ratings and the three eligibility checkboxes; then
+   **Save & continue** and the final **Submit**. Optional: your "Created by" contribution on the project page
+   (text in DEVPOST.md). Claude never presses Submit.
 
-9. **Pre-submit check** (Claude, after step 8): preview page renders, V1 plays, install link opens the consent page,
-   gallery images and repo links resolve.
+9. ~~Pre-submit check~~ **Done (17 Dec, before your fields):** preview renders with the V1 embed, 8 gallery images
+   and the story's install button; install link, repo, JUDGES.md, website and V1 all return 200; the stored install
+   link matches `video/raw/install-link.txt` (1460 characters). After you press Submit, Claude puts the Devpost URL
+   in README ("coming soon" today).
 
 ## Your decisions
 
