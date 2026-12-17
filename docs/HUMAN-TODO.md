@@ -41,15 +41,12 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
    site holds only one environment of an app, so not `one-atlas-xqoh`). Sign in there in the built-in browser and do
    the install click yourself. Claude then follows JUDGES.md exactly as a judge, times it, and logs the result.
 
-6. **Phone-verify the YouTube channel** (Studio → Settings → Channel → Feature eligibility → verify phone). On 15 Dec
-   v1/v2 failed with "Daily upload limit reached"; verification raises the limit and makes description links
-   clickable. V4 and V5 are already public. Then:
-   **Upload the videos to YouTube** with the titles, descriptions and settings in
-   [YOUTUBE.md](submission/YOUTUBE.md). **V1 must be Public** (Devpost refuses unlisted). Upload each `.srt`.
-   Send Claude the five links.
+6. ~~YouTube~~ **Done (17 Dec).** Phone verified; all five videos Public with captions, thumbnails and end
+   screens; playlist https://www.youtube.com/playlist?list=PLTTE2nfOad-c. Links in
+   [YOUTUBE.md](submission/YOUTUBE.md#published-17-dec-2026).
 
-7. **Say yes to the final docs push.** Claude replaces `{{…}}` placeholders and "coming soon" in README, VIDEOS.md and
-   DEVPOST.md, then pushes.
+7. ~~Final docs push~~ **Done (17 Dec).** Video links are in README, JUDGES, VIDEOS.md, DEVPOST.md and the website
+   (https://vivramkrishna.github.io/emend/). Only the Devpost URL is still "coming soon".
 
 8. **Devpost** (codegeist2026.devpost.com). With your yes, Claude fills the draft with you from DEVPOST.md, field by
    field. Yours: submitter type, country, province ("N/A"), organization ("N/A" if none), survey ratings, eligibility
