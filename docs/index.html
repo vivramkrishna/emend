@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emend: suggested edits for Confluence, applied exactly or refused</title>
+<meta name="description" content="Emend is an Atlassian Forge app for Confluence. People and AI agents propose exact text edits; a page editor previews the change and applies it, or Emend refuses when it can't be done safely.">
+<meta property="og:title" content="Emend: suggested edits for Confluence">
+<meta property="og:description" content="People and AI agents propose exact edits. A page editor previews and applies them, or Emend refuses. Atlassian Forge app, Codegeist 2026.">
+<meta property="og:image" content="https://vivramkrishna.github.io/emend/images/video-thumbnail.png">
+<link rel="icon" href="images/app-avatar.png">
+<style>
+  :root {
+    --bg: #0b0f17; --panel: #121826; --line: #232c3f; --text: #e8ecf4; --muted: #9aa6bd;
+    --accent: #ffb547; --blue: #4c9aff; --green: #36b37e; --red: #ff5630;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  nav { display: flex; align-items: center; gap: 24px; height: 64px; }
+  nav .brand { font-weight: 800; color: var(--text); text-decoration: none; font-size: 19px; margin-right: auto; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover { color: var(--text); }
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding: 72px 0 56px; }
+  .kicker { color: var(--blue); font-weight: 700; letter-spacing: .08em; font-size: 13px; text-transform: uppercase; }
+  h1 { font-size: clamp(38px, 5vw, 60px); line-height: 1.05; margin: 14px 0 18px; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lead { color: var(--muted); font-size: 19px; max-width: 34em; }
+  .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 16px; }
+  .btn.primary { background: #0052cc; color: #fff; }
+  .btn.primary:hover { background: #0065ff; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn.ghost:hover { border-color: var(--muted); }
+  .note { color: var(--muted); font-size: 14px; margin-top: 14px; }
+  .hero-video { display: block; position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.45); }
+  .hero-video img { display: block; width: 100%; height: auto; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; }
+  .play span { width: 74px; height: 74px; border-radius: 50%; background: rgba(255,0,0,.92); display: grid; place-items: center; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  .play span::after { content: ""; border-left: 22px solid #fff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; margin-left: 6px; }
+  .quote { text-align: center; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; padding: 40px 0 8px; }
+  .quote small { display: block; font-weight: 400; color: var(--muted); font-size: 17px; margin-top: 10px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 30px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; }
+  .stat b { display: block; font-size: 34px; color: var(--accent); line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: s; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #1d2a44; color: var(--blue); font-weight: 800; margin-bottom: 10px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .videos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .vcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; text-decoration: none; color: var(--text); display: block; transition: border-color .15s, transform .15s; }
+  .vcard:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .vcard img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .vcard div { padding: 16px 18px 18px; }
+  .vcard h3 { margin: 0 0 4px; font-size: 18px; }
+  .vcard p { margin: 0; color: var(--muted); font-size: 15px; }
+  .len { color: var(--accent); font-weight: 700; font-size: 14px; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 12px 14px; color: var(--muted); font-size: 14px; }
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .links a { display: block; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; text-decoration: none; color: var(--text); }
+  .links a:hover { border-color: var(--blue); }
+  .links b { display: block; margin-bottom: 4px; }
+  .links span { color: var(--muted); font-size: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 14px; }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .videos, .shots, .links { grid-template-columns: 1fr; }
+    nav a:not(.brand):not(.btn) { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#">Emend</a>
+      <a href="#how">How it works</a>
+      <a href="#videos">Videos</a>
+      <a href="#proof">Proof</a>
+      <a href="https://github.com/vivramkrishna/emend">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="kicker">Atlassian Forge app · Codegeist 2026 · Apps for Software Teams</div>
+        <h1>Suggest it.<br>Preview it.<br><em>Apply exactly.</em></h1>
+        <p class="lead">Confluence has no suggesting mode. With Emend, people and AI agents propose exact text edits with a reason and evidence; a page editor sees the change before it is written and applies it in one click, or Emend refuses and says why.</p>
+        <div class="ctas">
+          <a class="btn primary" id="install" href="https://developer.atlassian.com/console/install/1f3d684d-4616-4adb-a9f4-2ef170ae1c52?signature=AYABePXyFNKFS0BziUm13m%2B9ldcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEf5OVHRhafO%2BlmKKKO0OT%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJu90H%2Bcec%2BF5QR6IpuAjdp0o%2FBtEInyzqyl17F%2Fj7OxmhcL6MMX2jKR1D%2FeDHgq7HQ3bijPtXZpxiJEIz%2FvxRlmSc%3D&product=confluence">⬇ Install for Confluence</a>
+          <a class="btn ghost" href="{{YOUTUBE_V1}}">▶ Watch the demo (3:44)</a>
+        </div>
+        <p class="note">Confluence Cloud · runs on Atlassian, no outside hosts, no AI on the write path · <a href="https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md">try it in 5 minutes</a></p>
+      </div>
+      <a class="hero-video" href="{{YOUTUBE_V1}}" aria-label="Watch the submission video on YouTube">
+        <img src="images/video-thumbnail.png" width="1920" height="1080" alt="Emend: suggest it, preview it, apply exactly">
+        <span class="play"><span></span></span>
+      </a>
+    </div>
+
+    <p class="quote">A pull request changes a timeout. The runbook still says the old number.<small>Claude Code reads the diff, finds the sentence it made wrong, and proposes the fix through Emend with the PR as evidence. The runbook's owner sees the exact change and applies it, or Emend refuses because someone edited that sentence in the meantime.</small></p>
+  </div>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="sub">One reviewed queue for people and agents. Nothing reaches the page until an editor applies it.</p>
+      <div class="steps">
+        <div class="step"><h3>Suggest</h3><p>Select text, enter the new text, a reason and an evidence link. Agents do the same through Rovo or MCP.</p></div>
+        <div class="step"><h3>Highlight</h3><p>The original text gets an inline-comment highlight. The page itself does not change.</p></div>
+        <div class="step"><h3>Review</h3><p>The byline shows Emend · 3. Each suggestion has a live verdict: Ready, Conflict, Ambiguous or Not supported.</p></div>
+        <div class="step"><h3>Preview → Apply</h3><p>See the paragraph before and after; Apply writes exactly that, as the editor, as a new page version.</p></div>
+        <div class="step"><h3>Refuse</h3><p>Text changed, appears twice, or sits in a macro, code block or link edge: Emend refuses and writes nothing.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <div class="wrap">
+      <h2>Measured, not claimed</h2>
+      <p class="sub">Each number has its source in the repo: <a href="https://github.com/vivramkrishna/emend/blob/main/docs/BENCHMARK.md">BENCHMARK.md</a> and <a href="https://github.com/vivramkrishna/emend/blob/main/docs/VERIFY-LOG.md">VERIFY-LOG.md</a>.</p>
+      <div class="stats">
+        <div class="stat"><b>0 / 100</b><span>incorrect edits on the frozen holdout; every byte outside the edit is checked before writing.</span></div>
+        <div class="stat"><b>0 / 55</b><span>missed refusals: every Conflict, Ambiguous and Not supported case was refused.</span></div>
+        <div class="stat"><b>4</b><span>agent tools (Rovo and MCP): read, suggest, list, status. No accept or apply tool exists.</span></div>
+        <div class="stat"><b>241</b><span>automated tests, plus a live check in the app that runs Emend end to end on a scratch page.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="videos">
+    <div class="wrap">
+      <h2>Videos</h2>
+      <p class="sub">Four more besides the <a href="{{YOUTUBE_V1}}">submission video</a>, recorded on a real Confluence site, with captions. <a href="{{YOUTUBE_PLAYLIST}}">All five in one playlist</a>.</p>
+      <div class="videos">
+        <a class="vcard" id="v2" href="{{YOUTUBE_V2}}"><img src="images/videos/v2.jpg" alt="Judge walkthrough" loading="lazy"><div><h3>Judge walkthrough</h3><p><span class="len">1:50</span> · install and try it in 7 steps</p></div></a>
+        <a class="vcard" id="v5" href="https://youtu.be/sXzUJVf6qDg"><img src="images/videos/v5.jpg" alt="Without Emend" loading="lazy"><div><h3>Without Emend</h3><p><span class="len">0:54</span> · suggesting a fix in Confluence today</p></div></a>
+        <a class="vcard" id="v3" href="{{YOUTUBE_V3}}"><img src="images/videos/v3.jpg" alt="Every feature" loading="lazy"><div><h3>Every feature</h3><p><span class="len">3:54</span> · composer, queue, preview, refusals, settings</p></div></a>
+        <a class="vcard" id="v4" href="https://youtu.be/MA0MHJebhb8"><img src="images/videos/v4.jpg" alt="Architecture" loading="lazy"><div><h3>How it's built</h3><p><span class="len">3:16</span> · a pure TypeScript edit engine on Forge</p></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens">
+    <div class="wrap">
+      <h2>Screens</h2>
+      <p class="sub">From the demo site, unedited.</p>
+      <div class="shots">
+        <figure><img src="images/04-preview.jpg" alt="Preview" loading="lazy"><figcaption>Preview shows the paragraph before and after.</figcaption></figure>
+        <figure><img src="images/05-conflict.jpg" alt="Conflict" loading="lazy"><figcaption>Someone edited the sentence: Conflict, nothing written.</figcaption></figure>
+        <figure><img src="images/03-queue-agent.jpg" alt="Agent suggestion in the queue" loading="lazy"><figcaption>An agent's suggestion waits for a person.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="wrap">
+      <h2>Read more</h2>
+      <div class="links">
+        <a href="https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md"><b>Try it in 5 minutes</b><span>Install, create the demo page, preview and apply.</span></a>
+        <a href="https://github.com/vivramkrishna/emend/blob/main/docs/ARCHITECTURE.md"><b>Architecture</b><span>The engine, the write path and invariant I-1.</span></a>
+        <a href="https://github.com/vivramkrishna/emend/blob/main/docs/THREAT-MODEL.md"><b>Threat model</b><span>What agents can and can't do.</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Emend · MIT licence · <a href="https://github.com/vivramkrishna/emend">github.com/vivramkrishna/emend</a> · <a href="https://github.com/vivramkrishna/emend/blob/main/docs/PRIVACY.md">Privacy</a> · Codegeist 2026 entry</div>
+</footer>
+</body>
+</html>
