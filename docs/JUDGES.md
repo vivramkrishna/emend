@@ -1,6 +1,6 @@
 # Try Emend in five minutes
 
-You need a Confluence Cloud site where you can install apps, and a space where you can add pages. Rovo is optional (step 6).
+You need a Confluence Cloud site where you can install apps, and a space where you can add pages. Rovo is optional (step 6). Video of these steps (1:50): https://youtu.be/DyHBijQlHTo
 
 ## 1. Install
 

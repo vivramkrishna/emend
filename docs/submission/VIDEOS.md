@@ -6,9 +6,9 @@ screens with a headline above, burned-in captions, Remotion graphics, synthetic 
 
 | Video | YouTube | Length | Script |
 |---|---|---|---|
-| **V1 · Submission**: problem, how it breaks today, Emend, Claude Code over MCP, how it's built, proof, judge path, limits | _uploading_ | 3:44 | [v1-submission.md](../../video/scripts/v1-submission.md) |
-| **V2 · Judge walkthrough**: [JUDGES.md](../JUDGES.md) step by step | _uploading_ | 1:50 | [v2-judge-walkthrough.md](../../video/scripts/v2-judge-walkthrough.md) |
-| **V3 · Every feature**, with YouTube chapters | _uploading_ | 3:54 | [v3-feature-guide.md](../../video/scripts/v3-feature-guide.md) |
+| **V1 · Submission**: problem, how it breaks today, Emend, Claude Code over MCP, how it's built, proof, judge path, limits | [youtu.be/1JIUCAabjBc](https://youtu.be/1JIUCAabjBc) | 3:44 | [v1-submission.md](../../video/scripts/v1-submission.md) |
+| **V2 · Judge walkthrough**: [JUDGES.md](../JUDGES.md) step by step | [youtu.be/DyHBijQlHTo](https://youtu.be/DyHBijQlHTo) | 1:50 | [v2-judge-walkthrough.md](../../video/scripts/v2-judge-walkthrough.md) |
+| **V3 · Every feature**, with YouTube chapters | [youtu.be/WsIVyUOX7no](https://youtu.be/WsIVyUOX7no) | 3:54 | [v3-feature-guide.md](../../video/scripts/v3-feature-guide.md) |
 | **V4 · How it's built** (test counts on screen are from 11 Dec) | [youtu.be/MA0MHJebhb8](https://youtu.be/MA0MHJebhb8) | 3:16 | [v4-architecture.md](../../video/scripts/v4-architecture.md) |
 | **V5 · Without Emend**: today's Confluence, no app | [youtu.be/sXzUJVf6qDg](https://youtu.be/sXzUJVf6qDg) | 0:54 | [v5-without-emend.md](../../video/scripts/v5-without-emend.md) |
 

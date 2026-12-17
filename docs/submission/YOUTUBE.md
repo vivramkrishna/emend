@@ -36,6 +36,19 @@ Lessons from Plainsight's uploads (14 Dec):
   (Studio → Settings → Channel → Feature eligibility). A playlist description with a link also asks for it.
 - After upload, check each video is Public (or Unlisted) and that the English subtitles show as published.
 
+## Published (17 Dec 2026)
+
+All Public, captions (our timed `.srt`) published, custom thumbnails, end screens (playlist + next video in playlist order).
+
+| Video | Link |
+|---|---|
+| V1 · Submission | https://youtu.be/1JIUCAabjBc |
+| V2 · Judge walkthrough | https://youtu.be/DyHBijQlHTo |
+| V3 · Every feature | https://youtu.be/WsIVyUOX7no |
+| V4 · How it's built | https://youtu.be/MA0MHJebhb8 |
+| V5 · Without Emend | https://youtu.be/sXzUJVf6qDg |
+| Playlist "Emend · Codegeist 2026" (V1, V2, V5, V3, V4) | https://www.youtube.com/playlist?list=PLTTE2nfOad-c |
+
 ## V1 · Submission
 
 **Title**
@@ -65,6 +78,9 @@ Agents (Rovo, Claude Code and other MCP clients via Atlassian's MCP server) can 
 
 Try it: https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md
 Code: https://github.com/vivramkrishna/emend
+
+More videos (playlist): https://www.youtube.com/playlist?list=PLTTE2nfOad-c
+Judge walkthrough (1:50): https://youtu.be/DyHBijQlHTo
 
 The narration is a synthetic voice. Every screen recording is real, on a Confluence Cloud demo site.
 ```
@@ -154,6 +170,7 @@ Suggesting a Confluence edit today, without Emend (Codegeist 2026)
 ```
 What happens today when someone spots a mistake on a Confluence Cloud page and can't edit it: an inline comment, a phrase that appears three times, and a sentence that may have changed in the meantime. The comment is recorded on a real Confluence Cloud site with no app involved; the points about agents are shown as text cards.
 
-The Emend submission video: (V1 link)
+The Emend submission video: https://youtu.be/1JIUCAabjBc
+All Emend videos (playlist): https://www.youtube.com/playlist?list=PLTTE2nfOad-c
 The narration is a synthetic voice.
 ```

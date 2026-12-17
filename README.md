@@ -11,16 +11,25 @@
 [![Tests](https://img.shields.io/badge/tests-241%20passing-36B37E)](#tests)
 [![Holdout](https://img.shields.io/badge/holdout-0%20wrong%20edits%20in%20100-36B37E)](docs/BENCHMARK.md)
 [![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](#) <!-- TODO: Devpost URL -->
+[![Demo video](https://img.shields.io/badge/YouTube-3%3A44%20demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/1JIUCAabjBc)
 [![MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
-**[⬇️ Install Emend for Confluence][install-link]** (free, shared install link) · then follow [docs/JUDGES.md](docs/JUDGES.md).
+**[⬇️ Install Emend for Confluence][install-link]** (free, shared install link) · then follow [docs/JUDGES.md](docs/JUDGES.md) · **Videos:** [submission video](https://youtu.be/1JIUCAabjBc) and four more below.
 
 Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: _coming soon_ <!-- TODO -->
 
-![Emend: suggest it, preview it, apply exactly](docs/images/video-thumbnail.png)
-<!-- TODO: link this image to the YouTube video after upload -->
+[![Emend: suggest it, preview it, apply exactly. Watch the demo](docs/images/video-thumbnail.png)](https://youtu.be/1JIUCAabjBc)
 
-**Watch the demo** (YouTube link coming soon). More videos are listed in [docs/submission/VIDEOS.md](docs/submission/VIDEOS.md).
+**Submission video (3:44):** [youtu.be/1JIUCAabjBc](https://youtu.be/1JIUCAabjBc). The problem, Emend, Claude Code over MCP, how it's built, the judge path and the limits. More videos ([playlist](https://www.youtube.com/playlist?list=PLTTE2nfOad-c)):
+
+| | Video | For |
+|---|---|---|
+| [<img src="docs/images/videos/v2.jpg" width="240" alt="Judge walkthrough">](https://youtu.be/DyHBijQlHTo) | **[Judge walkthrough (1:50)](https://youtu.be/DyHBijQlHTo)** | Following [JUDGES.md](docs/JUDGES.md) step by step |
+| [<img src="docs/images/videos/v5.jpg" width="240" alt="Without Emend">](https://youtu.be/sXzUJVf6qDg) | **[Without Emend (0:54)](https://youtu.be/sXzUJVf6qDg)** | "Is this a real problem?" Suggesting a fix in Confluence today |
+| [<img src="docs/images/videos/v3.jpg" width="240" alt="Every feature">](https://youtu.be/WsIVyUOX7no) | **[Every feature (3:54)](https://youtu.be/WsIVyUOX7no)** | Suggesting, reviewing, refusals, undo, agents, admin |
+| [<img src="docs/images/videos/v4.jpg" width="240" alt="How it's built">](https://youtu.be/MA0MHJebhb8) | **[How it's built (3:16)](https://youtu.be/MA0MHJebhb8)** | The pure TypeScript engine, the write path, propose-only agents |
+
+Details, scripts and captions: [docs/submission/VIDEOS.md](docs/submission/VIDEOS.md) · Website: [vivramkrishna.github.io/emend](https://vivramkrishna.github.io/emend/)
 
 > **A pull request changes a timeout. Claude Code reads the diff, finds the runbook sentence it made wrong, and proposes the fix through Emend with the PR as evidence. The runbook's owner sees the exact change and applies it, or Emend refuses because someone edited that sentence in the meantime.**
 >

@@ -9,7 +9,7 @@ The install link and the public repository are live (14 Dec).
 |---|---|
 | Forge app integrating an Atlassian product | Confluence + Rovo, [Technology explanation](#technology-explanation) |
 | Category and one bonus prize | [Additional info](#additional-info) |
-| Public YouTube video under 5 minutes | V1 (3:44): {{YOUTUBE_V1}} |
+| Public YouTube video under 5 minutes | V1 (3:44): https://youtu.be/1JIUCAabjBc |
 | Installation link plus all setup steps | [Installation link](#installation-link) and [Testing instructions](#testing-instructions) |
 | Text description of features | [About the project](#about-the-project) |
 | Bonus write-up | [Best app with Atlassian MCP](#best-app-with-atlassian-mcp) |
@@ -30,7 +30,7 @@ Suggested edits for Confluence, from people and AI agents. A page editor preview
 
 ## Video demo link
 
-{{YOUTUBE_V1}}
+https://youtu.be/1JIUCAabjBc
 
 ## Built with
 
@@ -40,7 +40,7 @@ forge, typescript, react, forge-ui-kit, forge-sql, rovo, mcp, confluence, node.j
 
 - https://github.com/vivramkrishna/emend
 - https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md
-- {{YOUTUBE_V1}}
+- https://youtu.be/1JIUCAabjBc
 
 ## Image gallery (upload in this order; captions in brackets)
 
@@ -65,7 +65,7 @@ Built it solo, with Claude Code and Codex as pair programmers: the research, the
 
 **Emend gives Confluence a suggesting mode, for people and for AI agents.** Select text, suggest the new wording with a reason and a link. A page editor previews exactly what will be written and applies it as a new page version, or Emend refuses when the text has changed since.
 
-**[⬇️ Install Emend (Confluence)](https://developer.atlassian.com/console/install/1f3d684d-4616-4adb-a9f4-2ef170ae1c52?signature=AYABePXyFNKFS0BziUm13m%2B9ldcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEf5OVHRhafO%2BlmKKKO0OT%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJu90H%2Bcec%2BF5QR6IpuAjdp0o%2FBtEInyzqyl17F%2Fj7OxmhcL6MMX2jKR1D%2FeDHgq7HQ3bijPtXZpxiJEIz%2FvxRlmSc%3D&product=confluence)** · **Judge guide:** https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md · **More videos:** {{YOUTUBE_PLAYLIST}}
+**[⬇️ Install Emend (Confluence)](https://developer.atlassian.com/console/install/1f3d684d-4616-4adb-a9f4-2ef170ae1c52?signature=AYABePXyFNKFS0BziUm13m%2B9ldcAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBBL1kOqPNkaNyQ2CFZNDaVQAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDOYdImsgATwiGkvirgIBEIA7Af0ISl%2FxTv9msY2bjp%2F9fpk7z3gs%2BMMJyEk9SNdgyZGFlmsfmK4wtCO5qpqWEXKHy4ASOnSEW%2FOhs9UAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH042LtrJ00tEXsNVoG7Af8AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpep4%2BKfmJEsdx9gkAgEQgDtugcGNXH7R9cPC0kxhNVASoRnATVnoS2x2xEhqsNTUjQO97QlQBPnBwRzB0YeMN61UACLIqhXVtLnVMwAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAa0qiMmsRxZI0QhuL7Nwij4AAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAxMZTUrPiBHdFIsHe4CARCAOwVgBkuHWgvy2go9Gr%2FUKB0JxaF7gDL%2BEJvUzz95Qt64dHmOG7N48bJCFD9xVbBV198YOKzO9RcznBiIAgAAAAAMAAAQAAAAAAAAAAAAAAAAAEf5OVHRhafO%2BlmKKKO0OT%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJu90H%2Bcec%2BF5QR6IpuAjdp0o%2FBtEInyzqyl17F%2Fj7OxmhcL6MMX2jKR1D%2FeDHgq7HQ3bijPtXZpxiJEIz%2FvxRlmSc%3D&product=confluence)** · **Judge guide:** https://github.com/vivramkrishna/emend/blob/main/docs/JUDGES.md · **More videos:** https://www.youtube.com/playlist?list=PLTTE2nfOad-c
 
 *(Devpost's "Try it out" links are capped at 255 characters, so the long install link goes here in the story and in
 Additional info, not in "Try it out".)*
@@ -137,7 +137,7 @@ in the Devpost story line and in this Additional info field.
 
 ### Testing instructions
 
-Confluence Cloud is required; Rovo is optional (step 6). About five minutes. Video of these steps: {{YOUTUBE_V2}}
+Confluence Cloud is required; Rovo is optional (step 6). About five minutes. Video of these steps: https://youtu.be/DyHBijQlHTo
 
 1. **Install.** Open the install link, pick your site and approve the access. When Confluence first asks, allow Emend to act as you (Forge's one-time consent).
 2. **Open the settings page.** Confluence → **Settings** (gear) → left menu under **Apps** → **Emend**. The guide *Try Emend in 3 minutes* ticks off each step.
