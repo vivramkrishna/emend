@@ -1,5 +1,29 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Thu 17 Dec 2026, evening: all five videos public, playlist, links, website
+
+Human picked v1/v2/v3.mp4 in Studio (Chrome); "All at 100%". Claude did the rest in the human's Chrome:
+- [x] **Public:** V1 https://youtu.be/1JIUCAabjBc (3:45) · V2 https://youtu.be/DyHBijQlHTo (1:51) · V3
+  https://youtu.be/WsIVyUOX7no (3:54) (oEmbed confirms all three). Title/description from YOUTUBE.md (fetched from raw
+  GitHub, set with `execCommand('insertText')` on the `#textbox` contenteditables), custom thumbnails (V1
+  `docs/images/video-thumbnail.png`, V2/V3 `docs/images/videos/`), not for kids, no paid promotion, altered content No,
+  English, Science and technology.
+- [x] **Captions:** our `docs/captions/v1–v3.srt` published on each ("English subtitles published"); YouTube's
+  automatic track stays alongside. Path: Subtitles → pencil (Duplicate and edit) → Overwrite → Continue → ⋮ → Upload
+  file → With timing → Continue (with `HTMLInputElement.prototype.click` patched to capture the file input) → set
+  `files` → Publish. `docs/captions/v3.srt` is identical to `video/out/v3.srt` of the final render.
+- [x] **Playlist** "Emend · Codegeist 2026", Public, manual order V1, V2, V5, V3, V4:
+  https://www.youtube.com/playlist?list=PLTTE2nfOad-c
+- [x] V1 description gained "More videos (playlist)" + V2 link; V5's description now links V1 + playlist.
+- [x] **End screens** (last 20 s): playlist + next video in playlist order (V1→V2→V5→V3→V4→V1).
+- [x] Links filled (5eb1fa2): README (linked thumbnail, YouTube badge, Loose-Ends-style video table, website link),
+  JUDGES (V2 under the intro), VIDEOS.md, DEVPOST.md (no `{{…}}` left), YOUTUBE.md "Published" table, docs/index.html.
+  HUMAN-TODO steps 6–7 marked done (3809c22). Local link check: all ok.
+- [x] **GitHub Pages** on (main, /docs): https://vivramkrishna.github.io/emend/ ; repo homepage = that URL;
+  description ends "Install link and videos on the website."
+- Still the human's: Devpost (Cloudflare check + Create project; Claude fills from DEVPOST.md, never Submit), the
+  fresh-site check (needs a site that never had Emend). README's "Devpost: coming soon" waits for the Devpost URL.
+
 ## Update — Thu 17 Dec 2026, later: "do all pending except Devpost; check Plainsight and Loose Ends"
 
 - **V3 final:** detached render finished (3:54); v3-24 now shows the Reviewer policy dropdown (contact sheet checked);
