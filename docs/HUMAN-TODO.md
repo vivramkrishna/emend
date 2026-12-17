@@ -60,10 +60,8 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
 
 ## Your decisions
 
-- **Developer name.** The console shows the app owner as **Maya Patel** (your account's public name, changed for the
-  demos). The install page and consent screen may show it too. Options: change the account's public name back before
-  step 4 (the rendered videos keep the demo name; nothing needs re-recording), or leave it. The same account owns
-  Plainsight, whose Marketplace identity check is still pending, so a real name is the safer choice.
+- **Developer name.** Done (15 Dec): the account's public name is **Vivek Ramakrishna**; the install page shows
+  "By Vivek Ramakrishna (Independent developer)" (checked 17 Dec). The rendered videos keep the demo name.
 - **Eligibility** (Q-8): age of majority, eligible residence, no Atlassian/Devpost employment conflict, and Emend is
   substantially different from your other entries (Plainsight: Business Teams, hidden-text safety; Emend: Software
   Teams, reviewed edits).
