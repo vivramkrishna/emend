@@ -1,5 +1,21 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Thu 17 Dec 2026: Devpost draft filled (NOT submitted)
+
+On the human's go-ahead ("you can do it yourself right"), Claude created and filled the Emend draft in the built-in
+browser (account vivekramakrishnakona). Submission **1352850**, software 1597399, preview
+**https://devpost.com/software/emend-9dabsy**, 3/5 steps done. All text comes from `docs/submission/DEVPOST.md` (fetched
+from raw.githubusercontent.com; the story's `../VERIFY-LOG.md` and `../BENCHMARK.md` links were made absolute). Saved and
+re-read: overview (name, pitch 159 characters, thumbnail `video-thumbnail-3x2.jpg`), details (story 6692 characters, 11 tags,
+3 Try-it links, V1 video, 8 gallery images in DEVPOST.md order with captions; the order was checked by image size), and
+Additional info (Claude's 11 fields; category Apps for Software Teams; bonus Best app with Atlassian MCP). The
+human's 9 fields are empty: submitter type, country, province, organization, 2 surveys, 3 eligibility boxes.
+Links checked (all 200). Devpost tips: the thumbnail input is `photo[data]` on the overview page; gallery `software_photo[data]`
+accepts DataTransfer files; Built with is select2 (type, then Enter; JS `select2('data')` didn't stick); extra
+Try-it rows get timestamp indexes; Additional info saves with required human fields empty and goes to
+`/finalization` (Submit page; nothing clicked there). **Next:** the human fills their fields → Save & continue →
+Submit. Then Claude replaces README's "Devpost: _coming soon_" with the project URL and pushes.
+
 ## Decision — Thu 17 Dec 2026: same Devpost account
 
 Human asked about a separate Devpost account; Claude advised against it (multiple entries from one entrant are allowed
