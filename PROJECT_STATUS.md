@@ -1,5 +1,23 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Thu 17 Dec 2026, later: "do all pending except Devpost; check Plainsight and Loose Ends"
+
+- **V3 final:** detached render finished (3:54); v3-24 now shows the Reviewer policy dropdown (contact sheet checked);
+  `video/out/v3.mp4` replaced (old cut kept as `v3-prev.mp4`). Chapters unchanged (match YOUTUBE.md).
+- **Lessons taken from the sibling projects** (read only): GitHub Pages landing page, repo topics, playlist, end
+  screens, README video table (Loose Ends); account public name already changed to **Vivek Ramakrishna** on 15 Dec →
+  install page now says "By Vivek Ramakrishna (Independent developer)" (checked; HUMAN-TODO updated). Marketplace
+  listing: not pursued (one bonus per app; ours is MCP).
+- **Uploads:** Claude in Chrome's `file_upload` caps one call at ~10.4 MB *base64* (≈7.5 MB raw). CRF 25 copies are
+  V1 18 MB, V2 11 MB, V3 21 MB; HEVC was no smaller; GitHub release downloads can't be fetched from Studio (CORS).
+  Shrinking further would visibly hurt the screen text, so **the human picks v1/v2/v3.mp4** (full quality) in the
+  Studio upload dialog (open in Chrome); Claude then fills/publishes them as for V4/V5.
+- **Done:** `docs/index.html` + `docs/.nojekyll` committed (Pages **not enabled yet**: it still has
+  `{{YOUTUBE_V1/V2/V3/PLAYLIST}}`); repo topics set (10). Ecoscanner: still no Emend tickets.
+- **Next after the uploads:** publish V1–V3 (title/description/captions/thumbnail/settings), playlist V1,V2,V5,V3,V4,
+  end screens, V5 description → V1 link, fill links in README/JUDGES/VIDEOS/DEVPOST/index.html, enable Pages
+  (main, /docs), repo homepage = Pages URL, README video table, push.
+
 ## Update — Thu 17 Dec 2026: V3 re-render, waiting on two human clicks
 
 - The 15 Dec V3 render died with that session (frame 2040/7018). Restarted **detached** (setsid, survives session
