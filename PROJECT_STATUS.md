@@ -1,5 +1,17 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Update — Thu 17 Dec 2026: V3 re-render, waiting on two human clicks
+
+- The 15 Dec V3 render died with that session (frame 2040/7018). Restarted **detached** (setsid, survives session
+  end): script `/tmp/claude-1000/s/601722771711/scratchpad/render-v3.sh` → `video/out/v3-new.mp4`, log
+  `video/out/render-v3.log`, result line in `video/out/render-v3.status` ("DONE …" or "FAILED"). It waits for any
+  other Remotion render first and retries up to 3 times. Then: contact sheet → rename over `v3.mp4`.
+- YouTube Studio: still no Emend V1/V2/V3 (only V4, V5). **Human picks** `video/out/v1.mp4`, `v2.mp4` (and `v3.mp4`
+  once swapped) in the upload dialog; then Claude fills and publishes them as for V4/V5.
+- Devpost: now shows a **Cloudflare "security verification"** page in the built-in browser (403). Claude does not
+  complete bot checks → the human loads devpost.com in the pane, passes the check, and clicks **Create project** on
+  codegeist2026.devpost.com; then Claude fills the fields from DEVPOST.md (never Submit).
+
 ## Update — Tue 15 Dec 2026 (midday): checks while YouTube waits
 
 Human: "will retry tomorrow, do the other stuff except this" (YouTube phone verification done; daily limit still on).
