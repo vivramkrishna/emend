@@ -1,5 +1,11 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Decision — Thu 17 Dec 2026: same Devpost account
+
+Human asked about a separate Devpost account; Claude advised against it (multiple entries from one entrant are allowed
+if substantially different; the prize cap is per submission; identity checks at payout would link the accounts).
+Human: "I will use same current account" (vivekramakrishnakona). V-053: external MCP read-only check passed.
+
 ## Decision — Thu 17 Dec 2026: Marketplace after submission
 
 Human: "first everything will be done, after that bonus will be MCP only, but after submission and everything we will
