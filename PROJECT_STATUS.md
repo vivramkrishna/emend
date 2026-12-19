@@ -1,5 +1,27 @@
 # PROJECT_STATUS — Emend (working name was Redline)
 
+## Sat 19 Dec 2026: pending review (deadline Tue 22 Dec, 12:00 PT = Wed 23 Dec 01:30 IST)
+
+Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
+Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
+**Next action (19 Dec, after LT-30 passed): human does item 1 (Devpost Additional info → Submit); then Claude does item 2.**
+1. [ ] **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
+   3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
+2. [ ] **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
+   URL; push; confirm the submission shows "Submitted" in the portfolio.
+3. [x] **Fresh-site check LT-30: PASS (19 Dec, V-023).** Claude created a new site **emend-judge1.atlassian.net** on the
+   owner account (Confluence, Premium trial, no card), installed **production 2.1.0** from the judges' install link
+   (installation f6012ed3-…), followed JUDGES.md: guide, demo page, preview/apply (v2 by you), Conflict, composer,
+   code-block refusal, **live check 10/10**, Remove demo data. ~10 min with automation latency. Rovo step skipped (no
+   Rovo on the new site). Not covered: an installer who is not the app owner. Nits, not deployed: "1 demo pages"
+   plural (`src/frontend/settings/index.tsx:46`); overview still lists the trashed demo page if a hand-made
+   suggestion remains. Leave production alone (no deploy needed).
+4. [ ] Ecoscanner: none for Emend as of 17 Dec; check AMS again and reply if any arrive.
+5. [ ] Optional: "Created by" contribution text on the Devpost project page (in DEVPOST.md).
+6. [ ] Until 3 Feb 2027 (judging): keep production deployed and the install link working; no breaking deploys.
+7. [ ] After submission (decided 17 Dec): free Marketplace listing under a second app ID (see Decision below).
+8. Known open, disclosed in DEVPOST "What's next": S2 two-editor simultaneous edit not tested live.
+
 ## Thu 17 Dec 2026: Devpost draft filled (NOT submitted)
 
 On the human's go-ahead ("you can do it yourself right"), Claude created and filled the Emend draft in the built-in

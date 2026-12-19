@@ -37,7 +37,7 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
    `https://github.com/vivramkrishna/emend/issues` → Save → copy the **installation link** and send it to Claude.
    Claude puts it in README, JUDGES.md and DEVPOST.md (it must be in the repo, not only in a git-ignored file).
 
-5. **Fresh-site check** (LT-30). Give Claude a Confluence Cloud site that has never had Emend (a free site works; a
+5. ~~**Fresh-site check** (LT-30).~~ **Done by Claude (19 Dec), PASS: V-023.** New site emend-judge1, production 2.1.0, live check 10/10. Was: Give Claude a Confluence Cloud site that has never had Emend (a free site works; a
    site holds only one environment of an app, so not `one-atlas-xqoh`). Sign in there in the built-in browser and do
    the install click yourself. Claude then follows JUDGES.md exactly as a judge, times it, and logs the result.
 
