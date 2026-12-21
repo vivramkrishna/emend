@@ -4,7 +4,7 @@
 
 Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
 Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
-**Next action (21 Dec): Devpost is submitted. Marketplace edition registered + deployed (52dda895…); next is Distribution → Sharing in the developer console, then listing images and the listing form (see 21 Dec section).**
+**Next action (21 Dec, late): Devpost is submitted. Marketplace edition registered, deployed, sharing on, listing images and copy ready. Next: the human fills the listing form at marketplace.atlassian.com/manage (vendor "Vivek Ramakrishna Apps" → Create app → Emend 52dda895…) from `docs/submission/MARKETPLACE.md` + `docs/images/listing/`, accepts the Partner Agreement, submits; then the ticket's actions (see 21 Dec section).**
 1. [x] (Done; confirmed SUBMITTED 21 Dec.) **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
    3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
 2. [x] (Done 21 Dec.) **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
@@ -19,7 +19,8 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
 4. [ ] Ecoscanner: none for Emend as of 17 Dec; check AMS again and reply if any arrive.
 5. [ ] Optional: "Created by" contribution text on the Devpost project page (in DEVPOST.md).
 6. [ ] Until 3 Feb 2027 (judging): keep production deployed and the install link working; no breaking deploys.
-7. [ ] After submission (decided 17 Dec): free Marketplace listing under a second app ID (see Decision below).
+7. [ ] In progress: free Marketplace listing under a second app ID (decided 17 Dec; see 21 Dec section and Decision below).
+   Not a duplicate: the judges' app (1f3d684d…) stays on its install link; the listed app is 52dda895….
 8. Known open, disclosed in DEVPOST "What's next": S2 two-editor simultaneous edit not tested live.
 
 ## Mon 21 Dec 2026: Marketplace edition started (human asked "can you publish with the marketplace")
@@ -39,9 +40,25 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
   clean; judges' ID absent from the copy; SKILL.md MCP URL now uses 52dda895.
 - [x] **Deployed (21 Dec, Claude):** `forge deploy -e production` from `editions/marketplace` → production **2.0.0**,
   "eligible for Runs on Atlassian". Judges' app (1f3d684d…, production 2.1.0) untouched: different app ID.
-- [ ] Then: Distribution → Sharing (Confluence), listing images (1840×900 shots, 960×600 hero, 144 logo) from
-  `docs/images/` + video frames, fill `docs/submission/MARKETPLACE.md` release fields, listing form (human accepts
-  Partner Agreement), ticket's 3 actions, Publish manually after approval.
+- [x] **Distribution → Sharing (21 Dec, Claude, built-in browser, already signed in):** developer console → app
+  52dda895 → Distribution → Edit: **Sharing with anyone**, company "Independent developer", support
+  https://github.com/vivramkrishna/emend/issues, privacy docs/PRIVACY.md, stores personal data **No** (copied from the
+  judges' app's values). Then ticked **Confluence** only → an install link was generated ("ready to share"). It stops
+  working once the listing is submitted; nobody needs it.
+- [x] **Listing images (21 Dec, Claude):** `docs/images/listing/` — `logo-144.png`, `hero-960x600.png`, `1-suggest.png`,
+  `2-preview.png`, `3-conflict.png`, `4-agent.png` (1840×900). Source: 4K frames from `video/public/clips/` cut by
+  `video/edit/listing-frames.sh` (new; clip, time and crop per shot), framed by new `video/remotion/Listing.tsx`
+  (`ListingLogo`, `ListingHero`, `ListingShot`, registered in `Root.tsx`). Live-check frame skipped: its title says
+  "Emend (Development)". Crops leave out the byline's "(Development)".
+- [x] **`docs/submission/MARKETPLACE.md`:** image table, 3 highlights + 1 caption (lengths checked: titles ≤ 38,
+  summaries ≤ 194), categories/keywords (proposed), release fields table (licence Commercial - no charge, Bonterms EULA,
+  doc/privacy/security/support URLs, video, release summary 66 chars, notes 337). Only the listing ticket is {{TBD}}.
+- [ ] **Listing form (human):** marketplace.atlassian.com/manage → vendor "Vivek Ramakrishna Apps" (check with Change a
+  vendor) → Create app → pick **Emend 52dda895…** (not 1f3d684d) → copy and images from MARKETPLACE.md → accept the
+  Partner Agreement → Submit. Record the ECOHELP ticket in MARKETPLACE.md.
+- [ ] Ticket actions: Privacy & Security tab (answers in MARKETPLACE.md + playbook §4), Security Questionnaire; Partner
+  Verification was already done for this vendor (Plainsight, ECOHELP-196692), so it may not be asked again. Comment on
+  the ticket when done. Publish manually after approval.
 
 ## Thu 17 Dec 2026: Devpost draft filled (NOT submitted)
 

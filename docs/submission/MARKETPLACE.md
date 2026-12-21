@@ -41,6 +41,62 @@ Limits: Emend guards edits made through Emend, not direct edits. Edits stay with
 | Data residency | Forge-hosted storage; follows Forge's data residency support. Confirm current status before submitting. |
 | Logs | Operation timings and error codes; no page bodies or SQL parameter values. |
 
-## Release fields to complete
+## Listing images (made 21 Dec 2026)
 
-Install URL: {{TBD}} · Support contact: {{TBD}} · Privacy policy URL: {{TBD}} · EULA: {{TBD}} · Pricing: {{TBD}} · Screenshots (1840×900): {{TBD}} · Video: {{TBD}} · App icon: {{TBD}} · Listing ticket: {{TBD}}.
+All in `docs/images/listing/`. Screenshots are 4K frames from the recorded clips (`video/edit/listing-frames.sh`), framed by
+the Remotion compositions `ListingShot`, `ListingHero` and `ListingLogo` (`video/remotion/Listing.tsx`). Rebuild:
+`video/edit/listing-frames.sh`, then `npx remotion still remotion/index.ts <Composition> <out> --props='{"image":"1-suggest"}'` from `video/`.
+
+| Use | File | Size |
+|---|---|---|
+| Logo | `logo-144.png` | 144×144 |
+| Hero banner (page design "Hero & highlights") | `hero-960x600.png` | 960×600 |
+| Highlight 1 | `1-suggest.png` | 1840×900 |
+| Highlight 2 | `2-preview.png` | 1840×900 |
+| Highlight 3 | `3-conflict.png` | 1840×900 |
+| More screenshots | `4-agent.png` | 1840×900 |
+
+The frames come from the judges' development install, so the byline says "(Development)". The crops leave out the
+byline; the composer frame shows the top bar only.
+
+**Highlight 1** · `1-suggest.png`
+- Title (≤ 50): Suggest a change on any published page
+- Summary (≤ 220): Select text and choose Suggest edit. Give the new wording, a reason and an optional ticket or pull-request link. If the text appears more than once, pick which copy. The page doesn't change yet.
+
+**Highlight 2** · `2-preview.png`
+- Title: Preview the paragraph, then apply it
+- Summary: Editors see the whole paragraph before and after. Apply writes that change and nothing else as a new page version by the editor, and replies on the highlight so the author is notified.
+
+**Highlight 3** · `3-conflict.png`
+- Title: Refuses instead of guessing
+- Summary: If someone changed the text after it was suggested, Emend marks it Conflict and writes nothing. It also refuses text that now repeats, or sits in a macro, code block or mention.
+
+**More screenshots**
+- `4-agent.png` caption (≤ 220): A suggestion from the Rovo agent Emend Copy Editor, labelled Agent with the person who asked. Agents through Rovo or MCP can propose but never apply, accept or reject.
+
+**Categories (up to 2):** Document management · Project management. **Keywords (up to 4):** suggested edits, review, AI agents, MCP.
+
+## Release fields
+
+| Field | Value |
+|---|---|
+| App | Emend, app ID `52dda895-05b8-41cb-a3a1-32838e99a1ed` (check the exact ID in the form's picker; never the judges' `1f3d684d…`) |
+| Product compatibility | Confluence Cloud |
+| Release behavior | Let me control when app is published |
+| App stores personal data | No (account IDs only, in Forge SQL; no names, emails or avatars) |
+| Install URL | None: customers install from the listing. (A shared install link for this app exists since 21 Dec; it stops working once the listing is submitted.) |
+| License / pricing | Commercial - no charge (free). Source code license agreement left empty. |
+| EULA | Standard EULA: Yes (Bonterms). Provider-specific terms empty. |
+| App version supported | Yes |
+| Release summary (≤ 80) | First Marketplace release of Emend: suggested edits for Confluence |
+| Release notes (≤ 1000) | - Suggest edits on published pages with a reason and evidence link<br>- Preview the paragraph before and after; apply as a new page version<br>- Conflict, Ambiguous and Not supported verdicts instead of guessing<br>- Rovo agent and MCP tools that can propose but never apply<br>- Admin settings: reviewer policy, pages waiting for review, live check |
+| Documentation URL | https://github.com/vivramkrishna/emend#readme |
+| Data security and privacy statement | https://github.com/vivramkrishna/emend/blob/main/docs/PRIVACY.md |
+| Security policy | https://github.com/vivramkrishna/emend/blob/main/SECURITY.md |
+| Support | Support ticketing system + Track work items: https://github.com/vivramkrishna/emend/issues |
+| Video | https://youtu.be/1JIUCAabjBc (submission video, 3:44) |
+| Developer console Distribution | Done 21 Dec: Sharing with anyone, Confluence only; company "Independent developer", support = GitHub Issues, privacy = PRIVACY.md, stores personal data No (same values as the judges' app) |
+| Listing ticket | {{TBD}}: recorded after Submit |
+
+Vendor: "Vivek Ramakrishna Apps" already exists and passed Partner Verification for Plainsight (ECOHELP-196692, 12 Dec),
+so the ticket may ask only for the Privacy & Security tab and the Security Questionnaire for this app.
