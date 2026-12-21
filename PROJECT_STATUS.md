@@ -4,7 +4,7 @@
 
 Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
 Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
-**Next action (21 Dec): Devpost is submitted. Marketplace: human runs `forge register Emend` in editions/marketplace (see 21 Dec section).**
+**Next action (21 Dec): Devpost is submitted. Marketplace edition registered + deployed (52dda895…); next is Distribution → Sharing in the developer console, then listing images and the listing form (see 21 Dec section).**
 1. [x] (Done; confirmed SUBMITTED 21 Dec.) **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
    3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
 2. [x] (Done 21 Dec.) **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
@@ -33,9 +33,12 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
   node_modules symlinked), sets a dummy app ID until registered, rewrites the MCP URL's app ID in bundled skills/src,
   fails if the judges' ID (1f3d684d…) is left anywhere. Saves the real ID to `editions/marketplace.app-id` (commit it).
   Built once; `forge lint` with the dummy ID fails with "app could not be found" (expected: it can't deploy).
-- [ ] **Human:** `cd editions/marketplace && forge register Emend`, pick Developer Space **"Vivek"** (already published,
-  vendor "Vivek Ramakrishna", Plainsight's). Don't pick or publish "anything" (Emend's judge app space): publishing it
-  makes a second vendor (playbook §1). Then Claude: rerun the script, lint, `forge deploy -e production`.
+- [x] **Registered (21 Dec, human):** `forge register Emend` in Developer Space **"Vivek Ramakrishna Apps"** (the
+  published one, Plainsight's vendor); human accepted the Developer Terms. Listed app ID
+  **52dda895-05b8-41cb-a3a1-32838e99a1ed**, saved in `editions/marketplace.app-id` (committed). Rebuilt; `forge lint`
+  clean; judges' ID absent from the copy; SKILL.md MCP URL now uses 52dda895.
+- [x] **Deployed (21 Dec, Claude):** `forge deploy -e production` from `editions/marketplace` → production **2.0.0**,
+  "eligible for Runs on Atlassian". Judges' app (1f3d684d…, production 2.1.0) untouched: different app ID.
 - [ ] Then: Distribution → Sharing (Confluence), listing images (1840×900 shots, 960×600 hero, 144 logo) from
   `docs/images/` + video frames, fill `docs/submission/MARKETPLACE.md` release fields, listing form (human accepts
   Partner Agreement), ticket's 3 actions, Publish manually after approval.

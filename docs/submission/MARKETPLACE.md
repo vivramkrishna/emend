@@ -1,6 +1,6 @@
 # Emend listing draft
 
-Draft only: nothing is submitted, approved or certified. Marketplace goes last, after Codegeist judging, and needs its own app registration (never list the install-link app).
+Draft only: nothing is submitted, approved or certified. The listed app is its own registration (never list the install-link app): built by `node scripts/edition-marketplace.mjs` into `editions/marketplace/`, app ID `52dda895-05b8-41cb-a3a1-32838e99a1ed` (registered 21 Dec 2026 in Developer Space "Vivek Ramakrishna Apps"; production 2.0.0 deployed 21 Dec). Release behavior: "Let me control when app is published", so it stays unlisted until you click Publish.
 
 **Listing title:** Emend
 
