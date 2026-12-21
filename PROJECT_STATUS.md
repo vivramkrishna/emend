@@ -4,10 +4,10 @@
 
 Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
 Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
-**Next action (19 Dec, after LT-30 passed): human does item 1 (Devpost Additional info → Submit); then Claude does item 2.**
-1. [ ] **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
+**Next action (21 Dec): Devpost is submitted. Marketplace: human runs `forge register Emend` in editions/marketplace (see 21 Dec section).**
+1. [x] (Done; confirmed SUBMITTED 21 Dec.) **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
    3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
-2. [ ] **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
+2. [x] (Done 21 Dec.) **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
    URL; push; confirm the submission shows "Submitted" in the portfolio.
 3. [x] **Fresh-site check LT-30: PASS (19 Dec, V-023).** Claude created a new site **emend-judge1.atlassian.net** on the
    owner account (Confluence, Premium trial, no card), installed **production 2.1.0** from the judges' install link
@@ -21,6 +21,24 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
 6. [ ] Until 3 Feb 2027 (judging): keep production deployed and the install link working; no breaking deploys.
 7. [ ] After submission (decided 17 Dec): free Marketplace listing under a second app ID (see Decision below).
 8. Known open, disclosed in DEVPOST "What's next": S2 two-editor simultaneous edit not tested live.
+
+## Mon 21 Dec 2026: Marketplace edition started (human asked "can you publish with the marketplace")
+
+- **Devpost: SUBMITTED** (confirmed 21 Dec: My projects shows Emend, Loose Ends, Plainsight all "SUBMITTED"; the
+  submission page says 5/5 steps). Note: the public project page's "to submit … December 22" is only the deadline
+  label, not draft status. Items 1 and 2 above are done: README lines 13/19 now link
+  https://devpost.com/software/emend-9dabsy (curl gets 403 from Devpost's bot block; the browser loads it).
+  The Marketplace work below doesn't touch the judges' app.
+- [x] `scripts/edition-marketplace.mjs` (new): copies src/skills/package files to `editions/marketplace/` (git-ignored,
+  node_modules symlinked), sets a dummy app ID until registered, rewrites the MCP URL's app ID in bundled skills/src,
+  fails if the judges' ID (1f3d684d…) is left anywhere. Saves the real ID to `editions/marketplace.app-id` (commit it).
+  Built once; `forge lint` with the dummy ID fails with "app could not be found" (expected: it can't deploy).
+- [ ] **Human:** `cd editions/marketplace && forge register Emend`, pick Developer Space **"Vivek"** (already published,
+  vendor "Vivek Ramakrishna", Plainsight's). Don't pick or publish "anything" (Emend's judge app space): publishing it
+  makes a second vendor (playbook §1). Then Claude: rerun the script, lint, `forge deploy -e production`.
+- [ ] Then: Distribution → Sharing (Confluence), listing images (1840×900 shots, 960×600 hero, 144 logo) from
+  `docs/images/` + video frames, fill `docs/submission/MARKETPLACE.md` release fields, listing form (human accepts
+  Partner Agreement), ticket's 3 actions, Publish manually after approval.
 
 ## Thu 17 Dec 2026: Devpost draft filled (NOT submitted)
 

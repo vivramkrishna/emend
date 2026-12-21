@@ -10,13 +10,13 @@
 [![Runs on Atlassian](https://img.shields.io/badge/Runs%20on-Atlassian-36B37E)](#security-and-privacy)
 [![Tests](https://img.shields.io/badge/tests-241%20passing-36B37E)](#tests)
 [![Holdout](https://img.shields.io/badge/holdout-0%20wrong%20edits%20in%20100-36B37E)](docs/BENCHMARK.md)
-[![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](#) <!-- TODO: Devpost URL -->
+[![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](https://devpost.com/software/emend-9dabsy)
 [![Demo video](https://img.shields.io/badge/YouTube-3%3A44%20demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/1JIUCAabjBc)
 [![MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
 **[⬇️ Install Emend for Confluence][install-link]** (free, shared install link) · then follow [docs/JUDGES.md](docs/JUDGES.md) · **Videos:** [submission video](https://youtu.be/1JIUCAabjBc) and four more below.
 
-Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: _coming soon_ <!-- TODO -->
+Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: [Emend](https://devpost.com/software/emend-9dabsy)
 
 [![Emend: suggest it, preview it, apply exactly. Watch the demo](docs/images/video-thumbnail.png)](https://youtu.be/1JIUCAabjBc)
 

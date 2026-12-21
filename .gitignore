@@ -12,3 +12,6 @@ video/node_modules/
 video/raw/
 video/out/
 video/public/
+
+# Marketplace edition build (scripts/edition-marketplace.mjs); the app ID file is committed
+editions/marketplace/

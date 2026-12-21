@@ -46,9 +46,9 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
    [YOUTUBE.md](submission/YOUTUBE.md#published-17-dec-2026).
 
 7. ~~Final docs push~~ **Done (17 Dec).** Video links are in README, JUDGES, VIDEOS.md, DEVPOST.md and the website
-   (https://vivramkrishna.github.io/emend/). Only the Devpost URL is still "coming soon".
+   (https://vivramkrishna.github.io/emend/). Devpost URL added to README on 21 Dec.
 
-8. **Devpost**: draft filled by Claude (17 Dec); **your part is left.** Draft: submission 1352850,
+8. ~~Devpost~~ **Submitted** (confirmed 21 Dec in My projects: "SUBMITTED"). Draft was filled by Claude (17 Dec). Draft: submission 1352850,
    preview https://devpost.com/software/emend-9dabsy. Saved: name, pitch, 3:2 thumbnail, story (install button,
    judge guide, playlist), 11 Built-with tags, 3 Try-it links (repo, JUDGES.md, website), V1 video, 8 gallery images
    with captions; Additional info: start date (December 5, 2026), New, install link, testing instructions, App ID,
@@ -60,8 +60,7 @@ each explicit yes. Deadline **22 Dec 2026, 12:00 PT** (23 Dec, 01:30 IST); targe
 
 9. ~~Pre-submit check~~ **Done (17 Dec, before your fields):** preview renders with the V1 embed, 8 gallery images
    and the story's install button; install link, repo, JUDGES.md, website and V1 all return 200; the stored install
-   link matches `video/raw/install-link.txt` (1460 characters). After you press Submit, Claude puts the Devpost URL
-   in README ("coming soon" today).
+   link matches `video/raw/install-link.txt` (1460 characters). Devpost URL is in README (21 Dec).
 
 ## Your decisions
 
