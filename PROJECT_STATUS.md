@@ -81,7 +81,9 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
   imported by Emend code; judges' app must not be redeployed before 3 Feb, Marketplace edition could be).
 - [x] **27 Dec, human: "do whatever you can do":** (1) `npm update @forge/api @forge/bridge` (lockfile only, within the
   existing ^ ranges): @forge/api 8.6.1, @forge/bridge 7.5.1, @forge/react 12.6.0, @forge/sql 4.0.11, @forge/manifest
-  13.11.0 (no cheerio) → `npm audit --omit=dev` **0 vulnerabilities** (was 6 high, parse5). `npm test` 241/241, `tsc`
+  13.11.0 (no cheerio) → `npm audit --omit=dev` **0 vulnerabilities** (was 6 high, parse5). Pitfall: local npm 11 pruned
+  the optional peer `@atlaskit/modal-dialog/node_modules/typescript` and CI (Node 22, npm 10, `npm ci`) failed; fixed by
+  `npx npm@10 install --package-lock-only`. Regenerate the lockfile with npm 10 from now on. `npm test` 241/241, `tsc`
   clean, eslint clean, Marketplace edition rebuilt + `forge lint` clean. **Not deployed:** judges' app frozen until
   3 Feb; the Marketplace app is mid-review at 2.0.0, so deploy it (`node scripts/edition-marketplace.mjs` then
   `forge deploy -e production` in editions/marketplace) after approval. (2) README: "Atlassian Marketplace: submitted
