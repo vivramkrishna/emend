@@ -4,7 +4,7 @@
 
 Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
 Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
-**Next action (27 Dec): Emend listing submitted and both ticket actions done (P&S tab, Forge questionnaire); ECOHELP-203303 is Waiting for Atlassian (~10 business days functionality review). Then the human clicks Publish (manual release) and the listing URL goes into README/DEVPOST.md. Optional: bump @forge/api in the Marketplace edition to clear the parse5 advisory (never redeploy the judges' app before 3 Feb).**
+**Next action (27 Dec): Emend listing submitted and both ticket actions done (P&S tab, Forge questionnaire); ECOHELP-203303 is Waiting for Atlassian (~10 business days functionality review). Then the human clicks Publish (manual release) and the listing URL goes into README/DEVPOST.md. parse5 advisory fixed in the lockfile 27 Dec (not deployed anywhere): after approval, deploy the Marketplace edition (52dda895) so customers get it; never redeploy the judges' app (1f3d684d) before 3 Feb.**
 1. [x] (Done; confirmed SUBMITTED 21 Dec.) **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
    3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
 2. [x] (Done 21 Dec.) **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
@@ -79,6 +79,15 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
   reporting was off on vivramkrishna/emend → **turned on 27 Dec** (`gh api -X PUT …/private-vulnerability-reporting` → enabled:true).
   `npm audit --omit=dev`: 6 high, all parse5 DoS via @forge/api → @forge/manifest → cheerio (fix available; not
   imported by Emend code; judges' app must not be redeployed before 3 Feb, Marketplace edition could be).
+- [x] **27 Dec, human: "do whatever you can do":** (1) `npm update @forge/api @forge/bridge` (lockfile only, within the
+  existing ^ ranges): @forge/api 8.6.1, @forge/bridge 7.5.1, @forge/react 12.6.0, @forge/sql 4.0.11, @forge/manifest
+  13.11.0 (no cheerio) → `npm audit --omit=dev` **0 vulnerabilities** (was 6 high, parse5). `npm test` 241/241, `tsc`
+  clean, eslint clean, Marketplace edition rebuilt + `forge lint` clean. **Not deployed:** judges' app frozen until
+  3 Feb; the Marketplace app is mid-review at 2.0.0, so deploy it (`node scripts/edition-marketplace.mjs` then
+  `forge deploy -e production` in editions/marketplace) after approval. (2) README: "Atlassian Marketplace: submitted
+  27 Dec, in review" line under the Codegeist line + What's next item 3, like Loose Ends. Devpost not touched.
+  Not done on purpose: Partner Q29 text (vendor-wide, still about Plainsight) — editing it means resubmitting the
+  questionnaire mid-review.
 - [x] Ticket comment posted 27 Dec (both required actions done); status now **Waiting for Atlassian**.
 - [ ] **Review ticket ECOHELP-203303** (https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303),
   Waiting for Customer. Bot lists **2 required actions** (no Partner Verification: vendor already verified):

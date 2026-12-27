@@ -18,6 +18,8 @@
 
 Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: [Emend](https://devpost.com/software/emend-9dabsy)
 
+**Atlassian Marketplace:** Emend for Confluence was submitted on 27 Dec 2026 and is in Atlassian's review (free, Runs on Atlassian): [marketplace.atlassian.com/apps/3234984137](https://marketplace.atlassian.com/apps/3234984137). The page goes live when the review finishes (details in [MARKETPLACE.md](docs/submission/MARKETPLACE.md)). The listed app is a separate registration of the same code; the [install link][install-link] above is the judged build.
+
 [![Emend: suggest it, preview it, apply exactly. Watch the demo](docs/images/video-thumbnail.png)](https://youtu.be/1JIUCAabjBc)
 
 **Submission video (3:44):** [youtu.be/1JIUCAabjBc](https://youtu.be/1JIUCAabjBc). The problem, Emend, Claude Code over MCP, how it's built, the judge path and the limits. More videos ([playlist](https://www.youtube.com/playlist?list=PLTTE2nfOad-c)):
@@ -194,7 +196,7 @@ forge install --site <site>.atlassian.net --product confluence -e development
 
 1. Prove or rule out stale-write prevention live (S2) with a second user.
 2. Blog posts (needs new scopes) and edits that span two paragraphs.
-3. Marketplace listing.
+3. Marketplace listing: submitted 27 Dec 2026, in Atlassian's review (see above).
 
 ## Licence
 
