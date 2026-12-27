@@ -4,7 +4,7 @@
 
 Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
 Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
-**Next action (27 Dec): Emend listing SUBMITTED (Marketplace app 3234984137, ticket ECOHELP-203303). Next: the ticket's 2 required actions — Privacy & Security tab and the Forge Security Questionnaire — then comment on the ticket; Publish manually after approval.**
+**Next action (27 Dec): Emend listing submitted and both ticket actions done (P&S tab, Forge questionnaire); ECOHELP-203303 is Waiting for Atlassian (~10 business days functionality review). Then the human clicks Publish (manual release) and the listing URL goes into README/DEVPOST.md. Optional: bump @forge/api in the Marketplace edition to clear the parse5 advisory (never redeploy the judges' app before 3 Feb).**
 1. [x] (Done; confirmed SUBMITTED 21 Dec.) **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
    3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
 2. [x] (Done 21 Dec.) **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
@@ -19,7 +19,7 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
 4. [ ] Ecoscanner: none for Emend as of 17 Dec; check AMS again and reply if any arrive.
 5. [ ] Optional: "Created by" contribution text on the Devpost project page (in DEVPOST.md).
 6. [ ] Until 3 Feb 2027 (judging): keep production deployed and the install link working; no breaking deploys.
-7. [ ] Submitted 27 Dec (ECOHELP-203303), 2 ticket actions left: free Marketplace listing under a second app ID (decided 17 Dec; see 21 Dec section and Decision below).
+7. [ ] Submitted 27 Dec (ECOHELP-203303), ticket actions done, waiting for Atlassian review: free Marketplace listing under a second app ID (decided 17 Dec; see 21 Dec section and Decision below).
    Not a duplicate: the judges' app (1f3d684d…) stays on its install link; the listed app is 52dda895….
 8. Known open, disclosed in DEVPOST "What's next": S2 two-editor simultaneous edit not tested live.
 
@@ -63,6 +63,23 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
   (was prefilled from the console), track work items + support = GitHub Issues. Human-approved: ticked the Atlassian
   Marketplace Publisher Agreement → Confirm. Page now says "pending approval by Atlassian and cannot be edited".
   Images were put into the file inputs with fetch → File → DataTransfer → change event (no upload tool).
+- [x] **Privacy & Security tab submitted (27 Dec, 07:54 UTC, Claude, human said "fill both"):** same answers as Loose
+  Ends: no EUD stored/processed outside Atlassian, logs EUD Yes (IDs) but not outside Atlassian, not shared, no REST
+  APIs, residency "exclusively within Atlassian", no certs/CAIQ/PATs, GDPR/CCPA No; security contact = vendor email,
+  policy = emend SECURITY.md. Consent ticked → Submit responses. Preview listed scopes incl. "Delete pages"
+  (delete:page:confluence, used only to trash the demo page and live-check scratch page). Pending Atlassian approval.
+- [x] **Forge security questionnaire SUBMITTED for review (27 Dec, 1:28 PM portal time; human: "set No and submit").** Forge tab 22/22, Partner tab 33/33. Answers: user interactions Yes (asUser Yes), Forge
+  Remote No, asApp-permission check Yes, web triggers No, display conditions No, egress No, least privilege Yes, logs
+  sensitive No, input validation Yes (9.1 text: resolver-context identity, validate.ts limits/char/URL rules, enc()
+  helper, prepared SQL, text-node-only edits, UI Kit escaping, rate limits), deps reviewed Yes, credentials/3rd-party
+  tokens/plain secrets No, scans Yes (SCA), policies read Yes, notify Yes, security contact Yes; Q19 summary discloses
+  the parse5 advisory. Before submitting, the vendor-level Partner tab (submitted 12 Dec for
+  Plainsight, resent on submit) says Q4 full disk encryption **Yes**, but this workstation's root `/dev/nvme0n1p5` is
+  plain ext4 (no LUKS in lsblk) → **changed to No** with the human's OK (vendor-wide answer; Plainsight/Loose Ends had Yes). Partner Q29 still describes Plainsight (left as is). Also: SECURITY.md points to GitHub "Report a vulnerability", but private vulnerability
+  reporting was off on vivramkrishna/emend → **turned on 27 Dec** (`gh api -X PUT …/private-vulnerability-reporting` → enabled:true).
+  `npm audit --omit=dev`: 6 high, all parse5 DoS via @forge/api → @forge/manifest → cheerio (fix available; not
+  imported by Emend code; judges' app must not be redeployed before 3 Feb, Marketplace edition could be).
+- [x] Ticket comment posted 27 Dec (both required actions done); status now **Waiting for Atlassian**.
 - [ ] **Review ticket ECOHELP-203303** (https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303),
   Waiting for Customer. Bot lists **2 required actions** (no Partner Verification: vendor already verified):
   (1) Privacy & Security tab https://marketplace.atlassian.com/manage/apps/3234984137/privacy-and-security;

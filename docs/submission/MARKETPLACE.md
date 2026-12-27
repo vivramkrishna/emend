@@ -96,7 +96,7 @@ byline; the composer frame shows the top bar only.
 | Support | Support ticketing system + Track work items: https://github.com/vivramkrishna/emend/issues |
 | Video | https://youtu.be/1JIUCAabjBc (submission video, 3:44) |
 | Developer console Distribution | Done 21 Dec: Sharing with anyone, Confluence only; company "Independent developer", support = GitHub Issues, privacy = PRIVACY.md, stores personal data No (same values as the judges' app) |
-| Listing ticket | **ECOHELP-203303** "Marketplace Approval for Emend", https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303 (submitted 27 Dec 2026; Waiting for Customer) |
+| Listing ticket | **ECOHELP-203303** "Marketplace Approval for Emend", https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303 (submitted 27 Dec 2026; P&S tab and Forge security questionnaire submitted and ticket commented 27 Dec; Waiting for Atlassian) |
 | Marketplace app | 3234984137, key `com.vivramkrishna.emend`, version 2.0.0 (build 2000000): https://marketplace.atlassian.com/manage/apps/3234984137/versions |
 
 Vendor: "Vivek Ramakrishna Apps" already exists and passed Partner Verification for Plainsight (ECOHELP-196692, 12 Dec),
