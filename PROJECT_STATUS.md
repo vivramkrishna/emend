@@ -4,7 +4,7 @@
 
 Repo clean and pushed; CI green (17 Dec); 5 videos public; Devpost draft 1352850 filled, **not submitted**.
 Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
-**Next action (21 Dec, late): Devpost is submitted. Marketplace edition registered, deployed, sharing on, listing images and copy ready. Next: the human fills the listing form at marketplace.atlassian.com/manage (vendor "Vivek Ramakrishna Apps" → Create app → Emend 52dda895…) from `docs/submission/MARKETPLACE.md` + `docs/images/listing/`, accepts the Partner Agreement, submits; then the ticket's actions (see 21 Dec section).**
+**Next action (27 Dec): Emend listing SUBMITTED (Marketplace app 3234984137, ticket ECOHELP-203303). Next: the ticket's 2 required actions — Privacy & Security tab and the Forge Security Questionnaire — then comment on the ticket; Publish manually after approval.**
 1. [x] (Done; confirmed SUBMITTED 21 Dec.) **Must, human:** Devpost Additional info — submitter type, country, province/org "N/A", 2 surveys,
    3 eligibility boxes → Save & continue → **Submit**. Aim for Sun 20 Dec, not the last hour.
 2. [x] (Done 21 Dec.) **Must, Claude, after 1:** README lines 13 and 19 ("Devpost: coming soon" / `TODO: Devpost URL`) → project
@@ -19,7 +19,7 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
 4. [ ] Ecoscanner: none for Emend as of 17 Dec; check AMS again and reply if any arrive.
 5. [ ] Optional: "Created by" contribution text on the Devpost project page (in DEVPOST.md).
 6. [ ] Until 3 Feb 2027 (judging): keep production deployed and the install link working; no breaking deploys.
-7. [ ] In progress: free Marketplace listing under a second app ID (decided 17 Dec; see 21 Dec section and Decision below).
+7. [ ] Submitted 27 Dec (ECOHELP-203303), 2 ticket actions left: free Marketplace listing under a second app ID (decided 17 Dec; see 21 Dec section and Decision below).
    Not a duplicate: the judges' app (1f3d684d…) stays on its install link; the listed app is 52dda895….
 8. Known open, disclosed in DEVPOST "What's next": S2 two-editor simultaneous edit not tested live.
 
@@ -53,12 +53,23 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
 - [x] **`docs/submission/MARKETPLACE.md`:** image table, 3 highlights + 1 caption (lengths checked: titles ≤ 38,
   summaries ≤ 194), categories/keywords (proposed), release fields table (licence Commercial - no charge, Bonterms EULA,
   doc/privacy/security/support URLs, video, release summary 66 chars, notes 337). Only the listing ticket is {{TBD}}.
-- [ ] **Listing form (human):** marketplace.atlassian.com/manage → vendor "Vivek Ramakrishna Apps" (check with Change a
-  vendor) → Create app → pick **Emend 52dda895…** (not 1f3d684d) → copy and images from MARKETPLACE.md → accept the
-  Partner Agreement → Submit. Record the ECOHELP ticket in MARKETPLACE.md.
-- [ ] Ticket actions: Privacy & Security tab (answers in MARKETPLACE.md + playbook §4), Security Questionnaire; Partner
-  Verification was already done for this vendor (Plainsight, ECOHELP-196692), so it may not be asked again. Comment on
-  the ticket when done. Publish manually after approval.
+- [x] **Listing submitted (27 Dec, Claude, built-in browser, human said "push and submit"):** pushed 4949207 so
+  the images load from raw.githubusercontent.com; Marketplace app **3234984137** (vendor Vivek Ramakrishna Apps, Forge
+  app Emend 2.0.0 = 52dda895, Confluence Cloud, key `com.vivramkrishna.emend`, Free). About app: logo, tagline, summary,
+  categories Content and communication + Software development, keywords Documentation / Artificial Intelligence /
+  Knowledge Base / Workflow, release "Let me control", More details, personal data No. Page design Hero & highlights
+  (hero + 1-suggest, 2-preview, 3-conflict with MARKETPLACE.md copy; 4-agent as additional image with caption). Version:
+  summary + 5 bullet notes, Commercial - no charge, supported Yes, docs README, Bonterms EULA Yes, privacy PRIVACY.md
+  (was prefilled from the console), track work items + support = GitHub Issues. Human-approved: ticked the Atlassian
+  Marketplace Publisher Agreement → Confirm. Page now says "pending approval by Atlassian and cannot be edited".
+  Images were put into the file inputs with fetch → File → DataTransfer → change event (no upload tool).
+- [ ] **Review ticket ECOHELP-203303** (https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303),
+  Waiting for Customer. Bot lists **2 required actions** (no Partner Verification: vendor already verified):
+  (1) Privacy & Security tab https://marketplace.atlassian.com/manage/apps/3234984137/privacy-and-security;
+  (2) Security Questionnaire (ticket → Marketplace Security, top right → Forge tab → Submit for Review). Answers: reuse
+  Loose Ends' (looseends/PROJECT_STATUS.md, 21 Dec) adjusted for Emend (no egress, no web triggers, Forge SQL, logs hold
+  IDs only inside Atlassian, `npm audit --omit=dev` here). Then comment on the ticket; ~10 business days review; Publish
+  manually after approval.
 
 ## Thu 17 Dec 2026: Devpost draft filled (NOT submitted)
 

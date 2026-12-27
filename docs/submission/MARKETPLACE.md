@@ -1,6 +1,6 @@
 # Emend listing draft
 
-Draft only: nothing is submitted, approved or certified. The listed app is its own registration (never list the install-link app): built by `node scripts/edition-marketplace.mjs` into `editions/marketplace/`, app ID `52dda895-05b8-41cb-a3a1-32838e99a1ed` (registered 21 Dec 2026 in Developer Space "Vivek Ramakrishna Apps"; production 2.0.0 deployed 21 Dec). Release behavior: "Let me control when app is published", so it stays unlisted until you click Publish.
+Submitted 27 Dec 2026 (ECOHELP-203303); not approved or published yet. The listed app is its own registration (never list the install-link app): built by `node scripts/edition-marketplace.mjs` into `editions/marketplace/`, app ID `52dda895-05b8-41cb-a3a1-32838e99a1ed` (registered 21 Dec 2026 in Developer Space "Vivek Ramakrishna Apps"; production 2.0.0 deployed 21 Dec). Release behavior: "Let me control when app is published", so it stays unlisted until you click Publish.
 
 **Listing title:** Emend
 
@@ -74,7 +74,7 @@ byline; the composer frame shows the top bar only.
 **More screenshots**
 - `4-agent.png` caption (≤ 220): A suggestion from the Rovo agent Emend Copy Editor, labelled Agent with the person who asked. Agents through Rovo or MCP can propose but never apply, accept or reject.
 
-**Categories (up to 2):** Document management · Project management. **Keywords (up to 4):** suggested edits, review, AI agents, MCP.
+**Categories (as submitted):** Content and communication · Software development. **Keywords (fixed list, as submitted):** Documentation, Artificial Intelligence, Knowledge Base, Workflow.
 
 ## Release fields
 
@@ -96,7 +96,8 @@ byline; the composer frame shows the top bar only.
 | Support | Support ticketing system + Track work items: https://github.com/vivramkrishna/emend/issues |
 | Video | https://youtu.be/1JIUCAabjBc (submission video, 3:44) |
 | Developer console Distribution | Done 21 Dec: Sharing with anyone, Confluence only; company "Independent developer", support = GitHub Issues, privacy = PRIVACY.md, stores personal data No (same values as the judges' app) |
-| Listing ticket | {{TBD}}: recorded after Submit |
+| Listing ticket | **ECOHELP-203303** "Marketplace Approval for Emend", https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303 (submitted 27 Dec 2026; Waiting for Customer) |
+| Marketplace app | 3234984137, key `com.vivramkrishna.emend`, version 2.0.0 (build 2000000): https://marketplace.atlassian.com/manage/apps/3234984137/versions |
 
 Vendor: "Vivek Ramakrishna Apps" already exists and passed Partner Verification for Plainsight (ECOHELP-196692, 12 Dec),
 so the ticket may ask only for the Privacy & Security tab and the Security Questionnaire for this app.
