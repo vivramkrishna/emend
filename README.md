@@ -12,13 +12,23 @@
 [![Holdout](https://img.shields.io/badge/holdout-0%20wrong%20edits%20in%20100-36B37E)](docs/BENCHMARK.md)
 [![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-FF5630)](https://devpost.com/software/emend-9dabsy)
 [![Demo video](https://img.shields.io/badge/YouTube-3%3A44%20demo-FF0000?logo=youtube&logoColor=white)](https://youtu.be/1JIUCAabjBc)
+[![Marketplace](https://img.shields.io/badge/Atlassian%20Marketplace-submitted%20for%20review-FFAB00)](https://marketplace.atlassian.com/apps/3234984137)
 [![MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
 **[⬇️ Install Emend for Confluence][install-link]** (free, shared install link) · then follow [docs/JUDGES.md](docs/JUDGES.md) · **Videos:** [submission video](https://youtu.be/1JIUCAabjBc) and four more below.
 
 Codegeist 2026 entry · **Apps for Software Teams** · bonus: **Best app with Atlassian MCP** · Devpost: [Emend](https://devpost.com/software/emend-9dabsy)
 
-**Atlassian Marketplace:** Emend for Confluence was submitted on 27 Dec 2026 and is in Atlassian's review (free, Runs on Atlassian): [marketplace.atlassian.com/apps/3234984137](https://marketplace.atlassian.com/apps/3234984137). The page goes live when the review finishes (details in [MARKETPLACE.md](docs/submission/MARKETPLACE.md)). The listed app is a separate registration of the same code; the [install link][install-link] above is the judged build.
+**Atlassian Marketplace: submitted for review.** Emend for Confluence (free, Runs on Atlassian) was submitted to the Atlassian Marketplace on 27 Dec 2026 and is waiting for Atlassian's approval.
+
+| Marketplace | |
+|---|---|
+| Status | **Submitted, in Atlassian's review** (functionality review, about 10 business days) |
+| Review ticket | [ECOHELP-203303](https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303) |
+| Listing | [marketplace.atlassian.com/apps/3234984137](https://marketplace.atlassian.com/apps/3234984137) (goes live once the review is approved) |
+| Details | [docs/submission/MARKETPLACE.md](docs/submission/MARKETPLACE.md) |
+
+The listed app is a separate registration of the same code; the [install link][install-link] above is the judged build.
 
 [![Emend: suggest it, preview it, apply exactly. Watch the demo](docs/images/video-thumbnail.png)](https://youtu.be/1JIUCAabjBc)
 
@@ -196,7 +206,7 @@ forge install --site <site>.atlassian.net --product confluence -e development
 
 1. Prove or rule out stale-write prevention live (S2) with a second user.
 2. Blog posts (needs new scopes) and edits that span two paragraphs.
-3. Marketplace listing: submitted 27 Dec 2026, in Atlassian's review (see above).
+3. Marketplace listing: submitted for review 27 Dec 2026 (ticket [ECOHELP-203303](https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303)); publish once Atlassian approves it.
 
 ## Licence
 

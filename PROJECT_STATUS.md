@@ -91,6 +91,9 @@ Sections 3 and 5 further down are from 4 Dec and stale; this list is current.
   Not done on purpose: Partner Q29 text (vendor-wide, still about Plainsight) — editing it means resubmitting the
   questionnaire mid-review.
 - [x] Ticket comment posted 27 Dec (both required actions done); status now **Waiting for Atlassian**.
+- [x] README (27 Dec, human: "keep the review ticket in github readme, clearly mention submitted for marketplace"):
+  "Submitted for review" badge, a Marketplace status table under the Codegeist line (status, ticket ECOHELP-203303
+  link, listing URL, MARKETPLACE.md), What's next item 3 links the ticket. After approval: change badge/table to Live.
 - [ ] **Review ticket ECOHELP-203303** (https://ecosystem.atlassian.net/servicedesk/customer/portal/34/ECOHELP-203303),
   Waiting for Customer. Bot lists **2 required actions** (no Partner Verification: vendor already verified):
   (1) Privacy & Security tab https://marketplace.atlassian.com/manage/apps/3234984137/privacy-and-security;
